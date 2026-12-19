@@ -1,0 +1,344 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HunaStay public data API (static)",
+    "version": "1.0.0",
+    "description": "Read-only static JSON files published from hunastay.com (GitHub Pages, Access-Control-Allow-Origin: *). Furnished short-term and monthly rentals in Busan, Daegu and Seoul, Korea. Not real-time availability: availability is confirmed through Enko or the inquiry form.",
+    "contact": {
+      "email": "shamoos.lee@gmail.com",
+      "url": "https://hunastay.com/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://hunastay.com",
+      "description": "Production (GitHub Pages)"
+    }
+  ],
+  "paths": {
+    "/api/listings.json": {
+      "get": {
+        "operationId": "listListings",
+        "summary": "All five homes with facts, rates and booking links",
+        "responses": {
+          "200": {
+            "description": "Listings document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListingsDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rates.json": {
+      "get": {
+        "operationId": "getRates",
+        "summary": "Rates, deposit, cleaning, minimum term and long-stay discounts",
+        "responses": {
+          "200": {
+            "description": "Rates document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RatesDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsTxt",
+        "summary": "LLM-friendly index of the site and its machine-readable files",
+        "responses": {
+          "200": {
+            "description": "Markdown text",
+            "content": {
+              "text/plain": {}
+            }
+          }
+        }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "operationId": "getLlmsFullTxt",
+        "summary": "Complete page content (homes, rates table, FAQ) in plain text",
+        "responses": {
+          "200": {
+            "description": "Markdown text",
+            "content": {
+              "text/plain": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ListingsDocument": {
+        "type": "object",
+        "required": [
+          "generatedAt",
+          "ratesCheckedAt",
+          "business",
+          "listings",
+          "disclaimer"
+        ],
+        "properties": {
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ratesCheckedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "business": {
+            "$ref": "#/components/schemas/Business"
+          },
+          "listings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Listing"
+            }
+          },
+          "disclaimer": {
+            "type": "string"
+          }
+        }
+      },
+      "Business": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "furnished short-term and monthly rental operator (not a hotel or tourist lodging)"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri"
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "areaServed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "currency": {
+            "type": "string"
+          },
+          "minimumStayNights": {
+            "type": "integer"
+          },
+          "maximumContractMonths": {
+            "type": "integer"
+          },
+          "addressNote": {
+            "type": "string"
+          },
+          "inquiryUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sameAs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      },
+      "Listing": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "type",
+          "city",
+          "url",
+          "facts",
+          "rates"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "shortName": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "apartment",
+              "studio",
+              "private-room",
+              "private-room-in-share-flat"
+            ]
+          },
+          "city": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string"
+          },
+          "locationNote": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "booking": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "facts": {
+            "type": "object"
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "rates": {
+            "type": "object"
+          },
+          "description": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "RatesDocument": {
+        "type": "object",
+        "required": [
+          "checkedAt",
+          "currency",
+          "rates"
+        ],
+        "properties": {
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "unitBasis": {
+            "type": "string"
+          },
+          "minimumNights": {
+            "type": "integer"
+          },
+          "maximumContractMonths": {
+            "type": "integer"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "slug",
+                "name",
+                "location"
+              ],
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "location": {
+                  "type": "string"
+                },
+                "weekly": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                },
+                "monthly": {
+                  "type": "array"
+                },
+                "deposit": {
+                  "type": [
+                    "string",
+                    "array"
+                  ]
+                },
+                "cleaningFee": {
+                  "type": "integer"
+                },
+                "minimumTermNights": {
+                  "type": "integer"
+                },
+                "longStayDiscount": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

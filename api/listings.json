@@ -1,0 +1,419 @@
+{
+  "generatedAt": "2026-12-19T16:32:51+09:00",
+  "ratesCheckedAt": "2026-12-19",
+  "source": "https://hunastay.com/",
+  "business": {
+    "name": "HunaStay",
+    "type": "furnished short-term and monthly rental operator (not a hotel or tourist lodging)",
+    "website": "https://hunastay.com/",
+    "languages": [
+      "en",
+      "ko"
+    ],
+    "phone": "+82-10-9261-7170",
+    "whatsapp": "+82-10-9261-7170",
+    "email": "shamoos.lee@gmail.com",
+    "areaServed": [
+      "Busan",
+      "Daegu",
+      "Seoul"
+    ],
+    "currency": "KRW",
+    "minimumStayNights": 7,
+    "maximumContractMonths": 12,
+    "addressNote": "Exact addresses are shared after a booking is confirmed.",
+    "inquiryUrl": "https://hunastay.com/#inquiry",
+    "sameAs": [
+      "https://www.instagram.com/thewidekorea/",
+      "https://www.threads.com/@thewidekorea"
+    ]
+  },
+  "listings": [
+    {
+      "slug": "yeongdo-oceanview-2br",
+      "name": "Ocean-view 2BR on Yeongdo island",
+      "shortName": "Yeongdo Oceanview 2BR",
+      "type": "apartment",
+      "city": "Busan",
+      "district": "Yeongdo-gu",
+      "area": "Dongsam-dong",
+      "locationNote": "17F ocean view",
+      "url": "https://hunastay.com/#yeongdo",
+      "booking": {
+        "direct": "https://hunastay-booking.shamoos-lee.chatgpt.site",
+        "enko": "https://stay.enko.kr/en/house/30671c90-9fea-48a7-9fe3-93012b0d3672"
+      },
+      "facts": {
+        "floorAreaM2": 59,
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "beds": [
+          "queen",
+          "king"
+        ],
+        "floor": 17,
+        "maxResidents": 4,
+        "minimumNights": 7,
+        "maximumMonths": 12,
+        "amenities": [
+          "furnished",
+          "ocean view",
+          "dedicated workspace",
+          "Wi-Fi",
+          "full kitchen",
+          "washing machine",
+          "air conditioning and heating",
+          "in-ceiling speakers",
+          "smart beam projector",
+          "IoT lighting and door lock",
+          "OTT included",
+          "parking by prior arrangement",
+          "self move-in"
+        ]
+      },
+      "rates": {
+        "weekly": {
+          "rent": 700000,
+          "maintenance": 50000,
+          "maintenanceSeasonal": {
+            "months": "Jun-Sep, Dec-Feb",
+            "amount": 70000
+          },
+          "currency": "KRW"
+        },
+        "monthly": [
+          {
+            "stayMonths": "1-5",
+            "rent": 2000000,
+            "maintenance": 200000,
+            "maintenanceSeasonal": {
+              "months": "Jun-Sep, Dec-Feb",
+              "amount": 280000
+            }
+          },
+          {
+            "stayMonths": "6-12",
+            "rent": 1700000,
+            "maintenance": 250000
+          }
+        ],
+        "highDepositOption": {
+          "stayMonths": "6+",
+          "rent": 1000000,
+          "depositFrom": 10000000,
+          "utilities": "at cost"
+        },
+        "deposit": [
+          {
+            "term": "1-3 weeks",
+            "amount": 300000
+          },
+          {
+            "term": "1-5 months",
+            "amount": 1000000
+          },
+          {
+            "term": "6-12 months",
+            "amount": 1500000
+          }
+        ],
+        "cleaningFee": 100000,
+        "cleaningTiming": "once, at move-out",
+        "payment": "rent in advance; deposit back within 7 days",
+        "enkoLongStayFreeNights": [
+          {
+            "minNights": 60,
+            "free": 3
+          },
+          {
+            "minNights": 90,
+            "free": 6
+          },
+          {
+            "minNights": 120,
+            "free": 12
+          },
+          {
+            "minNights": 180,
+            "free": 18
+          },
+          {
+            "minNights": 365,
+            "free": 25
+          }
+        ]
+      },
+      "description": "59 m², two bedrooms (queen and king beds), living room, kitchen and one bathroom on the 17th floor in Dongsam-dong, Yeongdo. Sea and sky fill the living room and the bath by the window — stone walls, natural wood floors, a cloud-white palette. In-ceiling speakers, smart beam projector, IoT lighting and door lock, OTT included. Dedicated workspace, full kitchen, washing machine, air conditioning and heating. Parking by prior arrangement.",
+      "image": "https://hunastay.com/img/yeongdo-2.jpg"
+    },
+    {
+      "slug": "haeundae-oceanfront-studio",
+      "name": "Haeundae Oceanfront Studio",
+      "type": "studio",
+      "city": "Busan",
+      "district": "Haeundae-gu",
+      "area": "Haeundae",
+      "locationNote": "Directly in front of Haeundae beach",
+      "url": "https://hunastay.com/#haeundae",
+      "booking": {
+        "enko": "https://stay.enko.kr/en/house/61434b2d-bb93-409d-a5eb-a5c2bea3a754",
+        "direct": "https://hunastay.com/#inquiry"
+      },
+      "facts": {
+        "floorAreaM2": 45,
+        "bathrooms": 1,
+        "minimumNights": 7,
+        "maximumMonths": 12,
+        "amenities": [
+          "furnished",
+          "swimming pool",
+          "golf practice range",
+          "terrace",
+          "free parking",
+          "washing machine",
+          "air conditioning",
+          "kitchen",
+          "self move-in"
+        ]
+      },
+      "rates": {
+        "weekly": {
+          "rent": 466667,
+          "utilities": 46667,
+          "note": "7 nights, date-based quote (4-11 Jan 2027)",
+          "currency": "KRW"
+        },
+        "monthly": [
+          {
+            "stayMonths": "1",
+            "rent": 2000000,
+            "utilities": 200000
+          }
+        ],
+        "deposit": "None on Enko; long stays: ask us",
+        "cleaningFee": 50000,
+        "cleaningTiming": "once, at move-out"
+      },
+      "description": "A furnished 45 m² studio in a premium condominium directly in front of Haeundae beach. The building has a swimming pool, a golf practice range and a terrace, with free parking. Bed, kitchen, washing machine and air conditioning are ready; the beach, cafés and Haeundae Station are a walk away.",
+      "image": "https://hunastay.com/img/haeundae-1.jpg"
+    },
+    {
+      "slug": "songdo-beach-studio",
+      "name": "Songdo Beach Studio",
+      "type": "studio",
+      "city": "Busan",
+      "district": "Seo-gu",
+      "area": "Songdo Beach",
+      "locationNote": "Facing Songdo Beach; beach in front of the building",
+      "url": "https://hunastay.com/#songdo",
+      "booking": {
+        "enko": "https://stay.enko.kr/en/house/5a8127ca-6be9-4a99-8d7f-3cbefe84f5eb",
+        "direct": "https://hunastay.com/#inquiry"
+      },
+      "facts": {
+        "floorAreaM2": 45,
+        "bathrooms": 1,
+        "beds": [
+          "king"
+        ],
+        "minimumNights": 7,
+        "maximumMonths": 12,
+        "amenities": [
+          "furnished",
+          "private bathroom",
+          "full kitchen with induction cooktop",
+          "washing machine",
+          "dryer",
+          "robot vacuum",
+          "Wi-Fi",
+          "TV",
+          "air conditioning",
+          "residence certificate on request"
+        ]
+      },
+      "rates": {
+        "weekly": {
+          "rent": 140000,
+          "utilities": 35000,
+          "note": "7 nights, date-based quote (1-8 Feb 2027)",
+          "currency": "KRW"
+        },
+        "monthly": [
+          {
+            "stayMonths": "1",
+            "rent": 600000,
+            "utilities": 150000
+          }
+        ],
+        "deposit": "None on Enko; long stays: ask us",
+        "cleaningFee": 50000,
+        "cleaningTiming": "once, at move-out",
+        "enkoLongStayFreeNights": [
+          {
+            "minNights": 60,
+            "free": 3
+          },
+          {
+            "minNights": 90,
+            "free": 6
+          },
+          {
+            "minNights": 120,
+            "free": 12
+          },
+          {
+            "minNights": 180,
+            "free": 15
+          },
+          {
+            "minNights": 365,
+            "free": 25
+          }
+        ]
+      },
+      "description": "A bright 45 m² studio facing Songdo Beach. King bed, private bathroom, full kitchen with an induction cooktop, LG dryer, washing machine, robot vacuum, Wi-Fi, TV and air conditioning. Cafés, convenience stores and the beach walk are downstairs. A residence certificate can be provided on request — ask before booking.",
+      "image": "https://hunastay.com/img/songdo-1.jpg"
+    },
+    {
+      "slug": "manchon-sunset-house",
+      "name": "Manchon Sunset House",
+      "type": "private-room",
+      "city": "Daegu",
+      "district": "Suseong-gu",
+      "area": "Manchon-dong",
+      "locationNote": "Near Manchon Station",
+      "url": "https://hunastay.com/#daegu",
+      "booking": {
+        "enko": "https://stay.enko.kr/en/house/73d17e67-0920-49cd-a52a-e6b5b35ab91d",
+        "direct": "https://hunastay.com/#inquiry"
+      },
+      "facts": {
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "minimumNights": 7,
+        "maximumMonths": 12,
+        "amenities": [
+          "furnished",
+          "private kitchen",
+          "private bathroom",
+          "utility room",
+          "TV",
+          "microwave",
+          "gas range",
+          "dishes",
+          "free Wi-Fi",
+          "free parking",
+          "self move-in"
+        ]
+      },
+      "rooms": [
+        {
+          "name": "Room 305",
+          "monthly": {
+            "rent": 350000,
+            "utilities": 100000
+          },
+          "weekly": {
+            "rent": 81667,
+            "utilities": 23334
+          }
+        },
+        {
+          "name": "Room 303",
+          "monthly": {
+            "rent": 500000,
+            "utilities": 100000
+          },
+          "weekly": {
+            "rent": 116667,
+            "utilities": 23334
+          }
+        }
+      ],
+      "rates": {
+        "summary": "Room 305 KRW 450,000/month total; Room 303 KRW 600,000/month total",
+        "deposit": "None on Enko; long stays: ask us",
+        "cleaningFee": 30000,
+        "cleaningTiming": "once, at move-out"
+      },
+      "description": "A private single room near Manchon Station, with its own kitchen, bathroom and utility room. TV, microwave, gas range, dishes, free Wi-Fi and free parking. A quiet residential street with easy access to central Daegu and the express bus terminal.",
+      "image": "https://hunastay.com/img/daegu-1.jpg"
+    },
+    {
+      "slug": "seoul-seorae-share-house",
+      "name": "Seoul Seorae Share House",
+      "type": "private-room-in-share-flat",
+      "city": "Seoul",
+      "district": "Seocho-gu",
+      "area": "Seorae Village, Banpo-dong",
+      "locationNote": "About 15 minutes from the Han River in Banpo and 10 minutes from the subway",
+      "url": "https://hunastay.com/#seorae",
+      "booking": {
+        "enko": "https://stay.enko.kr/en/house/d159ed1d-42aa-4111-9890-2587e1a04126",
+        "direct": "https://hunastay.com/#inquiry"
+      },
+      "facts": {
+        "floorAreaM2": 30,
+        "bedrooms": 3,
+        "bathrooms": 1,
+        "bathroomNote": "shared bathroom and kitchen",
+        "beds": [
+          "queen",
+          "super-single"
+        ],
+        "maxResidents": 2,
+        "minimumNights": 7,
+        "maximumMonths": 12,
+        "amenities": [
+          "furnished",
+          "shared kitchen",
+          "shared bathroom",
+          "RC residence document prepared"
+        ]
+      },
+      "rates": {
+        "weekly": {
+          "rent": 186667,
+          "utilities": 23334,
+          "note": "7 nights, date-based quote",
+          "currency": "KRW"
+        },
+        "monthly": [
+          {
+            "stayMonths": "1",
+            "rent": 800000,
+            "utilities": 100000
+          }
+        ],
+        "deposit": "None on Enko; long stays: ask us",
+        "cleaningFee": 50000,
+        "cleaningTiming": "once, at move-out",
+        "enkoLongStayFreeNights": [
+          {
+            "minNights": 60,
+            "free": 6
+          },
+          {
+            "minNights": 90,
+            "free": 9
+          },
+          {
+            "minNights": 120,
+            "free": 15
+          },
+          {
+            "minNights": 180,
+            "free": 24
+          },
+          {
+            "minNights": 365,
+            "free": 60
+          }
+        ]
+      },
+      "description": "A share flat in Seorae Village, Banpo-dong — three bedrooms, one shared bathroom and a shared kitchen, about 15 minutes from the Han River in Banpo and 10 minutes from the subway. Rent a private room (queen and super-single beds, up to 2 residents) or the whole house; RC residence verification can be prepared for foreign residents.",
+      "image": "https://hunastay.com/img/seorae-1.jpg"
+    }
+  ],
+  "disclaimer": "Prices are in KRW, per the owner's published rates checked 2026-12-19, subject to availability and confirmed in writing before payment. Weekly figures for homes other than Yeongdo are date-based quotes. Direct-contract terms (deposit, availability) are confirmed by inquiry. Availability is not real-time in this file — check the Enko page or send an inquiry."
+}
