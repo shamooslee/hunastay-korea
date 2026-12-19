@@ -63,10 +63,30 @@
   dl.faq{margin:0}
   dl.faq dt{font-weight:700;margin-top:18px}
   dl.faq dd{margin:6px 0 0;color:var(--ink-soft);font-size:15px}
+  .badge{display:inline-block;background:var(--sea-soft);color:var(--sea);font-size:11px;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;vertical-align:middle;margin-left:8px}
+  .hero-cta{margin:22px 0 0}
+  .inquiry-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 26px 24px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .field .req{color:#b0472b}
+  .field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .field textarea{min-height:110px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--sea);outline-offset:1px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .inquiry-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:4px}
+  .inquiry-actions .btn{border:0;cursor:pointer;font-family:inherit}
+  .inquiry-actions .btn:disabled{opacity:.6;cursor:default}
+  .alt-mail{font-size:13px;color:var(--ink-soft)}
+  #inquiry-status{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-size:14px}
+  #inquiry-status.ok{display:block;background:var(--sea-soft);color:var(--ink)}
+  #inquiry-status.err{display:block;background:#fbeee9;color:#7a2d16}
   footer{padding:40px 0 60px;color:var(--ink-soft);font-size:13px;border-top:1px solid var(--line)}
   @media (max-width:640px){
     h1{font-size:30px} .shots{grid-template-columns:1fr 1fr} .shots .lead{grid-row:auto;grid-column:span 2;min-height:0;aspect-ratio:4/3}
     .grid2{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -90,6 +110,7 @@
       <span><b>Move-in</b> · self move-in</span>
       <span><b>Languages</b> · English, Korean</span>
     </div>
+    <p class="hero-cta"><a class="btn" href="#inquiry">Direct &amp; long-term inquiry — no platform fee</a></p>
   </div>
 </header>
 
@@ -237,8 +258,9 @@
     </article>
 
     <p class="note">
-      A fifth home — a share house in Seorae Village, Seoul — is not listed online at the moment.
-      Message us if you would like to hear when it opens.
+      A fifth home — a share house in Seorae Village, Seoul — is not listed on booking platforms
+      at the moment. Choose <b>Seoul Seorae Share House</b> in the
+      <a href="#inquiry">direct inquiry form</a> below to ask about availability and dates.
     </p>
   </div>
 </section>
@@ -266,6 +288,58 @@
           <li>Invoices and receipts on request</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="inquiry">
+  <div class="wrap">
+    <h2>Direct &amp; Long-Term Inquiry <span class="badge">No Platform Fee</span></h2>
+    <p class="sub">
+      Rent straight from the owner. No booking-platform fee — send your preferred home, move-in
+      date and rental length, and we will confirm availability and a full quote within 24 hours by
+      email or WhatsApp. Long-term rentals up to 12 months are welcome.
+    </p>
+    <div class="inquiry-card">
+      <form id="inquiry-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="inq-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="inq-name" name="name" type="text" required autocomplete="name" placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label for="inq-contact">Email or WhatsApp / Phone <span class="req" aria-hidden="true">*</span></label>
+            <input id="inq-contact" name="contact" type="text" required autocomplete="email" placeholder="e.g. name@email.com or WhatsApp number" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="inq-home">Preferred Home <span class="req" aria-hidden="true">*</span></label>
+            <select id="inq-home" name="home" required>
+              <option value="" disabled selected>Select a home</option>
+              <option value="Yeongdo Oceanview">Yeongdo Oceanview — Busan Yeongdo, ocean-view 2BR</option>
+              <option value="Haeundae Oceanfront">Haeundae Oceanfront — Busan Haeundae, studio</option>
+              <option value="Songdo Beach">Songdo Beach — Busan Songdo, studio</option>
+              <option value="Daegu Manchon">Daegu Manchon — Sunset House, private room</option>
+              <option value="Seoul Seorae Share House">Seoul Seorae Share House — Seorae Village, Seoul</option>
+              <option value="Any / Flexible">Any / Flexible</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inq-dates">Desired Move-in Date &amp; Duration <span class="req" aria-hidden="true">*</span></label>
+            <input id="inq-dates" name="dates" type="text" required placeholder="e.g. 1 March 2027 · 1 month+ (1 week / 2 weeks / 1 month / 1 semester)" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="inq-message">Message / Questions</label>
+          <textarea id="inq-message" name="message" placeholder="Visa, ARC, number of guests, parking, or anything else you would like to ask."></textarea>
+        </div>
+        <div class="inquiry-actions">
+          <button class="btn" type="submit" id="inq-submit">Send inquiry</button>
+          <span class="alt-mail">or email us at <a href="mailto:shamoos.lee@gmail.com?subject=HunaStay%20rental%20inquiry">shamoos.lee@gmail.com</a></span>
+        </div>
+        <div id="inquiry-status" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -406,6 +480,58 @@
      "acceptedAnswer": {"@type": "Answer", "text": "Three in Busan — Yeongdo ocean view, Haeundae beachfront and Songdo beachfront — and one in Daegu near Manchon Station."}}
   ]
 }
+</script>
+
+<script>
+(function () {
+  var FORM_RESPONSE = 'https://docs.google.com/forms/d/e/1FAIpQLSfIN5w3l6u9JnfcT-9FoE0XyXAYalBLw6GNz96wiMWDOGtzjw/formResponse';
+  var ENTRY = {
+    name: 'entry.1175151905',
+    contact: 'entry.1675502412',
+    home: 'entry.1695262941',
+    dates: 'entry.1164531485',
+    message: 'entry.1733598073'
+  };
+  var form = document.getElementById('inquiry-form');
+  var status = document.getElementById('inquiry-status');
+  var submit = document.getElementById('inq-submit');
+  if (!form || !status || !submit) return;
+  var MAIL = 'mailto:shamoos.lee@gmail.com?subject=HunaStay%20rental%20inquiry';
+  var MAIL_LINK = '<a href="' + MAIL + '">shamoos.lee@gmail.com</a>';
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    var data = new FormData();
+    data.append(ENTRY.name, form.elements['name'].value.trim());
+    data.append(ENTRY.contact, form.elements['contact'].value.trim());
+    data.append(ENTRY.home, form.elements['home'].value);
+    data.append(ENTRY.dates, form.elements['dates'].value.trim());
+    var msg = form.elements['message'].value.trim();
+    if (msg) data.append(ENTRY.message, msg);
+
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+
+    fetch(FORM_RESPONSE, { method: 'POST', mode: 'no-cors', body: data })
+      .then(function () {
+        form.reset();
+        submit.disabled = false;
+        submit.textContent = 'Send inquiry';
+        status.className = 'ok';
+        status.innerHTML = '<strong>Thank you! Your inquiry has been received. We reply within 24 hours.</strong><br>' +
+          'Prefer email, or want to add something? Write to ' + MAIL_LINK + '.';
+        status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function () {
+        submit.disabled = false;
+        submit.textContent = 'Send inquiry';
+        status.className = 'err';
+        status.innerHTML = 'Something went wrong while sending your inquiry. Please email us at ' + MAIL_LINK + '.';
+      });
+  });
+})();
 </script>
 
 </body>
