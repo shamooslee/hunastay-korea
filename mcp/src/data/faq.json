@@ -1,0 +1,93 @@
+[
+  {
+    "id": "rent-one-week",
+    "question": "Can I rent for just one week?",
+    "answer": "Yes — stays from 7 nights are possible at all five homes. Yeongdo is ₩700,000 per week plus maintenance of ₩50,000 (₩70,000 in June–September and December–February), with a ₩300,000 deposit and a one-time ₩100,000 cleaning fee. Weekly rates for the other homes are in the rates table above.",
+    "tags": [
+      "week",
+      "weekly",
+      "minimum",
+      "7 nights",
+      "short term",
+      "1 week",
+      "주간",
+      "최소"
+    ]
+  },
+  {
+    "id": "semester-or-year",
+    "question": "Can I stay for a semester or a year?",
+    "answer": "Yes. The first contract can run up to 12 months and be renewed by mutual agreement. At Yeongdo, 6–12 month stays are ₩1,700,000 per month plus ₩250,000 maintenance, or ₩1,000,000 per month with a deposit from ₩10,000,000 and utilities at cost.",
+    "tags": [
+      "semester",
+      "year",
+      "long term",
+      "12 months",
+      "6 months",
+      "discount",
+      "장기",
+      "할인",
+      "계약"
+    ]
+  },
+  {
+    "id": "what-is-included",
+    "question": "What is included in the rent?",
+    "answer": "Furniture, bedding, kitchenware, Wi-Fi and the appliances listed on each home. Utilities, cleaning and the refundable deposit are listed separately on the booking page.",
+    "tags": [
+      "included",
+      "furniture",
+      "utilities",
+      "cleaning",
+      "deposit",
+      "포함",
+      "관리비",
+      "청소비",
+      "보증금"
+    ]
+  },
+  {
+    "id": "korean-phone-bank",
+    "question": "Do I need a Korean phone number or bank account?",
+    "answer": "No. Enko bookings can be paid with a card issued abroad, and for Yeongdo we agree the payment method when we confirm your quote. We keep in touch in English.",
+    "tags": [
+      "phone",
+      "bank",
+      "account",
+      "payment",
+      "card",
+      "foreign",
+      "계좌",
+      "결제",
+      "외국인"
+    ]
+  },
+  {
+    "id": "where-are-homes",
+    "question": "Where are the homes?",
+    "answer": "Three in Busan — Yeongdo (ocean view, 2 bedrooms), Haeundae beachfront and Songdo beachfront — one in Daegu near Manchon Station, and a share house in Seorae Village, Seocho-gu, Seoul.",
+    "tags": [
+      "where",
+      "location",
+      "busan",
+      "daegu",
+      "seoul",
+      "address",
+      "위치",
+      "주소"
+    ]
+  },
+  {
+    "id": "more-photos",
+    "question": "Can I see more photos?",
+    "answer": "Each home has a full photo set on its booking page. Ask us for a video walk-through before you book if you would like one.",
+    "tags": [
+      "photos",
+      "photo",
+      "pictures",
+      "video",
+      "사진",
+      "영상"
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T16:41:28+09:00",
+  "statusCheckedAt": "2026-07-11",
+  "source": "operator-status-board (manual, not real-time)",
+  "sourceNote": "Public availability status is maintained manually by the HunaStay operator in Notion ('HunaStay 매물 데이터베이스' → 모집상태 / 사이트노출) and published as a static snapshot. It is NOT real-time and does not guarantee that a home is free. Confirm availability, move-in date and total price in writing via https://hunastay.com/#inquiry before paying.",
+  "availableFromNote": "Move-in date (availableFrom) is null where no date is published; ask the operator.",
+  "privacyNote": "Only a public status label and an optional available-from date per home are published. Deposits, rents, tenants, contracts, debt, unit numbers and every other field are never exported.",
+  "statusLegend": {
+    "available": "Accepting rental inquiries (Notion 모집상태 = 모집중, listed on the website). Not a real-time vacancy guarantee.",
+    "occupied": "Not accepting new rentals right now (Notion 모집상태 = 마감).",
+    "preparing": "Being prepared / not open yet (Notion 모집상태 = 준비중).",
+    "unlisted": "Not shown on the website (Notion 사이트노출 unchecked).",
+    "unknown": "Status not set in Notion."
+  },
+  "homes": {
+    "yeongdo-oceanview-2br": {
+      "status": "available",
+      "availableFrom": null,
+      "lastUpdated": "2026-07-11"
+    },
+    "haeundae-oceanfront-studio": {
+      "status": "available",
+      "availableFrom": null,
+      "lastUpdated": "2026-07-11"
+    },
+    "songdo-beach-studio": {
+      "status": "available",
+      "availableFrom": null,
+      "lastUpdated": "2026-07-11"
+    },
+    "manchon-sunset-house": {
+      "status": "available",
+      "availableFrom": null,
+      "lastUpdated": "2026-07-11"
+    },
+    "seoul-seorae-share-house": {
+      "status": "available",
+      "availableFrom": null,
+      "lastUpdated": "2026-07-11"
+    }
+  }
+}
