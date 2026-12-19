@@ -9,6 +9,8 @@ Read-only **Model Context Protocol (MCP)** server for **HunaStay** — a furnish
 
 > HunaStay is a rental business, not a hotel or tourist lodging. Texts avoid `LodgingBusiness`, `Hotel`, `check-in/out`, `1박`; the MCP server advertises `short-term rental` / `move-in` / `move-out`.
 
+**Repository:** the working copy lives in Pickle's workspace (`hunastay-korea-mcp/`); a versioned mirror is published at `shamooslee/hunastay-korea` under `mcp/` (GitHub app lacked `createRepository`, so a dedicated repo could not be created).
+
 ## MCP tools (6, all read-only)
 
 | Tool | Input | What it returns |
