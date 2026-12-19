@@ -99,6 +99,9 @@
   table.rates tbody tr:last-child th,table.rates tbody tr:last-child td{border-bottom:0}
   .rates-cta{margin:20px 0 0}
   .rate-note{margin:18px 0 0;font-size:13px;color:var(--ink-soft)}
+  .topnav{max-width:980px;margin:0 auto;padding:20px 22px 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;font-weight:600}
+  .topnav a{color:var(--sea);text-decoration:none}
+  .topnav a:hover{text-decoration:underline}
   @media (max-width:760px){
     table.rates{border-radius:16px;border:1px solid var(--line);background:var(--white);overflow:hidden;font-size:14px}
     table.rates thead{display:none}
@@ -118,6 +121,15 @@
 </head>
 <body>
 
+<nav class="topnav" aria-label="On this page">
+  <a href="#rentals">Rental homes</a>
+  <a href="#rates">Rates &amp; terms</a>
+  <a href="#how">How it works</a>
+  <a href="#homestay">Homestay program</a>
+  <a href="#inquiry">Inquiry</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">HunaStay · Furnished homes in Busan, Daegu &amp; Seoul</p>
@@ -127,6 +139,11 @@
       from one week up to twelve months: an ocean-view two-bedroom in Yeongdo, studios in front
       of Haeundae and Songdo beaches, a private room at Manchon Station in Daegu, and a private
       room in a three-room share flat in Seoul. Bring a suitcase; everything else is already there.
+    </p>
+    <p class="lede" style="font-size:15px;margin:-8px 0 20px">
+      <b>Two separate programs:</b> ① <a href="#rentals">Furnished Short-Term Rentals</a> (five homes, 7 nights to 12 months)
+      and ② an <a href="#homestay">International Student Homestay</a> with a Korean host family in Daegu and Seoul —
+      a family homestay, not a rental.
     </p>
     <div class="hero-facts">
       <span><b>Term</b> · 7 nights to 12 months, renewable by agreement</span>
@@ -431,6 +448,51 @@
   </div>
 </section>
 
+<section id="homestay">
+  <div class="wrap">
+    <p class="eyebrow">Program 2 · Separate from the rental homes</p>
+    <h2>HunaStay International Homestay Program</h2>
+    <p class="sub">
+      HunaStay runs two distinct programs. The five homes on this page are
+      <b>Furnished Short-Term Rentals</b> — 7 nights to 12 months, self move-in, no host family or meals.
+      The other is an <b>International Student Homestay</b>: an exchange student lives with a Korean host
+      family in Daegu or Seoul, sharing the family's daily life. It is not a rental, and the rental rates
+      above do not apply to it.
+    </p>
+    <div class="grid2">
+      <div>
+        <h3 style="font-size:19px;margin:0 0 10px">Living with a Korean host family</h3>
+        <p class="desc" style="margin-top:0">
+          Since 2019, HunaStay has hosted exchange students from Italy, Germany, Japan, the United States
+          and elsewhere. The student lives as part of the family: meals together, family trips and
+          cultural activities, birthdays and holidays, and help settling into school and everyday life
+          in Korea. The host family keeps in touch with the student and with the student's parents.
+          This is a family homestay experience, not a furnished rental.
+        </p>
+        <a class="btn" href="https://hunastay-v2.vercel.app/" target="_blank" rel="noopener">See the homestay program</a>
+        <a class="btn ghost" href="https://wa.me/821092617170?text=Hello%20HunaStay!%20I%20would%20like%20to%20ask%20about%20the%20International%20Student%20Homestay%20program." target="_blank" rel="noopener">WhatsApp +82 10-9261-7170</a>
+      </div>
+      <div class="note">
+        <p style="margin:0 0 10px"><b>Homestay at a glance</b></p>
+        <ul class="facts" style="margin-bottom:0">
+          <li>International Student Homestay — not a rental</li>
+          <li>Korean host family, Daegu and Seoul</li>
+          <li>Hosting exchange students since 2019</li>
+          <li>Students from Italy, Germany, Japan, the US and more</li>
+          <li>Meals, family trips, school &amp; daily-life support</li>
+          <li>Contact with the student and parents</li>
+          <li>Fees and terms confirmed individually</li>
+        </ul>
+        <p style="margin:14px 0 0">
+          Program details: <a href="https://hunastay-v2.vercel.app/" target="_blank" rel="noopener">hunastay-v2.vercel.app</a><br>
+          Email: <a href="mailto:thewidekorea@gmail.com?subject=HunaStay%20homestay%20inquiry">thewidekorea@gmail.com</a><br>
+          Or use the <a href="#inquiry">inquiry form</a> and write "homestay" in your message.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="inquiry">
   <div class="wrap">
     <h2>Direct &amp; Long-Term Inquiry</h2>
@@ -510,6 +572,8 @@
       <dd>Three in Busan — Yeongdo (ocean view, 2 bedrooms), Haeundae beachfront and Songdo beachfront — one in Daegu near Manchon Station, and a share house in Seorae Village, Seocho-gu, Seoul.</dd>
       <dt>Can I see more photos?</dt>
       <dd>Each home has a full photo set on its booking page. Ask us for a video walk-through before you book if you would like one.</dd>
+      <dt>Does HunaStay also run a homestay program?</dt>
+      <dd>Yes — as a separate program from these rentals. HunaStay International Homestay places an international student with a Korean host family in Daegu or Seoul, hosting exchange students since 2019. It is a family homestay, not a rental, and the rental rates on this page do not apply to it. Details are at <a href="https://hunastay-v2.vercel.app/">hunastay-v2.vercel.app</a>; ask through the <a href="#inquiry">inquiry form</a> (write “homestay”), WhatsApp +82 10-9261-7170, or <a href="mailto:thewidekorea@gmail.com">thewidekorea@gmail.com</a>.</dd>
     </dl>
   </div>
 </section>
@@ -645,6 +709,30 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hunastay.com/#homestay",
+  "name": "HunaStay International Homestay Program",
+  "serviceType": "International Student Homestay",
+  "description": "International exchange students live with a Korean host family in Daegu or Seoul: meals together, family trips and cultural activities, help settling into school and daily life in Korea, and regular contact between the host family and the student's parents. HunaStay has hosted exchange students from Italy, Germany, Japan, the United States and elsewhere since 2019. This is a family homestay program, separate from HunaStay's furnished short-term rentals, and is not a rental; fees and terms are confirmed individually.",
+  "provider": {"@id": "https://hunastay.com/#org"},
+  "areaServed": ["Daegu", "Seoul"],
+  "audience": {"@type": "Audience", "audienceType": "International students and exchange students"},
+  "availableLanguage": ["English", "Korean"],
+  "url": "https://hunastay-v2.vercel.app/",
+  "mainEntityOfPage": "https://hunastay.com/#homestay",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "homestay inquiries",
+    "telephone": "+82-10-9261-7170",
+    "email": "thewidekorea@gmail.com",
+    "availableLanguage": ["English", "Korean"]
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
@@ -693,6 +781,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Each home has a full photo set on its booking page. Ask us for a video walk-through before you book if you would like one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does HunaStay also run a homestay program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — as a separate program from these rentals. HunaStay International Homestay places an international student with a Korean host family in Daegu or Seoul, hosting exchange students since 2019. It is a family homestay, not a rental, and the rental rates on this page do not apply to it. Details are at https://hunastay-v2.vercel.app/; ask through the inquiry form (write “homestay”), WhatsApp +82 10-9261-7170, or thewidekorea@gmail.com."
       }
     }
   ]

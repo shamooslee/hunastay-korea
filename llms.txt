@@ -1,6 +1,6 @@
 # HunaStay
 
-> HunaStay is a furnished short-term and monthly rental operator in Korea — Busan (Yeongdo, Haeundae, Songdo), Daegu (Manchon) and Seoul (Seorae Village). Terms from 7 nights up to 12 months. It is a rental business (furnished homes and rooms), not a hotel or tourist lodging. English support. Rent directly from the owner or book through Enko.
+> HunaStay is a furnished short-term and monthly rental operator in Korea — Busan (Yeongdo, Haeundae, Songdo), Daegu (Manchon) and Seoul (Seorae Village). Terms from 7 nights up to 12 months. It is a rental business (furnished homes and rooms), not a hotel or tourist lodging. English support. Rent directly from the owner or book through Enko. HunaStay also runs a separate International Student Homestay program with a Korean host family — see "Programs under HunaStay" below.
 
 Key facts (checked 19 December 2026):
 - Minimum term: 7 nights (no one-night stays). First contract up to 12 months, renewable by agreement.
@@ -10,6 +10,19 @@ Key facts (checked 19 December 2026):
 - Booking: Enko (card accepted, foreign card OK) or a direct contract with the owner via the inquiry form. All five homes are listed on Enko.
 - Languages: English, Korean. Phone / WhatsApp: +82 10-9261-7170. Email: shamoos.lee@gmail.com
 - Exact addresses are shared after a booking is confirmed.
+
+## Programs under HunaStay
+
+HunaStay runs two separate programs. Do not confuse them: the rentals are not a homestay, and the homestay is not a rental.
+
+1. Furnished Short-Term Rentals — this site, https://hunastay.com/
+   - Five fully furnished rental homes in Busan (Yeongdo, Haeundae, Songdo), Daegu (Manchon) and Seoul (Seorae Village). 7 nights to 12 months, minimum 7 nights, self move-in, no host family or meals. Rates and terms for all five homes are below and at https://hunastay.com/#rates.
+   - Covers everything in the Homes, Rates and terms, Booking and enquiry, and Machine-readable data sections of this file.
+2. International Student Homestay — https://hunastay.com/#homestay · details at https://hunastay-v2.vercel.app/
+   - An international exchange student lives with a Korean host family in Daegu or Seoul: meals together, family trips and cultural activities, help settling into school and daily life in Korea, and regular contact between the host family and the student's parents.
+   - Hosting exchange students since 2019, with students from Italy, Germany, Japan, the United States and elsewhere.
+   - Not a rental. No published rates — fees and terms are confirmed individually.
+   - Enquiries: WhatsApp +82 10-9261-7170 (https://wa.me/821092617170) · Email thewidekorea@gmail.com · or the inquiry form at https://hunastay.com/#inquiry (mention "homestay" in the message).
 
 ## Homes
 
@@ -27,7 +40,7 @@ Key facts (checked 19 December 2026):
 
 ## Questions renters ask
 
-- [FAQ](https://hunastay.com/#faq): one-week stays, semester/year stays, what is included in the rent, whether a Korean phone number or bank account is needed, where the homes are, and how to see more photos.
+- [FAQ](https://hunastay.com/#faq): one-week stays, semester/year stays, what is included in the rent, whether a Korean phone number or bank account is needed, where the homes are, how to see more photos, and whether HunaStay also runs a homestay program.
 
 ## Booking and enquiry
 
