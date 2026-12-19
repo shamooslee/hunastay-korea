@@ -51,6 +51,8 @@ HunaStay runs two separate programs. Do not confuse them: the rentals are not a 
 
 - [Listings JSON](https://hunastay.com/api/listings.json): all five homes with facts and rates.
 - [Rates JSON](https://hunastay.com/api/rates.json): weekly/monthly rates, deposit, cleaning, minimum term, long-stay discounts.
+- [Availability JSON](https://hunastay.com/api/availability.json): manual public availability status per home (available / occupied / preparing, optional available-from date). Not real-time — confirm in writing.
+- [MCP server](https://mcp.hunastay.com/mcp): read-only Model Context Protocol endpoint (Streamable HTTP, no authentication) — tools: list_properties, get_property, estimate_rental_rate, get_rates, search_faq, get_booking_link. Service card: https://mcp.hunastay.com/
 - [OpenAPI description](https://hunastay.com/openapi.json)
 - [Sitemap](https://hunastay.com/sitemap.xml)
 
