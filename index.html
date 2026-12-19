@@ -83,6 +83,26 @@
   #inquiry-status.ok{display:block;background:var(--sea-soft);color:var(--ink)}
   #inquiry-status.err{display:block;background:#fbeee9;color:#7a2d16}
   footer{padding:40px 0 60px;color:var(--ink-soft);font-size:13px;border-top:1px solid var(--line)}
+  table.rates{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;line-height:1.5;
+    background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  table.rates th,table.rates td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  table.rates thead th{background:var(--sea-soft);color:var(--sea);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.35}
+  table.rates tbody th{font-size:14px;min-width:132px}
+  table.rates tbody th .where{display:block;font-size:10.5px;margin-top:3px;letter-spacing:.08em}
+  table.rates small{display:block;color:var(--ink-soft);font-size:11.5px;margin-top:3px}
+  table.rates tbody tr:last-child th,table.rates tbody tr:last-child td{border-bottom:0}
+  .rates-cta{margin:20px 0 0}
+  .rate-note{margin:18px 0 0;font-size:13px;color:var(--ink-soft)}
+  @media (max-width:760px){
+    table.rates{border-radius:16px;border:1px solid var(--line);background:var(--white);overflow:hidden;font-size:14px}
+    table.rates thead{display:none}
+    table.rates,table.rates tbody,table.rates tr,table.rates th,table.rates td{display:block;width:auto}
+    table.rates tr{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+    table.rates tbody tr:last-child{border-bottom:0}
+    table.rates tbody th{font-size:17px;min-width:0;padding:0 0 8px;border:0}
+    table.rates td{border:0;padding:5px 0}
+    table.rates td::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--sea)}
+  }
   @media (max-width:640px){
     h1{font-size:30px} .shots{grid-template-columns:1fr 1fr} .shots .lead{grid-row:auto;grid-column:span 2;min-height:0;aspect-ratio:4/3}
     .grid2{grid-template-columns:1fr}
@@ -105,13 +125,13 @@
     <div class="hero-facts">
       <span><b>Term</b> · 7 nights to 12 months, renewable by agreement</span>
       <span><b>No one-night stays</b></span>
-      <span><b>Rent from</b> · ₩495,000 / month (incl. maintenance)</span>
+      <span><b>Rent from</b> · ₩450,000 / month (rent + utilities)</span>
       <span><b>Cleaning</b> · from ₩30,000</span>
       <span><b>Deposit</b> · from ₩300,000</span>
       <span><b>Move-in</b> · self move-in</span>
       <span><b>Languages</b> · English, Korean</span>
     </div>
-    <p class="hero-cta"><a class="btn" href="#inquiry">Direct &amp; long-term inquiry — no platform fee</a></p>
+    <p class="hero-cta"><a class="btn" href="#inquiry">Direct &amp; long-term inquiry — no platform fee</a><a class="btn ghost" href="#rates">Rates &amp; terms at a glance</a></p>
   </div>
 </header>
 
@@ -147,10 +167,10 @@
           kitchen, washing machine, air conditioning and heating. Parking by prior arrangement.
         </p>
         <ul class="facts">
-          <li>2 bedrooms · 1 bath · 59 m² · up to 4 guests</li>
+          <li>2 bedrooms · 1 bath · 59 m² · up to 4 residents</li>
           <li>17F ocean view</li>
           <li>Workspace &amp; Wi-Fi</li>
-          <li>Cleaning ₩100,000 once, at check-out</li>
+          <li>Cleaning ₩100,000 once, at move-out</li>
           <li>Deposit ₩300,000 / ₩1,000,000 / ₩1,500,000 by term</li>
           <li>6+ months: high-deposit option, ₩1,000,000/month</li>
           <li>Rent paid in advance · deposit back within 7 days</li>
@@ -172,7 +192,7 @@
             <p class="where">Busan · Haeundae</p>
             <h3>Haeundae Oceanfront Studio — pool, gym, free parking</h3>
           </div>
-          <p class="price">₩2,420,000 <small>per month · rent ₩2,000,000 + maintenance ₩200,000</small><span class="alt"><small>Weekly &amp; monthly options available on the booking page</small></span></p>
+          <p class="price">₩2,200,000 <small>per month · rent ₩2,000,000 + utilities ₩200,000</small><span class="alt"><small>₩2,420,000 / 30 nights on Enko (incl. service fee) · weekly &amp; monthly options on the booking page</small></span></p>
         </div>
         <p class="desc">
           A furnished 45 m² studio in a premium condominium directly in front of Haeundae beach.
@@ -205,7 +225,7 @@
             <p class="where">Busan · Songdo Beach</p>
             <h3>Songdo Beach Studio — king bed, beachfront, 45 m²</h3>
           </div>
-          <p class="price">₩825,000 <small>per month (incl. maintenance)</small><span class="alt"><small>Weekly &amp; monthly options available on the booking page</small></span></p>
+          <p class="price">₩750,000 <small>per month · rent ₩600,000 + utilities ₩150,000</small><span class="alt"><small>₩825,000 / 30 nights on Enko (incl. service fee) · weekly &amp; monthly options on the booking page</small></span></p>
         </div>
         <p class="desc">
           A bright 45 m² studio facing Songdo Beach. King bed, private bathroom, full kitchen with
@@ -238,7 +258,7 @@
             <p class="where">Daegu · Manchon Station</p>
             <h3>Manchon Sunset House — own kitchen &amp; bathroom</h3>
           </div>
-          <p class="price">₩495,000 <small>per month (incl. maintenance)</small><span class="alt"><small>Weekly &amp; monthly options available on the booking page</small></span></p>
+          <p class="price">₩450,000 <small>per month · rent ₩350,000 + utilities ₩100,000 (Room 305)</small><span class="alt"><small>Room 303: rent ₩500,000 + utilities ₩100,000 · on Enko ₩495,000 / 30 nights (incl. service fee)</small></span></p>
         </div>
         <p class="desc">
           A private single room near Manchon Station, with its own kitchen, bathroom and utility
@@ -271,17 +291,17 @@
             <p class="where">Seoul · Seorae Village, Seocho</p>
             <h3>Seoul Seorae Share House — private room in a 3-room flat</h3>
           </div>
-          <p class="price">₩990,000 <small>per month · rent ₩800,000 + maintenance ₩100,000</small><span class="alt"><small>Weekly &amp; monthly options available on the booking page</small></span></p>
+          <p class="price">₩900,000 <small>per month · rent ₩800,000 + utilities ₩100,000</small><span class="alt"><small>₩990,000 / 30 nights on Enko (incl. service fee) · weekly &amp; monthly options on the booking page</small></span></p>
         </div>
         <p class="desc">
           A share flat in Seorae Village, Banpo-dong — three bedrooms, one shared bathroom and a
           shared kitchen, about 15 minutes from the Han River in Banpo and 10 minutes from the
-          subway. Rent a private room (queen and super-single beds, up to 2 guests) or the whole
+          subway. Rent a private room (queen and super-single beds, up to 2 residents) or the whole
           house; RC residence verification can be prepared for foreign residents.
         </p>
         <ul class="facts">
           <li>Private room · shared bath &amp; kitchen</li>
-          <li>Up to 2 guests · 30 m²</li>
+          <li>Up to 2 residents · 30 m²</li>
           <li>Queen + super-single bed</li>
           <li>7 nights minimum</li>
           <li>RC residence document prepared</li>
@@ -296,6 +316,89 @@
       All five homes are on Enko, and you can also rent straight from the owner with no platform
       fee — choose <b>Seoul Seorae Share House</b> (or any home) in the
       <a href="#inquiry">direct inquiry form</a> below to ask about availability and dates.
+      <a href="#rates">Compare rates &amp; terms for all five homes →</a>
+    </p>
+  </div>
+</section>
+
+<section id="rates">
+  <div class="wrap">
+    <h2>Rates &amp; terms at a glance <span class="badge">No platform fee</span></h2>
+    <p class="sub">
+      Owner's rates for all five homes, checked on 19 December 2026. Rent is per 30 nights and the
+      utility (maintenance) fee is a fixed monthly amount. <b>No platform fee — direct contract</b>:
+      book through the form below and you pay rent, utilities and the move-out cleaning only.
+      Final quotes and availability are confirmed in writing.
+    </p>
+    <table class="rates">
+      <thead>
+        <tr>
+          <th scope="col">Home</th>
+          <th scope="col">Weekly · 7 nights</th>
+          <th scope="col">Monthly · 30 nights</th>
+          <th scope="col">Deposit</th>
+          <th scope="col">Cleaning · move-out</th>
+          <th scope="col">Minimum term</th>
+          <th scope="col">Long-stay discount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Yeongdo Oceanview 2BR<span class="where">Busan · Yeongdo</span></th>
+          <td data-label="Weekly · 7 nights"><b>₩700,000</b> + ₩50,000 maintenance<small>₩70,000 Jun–Sep, Dec–Feb</small></td>
+          <td data-label="Monthly · 30 nights"><b>₩2,000,000</b> + ₩200,000 maintenance<small>₩280,000 Jun–Sep, Dec–Feb</small><small>6–12 months: <b>₩1,700,000</b> + ₩250,000</small></td>
+          <td data-label="Deposit">₩300,000 · 1–3 weeks<small>₩1,000,000 · 1–5 months</small><small>₩1,500,000 · 6–12 months</small></td>
+          <td data-label="Cleaning · move-out">₩100,000<small>once</small></td>
+          <td data-label="Minimum term">7 nights</td>
+          <td data-label="Long-stay discount">6–12 months at ₩1,700,000 / month<small>Enko long-stay: 60+ nights 3 free · 90+ 6 · 120+ 12 · 180+ 18 · 365+ 25</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Haeundae Oceanfront Studio<span class="where">Busan · Haeundae</span></th>
+          <td data-label="Weekly · 7 nights">₩466,667 + ₩46,667 utilities<small>7 nights, date-based</small></td>
+          <td data-label="Monthly · 30 nights"><b>₩2,000,000</b> + ₩200,000 utilities</td>
+          <td data-label="Deposit">None on Enko<small>direct contract: ask us</small></td>
+          <td data-label="Cleaning · move-out">₩50,000<small>once</small></td>
+          <td data-label="Minimum term">7 nights</td>
+          <td data-label="Long-stay discount">—</td>
+        </tr>
+        <tr>
+          <th scope="row">Songdo Beach Studio<span class="where">Busan · Songdo</span></th>
+          <td data-label="Weekly · 7 nights">₩140,000 + ₩35,000 utilities<small>7 nights, date-based</small></td>
+          <td data-label="Monthly · 30 nights"><b>₩600,000</b> + ₩150,000 utilities</td>
+          <td data-label="Deposit">None on Enko<small>direct contract: ask us</small></td>
+          <td data-label="Cleaning · move-out">₩50,000<small>once</small></td>
+          <td data-label="Minimum term">7 nights</td>
+          <td data-label="Long-stay discount">Enko long-stay: 60+ nights 3 free · 90+ 6 · 120+ 12 · 180+ 15 · 365+ 25</td>
+        </tr>
+        <tr>
+          <th scope="row">Manchon Sunset House<span class="where">Daegu · Manchon</span></th>
+          <td data-label="Weekly · 7 nights">Room 305: ₩81,667 + ₩23,334<small>Room 303: ₩116,667 + ₩23,334</small></td>
+          <td data-label="Monthly · 30 nights"><b>Room 305: ₩350,000</b> + ₩100,000 utilities<small>Room 303: ₩500,000 + ₩100,000 utilities</small></td>
+          <td data-label="Deposit">None on Enko<small>direct contract: ask us</small></td>
+          <td data-label="Cleaning · move-out">₩30,000<small>once</small></td>
+          <td data-label="Minimum term">7 nights</td>
+          <td data-label="Long-stay discount">—</td>
+        </tr>
+        <tr>
+          <th scope="row">Seoul Seorae Share House<span class="where">Seoul · Seorae Village</span></th>
+          <td data-label="Weekly · 7 nights">₩186,667 + ₩23,334 utilities<small>7 nights, date-based</small></td>
+          <td data-label="Monthly · 30 nights"><b>₩800,000</b> + ₩100,000 utilities</td>
+          <td data-label="Deposit">None on Enko<small>direct contract: ask us</small></td>
+          <td data-label="Cleaning · move-out">₩50,000<small>once</small></td>
+          <td data-label="Minimum term">7 nights</td>
+          <td data-label="Long-stay discount">Enko long-stay: 60+ nights 6 free · 90+ 9 · 120+ 15 · 180+ 24 · 365+ 60</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="rates-cta"><a class="btn" href="#inquiry">No platform fee — direct contract inquiry</a></p>
+    <p class="rate-note">
+      <b>How to read this.</b> Yeongdo has a set weekly rate. The other four homes are priced per
+      night from the 30-night rent (rent ÷ 30 × 7); the 7-night figures are the quotes for
+      4–11 January 2027 (Songdo: 1–8 February 2027) and change with the dates. Utilities are a
+      fixed fee — extra use may be charged. On Enko a service fee is added to the total
+      (30 nights on Enko, cleaning shown separately: Yeongdo ₩2,420,000 · Haeundae ₩2,420,000 ·
+      Songdo ₩825,000 · Daegu ₩495,000 · Seorae ₩990,000). A direct contract through the form
+      above pays no platform fee.
     </p>
   </div>
 </section>
@@ -367,7 +470,7 @@
         </div>
         <div class="field">
           <label for="inq-message">Message / Questions</label>
-          <textarea id="inq-message" name="message" placeholder="Visa, ARC, number of guests, parking, or anything else you would like to ask."></textarea>
+          <textarea id="inq-message" name="message" placeholder="Visa, ARC, number of residents, parking, or anything else you would like to ask."></textarea>
         </div>
         <div class="inquiry-actions">
           <button class="btn" type="submit" id="inq-submit">Send inquiry</button>
@@ -384,7 +487,7 @@
     <h2>Questions renters ask</h2>
     <dl class="faq">
       <dt>Can I rent for just one week?</dt>
-      <dd>Yes — stays from 7 nights are possible at all five homes. Yeongdo is ₩700,000 per week plus maintenance of ₩50,000 (₩70,000 in June–September and December–February), with a ₩300,000 deposit and a one-time ₩100,000 cleaning fee. Weekly rates for the other homes are shown on each booking page.</dd>
+      <dd>Yes — stays from 7 nights are possible at all five homes. Yeongdo is ₩700,000 per week plus maintenance of ₩50,000 (₩70,000 in June–September and December–February), with a ₩300,000 deposit and a one-time ₩100,000 cleaning fee. Weekly rates for the other homes are in the <a href="#rates">rates table</a> above.</dd>
       <dt>Can I stay for a semester or a year?</dt>
       <dd>Yes. The first contract can run up to 12 months and be renewed by mutual agreement. At Yeongdo, 6–12 month stays are ₩1,700,000 per month plus ₩250,000 maintenance, or ₩1,000,000 per month with a deposit from ₩10,000,000 and utilities at cost.</dd>
       <dt>What is included in the rent?</dt>
@@ -417,7 +520,7 @@
   "description": "Fully furnished rental homes in Korea from one week to twelve months: an ocean-view two-bedroom in Yeongdo and beachfront studios in Haeundae and Songdo, Busan, a private room near Manchon Station in Daegu, and a share house in Seorae Village, Seoul.",
   "url": "https://shamooslee.github.io/hunastay-korea/",
   "telephone": "+82-10-9261-7170",
-  "priceRange": "₩495,000 - ₩2,420,000 per month",
+  "priceRange": "₩450,000 - ₩2,200,000 per month (rent + utilities)",
   "currenciesAccepted": "KRW",
   "paymentAccepted": "Credit Card, Debit Card",
   "address": {
@@ -463,7 +566,7 @@
         "image": "https://shamooslee.github.io/hunastay-korea/img/haeundae-1.jpg",
         "url": "https://stay.enko.kr/en/house/61434b2d-bb93-409d-a5eb-a5c2bea3a754"
       },
-      "priceSpecification": {"@type": "UnitPriceSpecification", "price": 2420000, "priceCurrency": "KRW", "unitCode": "MON", "unitText": "4 weeks"},
+      "priceSpecification": {"@type": "UnitPriceSpecification", "price": 2000000, "priceCurrency": "KRW", "unitCode": "MON", "unitText": "1 month (30 nights)", "description": "Plus fixed utilities ₩200,000 per month. 7 nights: ₩466,667 rent + ₩46,667 utilities. On Enko, 30 nights totals ₩2,420,000 incl. service fee."},
       "availability": "https://schema.org/InStock"
     },
     {
@@ -477,7 +580,7 @@
         "image": "https://shamooslee.github.io/hunastay-korea/img/songdo-1.jpg",
         "url": "https://stay.enko.kr/en/house/5a8127ca-6be9-4a99-8d7f-3cbefe84f5eb"
       },
-      "priceSpecification": {"@type": "UnitPriceSpecification", "price": 825000, "priceCurrency": "KRW", "unitCode": "MON", "unitText": "4 weeks"},
+      "priceSpecification": {"@type": "UnitPriceSpecification", "price": 600000, "priceCurrency": "KRW", "unitCode": "MON", "unitText": "1 month (30 nights)", "description": "Plus fixed utilities ₩150,000 per month. 7 nights: ₩140,000 rent + ₩35,000 utilities. On Enko, 30 nights totals ₩825,000 incl. service fee; long-stay offer 60+ nights 3 free up to 365+ nights 25 free."},
       "availability": "https://schema.org/InStock"
     },
     {
@@ -491,7 +594,7 @@
         "image": "https://shamooslee.github.io/hunastay-korea/img/daegu-1.jpg",
         "url": "https://stay.enko.kr/en/house/73d17e67-0920-49cd-a52a-e6b5b35ab91d"
       },
-      "priceSpecification": {"@type": "UnitPriceSpecification", "price": 495000, "priceCurrency": "KRW", "unitCode": "MON", "unitText": "4 weeks"},
+      "priceSpecification": {"@type": "UnitPriceSpecification", "price": 350000, "priceCurrency": "KRW", "unitCode": "MON", "unitText": "1 month (30 nights), Room 305", "description": "Room 305: rent ₩350,000 plus fixed utilities ₩100,000 per month. Room 303: ₩500,000 plus ₩100,000. On Enko, 30 nights totals ₩495,000 (Room 305) or ₩660,000 (Room 303) incl. service fee."},
       "availability": "https://schema.org/InStock"
     },
     {
@@ -499,14 +602,14 @@
       "itemOffered": {
         "@type": "Apartment",
         "name": "Seoul Seorae Share House",
-        "description": "Private room in a three-room share flat in Seorae Village, Seocho-gu, Seoul. Shared bathroom and kitchen, up to 2 guests. Weekly (from 1 week) and monthly options available on the booking page.",
+        "description": "Private room in a three-room share flat in Seorae Village, Seocho-gu, Seoul. Shared bathroom and kitchen, up to 2 residents. Weekly (from 1 week) and monthly options available on the booking page.",
         "numberOfRooms": 3,
         "floorSize": {"@type": "QuantitativeValue", "value": 30, "unitCode": "MTK"},
         "address": {"@type": "PostalAddress", "addressLocality": "Seocho-gu, Seoul", "addressCountry": "KR"},
         "image": "https://shamooslee.github.io/hunastay-korea/img/seorae-1.jpg",
         "url": "https://stay.enko.kr/en/house/d159ed1d-42aa-4111-9890-2587e1a04126"
       },
-      "priceSpecification": {"@type": "UnitPriceSpecification", "price": 990000, "priceCurrency": "KRW", "unitCode": "MON", "unitText": "30 nights", "description": "Rent ₩800,000 + maintenance ₩100,000 per 30 nights"},
+      "priceSpecification": {"@type": "UnitPriceSpecification", "price": 800000, "priceCurrency": "KRW", "unitCode": "MON", "unitText": "1 month (30 nights)", "description": "Rent ₩800,000 + fixed utilities ₩100,000 per 30 nights. 7 nights: ₩186,667 rent + ₩23,334 utilities. On Enko, 30 nights totals ₩990,000 incl. service fee; long-stay offer 60+ nights 6 free up to 365+ nights 60 free."},
       "availability": "https://schema.org/InStock"
     }
   ]
@@ -519,7 +622,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "Can I rent for just one week in Korea?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Stays from 7 nights are possible at all five homes. Yeongdo is ₩700,000 per week plus maintenance of ₩50,000 (₩70,000 in June–September and December–February), a ₩300,000 deposit and a one-time ₩100,000 cleaning fee. Weekly rates for the other homes are shown on each booking page."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Stays from 7 nights are possible at all five homes. Yeongdo is ₩700,000 per week plus maintenance of ₩50,000 (₩70,000 in June–September and December–February), a ₩300,000 deposit and a one-time ₩100,000 cleaning fee. Weekly rates for the other homes are in the rates table on this page."}},
     {"@type": "Question", "name": "Can I rent for a semester or a year in Korea?",
      "acceptedAnswer": {"@type": "Answer", "text": "Yes. The first contract can run up to 12 months and be renewed by mutual agreement. At Yeongdo, 6–12 month stays are ₩1,700,000 per month plus ₩250,000 maintenance, or ₩1,000,000 per month with a deposit from ₩10,000,000 and utilities at cost."}},
     {"@type": "Question", "name": "What is included in the rent?",
@@ -527,7 +630,7 @@
     {"@type": "Question", "name": "Do I need a Korean phone number or bank account to rent?",
      "acceptedAnswer": {"@type": "Answer", "text": "No. Enko bookings can be paid with a card issued abroad, and for Yeongdo the payment method is agreed when the quote is confirmed. We answer in English."}},
     {"@type": "Question", "name": "Where are the homes located?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Three in Busan — Yeongdo ocean view, Haeundae beachfront and Songdo beachfront — and one in Daegu near Manchon Station."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "Three in Busan — Yeongdo ocean view, Haeundae beachfront and Songdo beachfront — one in Daegu near Manchon Station, and a share house in Seorae Village, Seocho-gu, Seoul."}}
   ]
 }
 </script>
