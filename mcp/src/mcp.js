@@ -384,7 +384,7 @@ export function createMcpServer({ getData }) {
         availability: availabilityBlock(data, l),
         contact: {
           email: "shamoos.lee@gmail.com",
-          phoneWhatsApp: "+82-10-9261-7170",
+          phoneWhatsApp: "+82-10-4222-4442",
           website: "https://hunastay.com/",
         },
         notes: [

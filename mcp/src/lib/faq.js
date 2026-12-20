@@ -52,7 +52,7 @@ export function searchFaq(faq, query) {
     matches,
     note: matches.length
       ? `Found ${matches.length} matching FAQ entr${matches.length === 1 ? "y" : "ies"} (ranked by keyword relevance).`
-      : "No published FAQ matched. Ask the operator via the inquiry form: https://hunastay.com/#inquiry (email shamoos.lee@gmail.com, WhatsApp +82 10-9261-7170).",
+      : "No published FAQ matched. Ask the operator via the inquiry form: https://hunastay.com/#inquiry (email shamoos.lee@gmail.com, WhatsApp +82 10-4222-4442).",
     allQuestions: faq.map((f) => f.question),
   };
 }
