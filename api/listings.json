@@ -190,7 +190,7 @@
             "utilities": 200000
           }
         ],
-        "deposit": "None on Enko; long stays: ask us",
+        "deposit": "None on Enko; long terms: ask us",
         "cleaningFee": 50000,
         "cleaningTiming": "once, at move-out",
         "promotion": {
@@ -286,7 +286,7 @@
             "utilities": 150000
           }
         ],
-        "deposit": "None on Enko; long stays: ask us",
+        "deposit": "None on Enko; long terms: ask us",
         "cleaningFee": 50000,
         "cleaningTiming": "once, at move-out",
         "enkoLongStayFreeNights": [
@@ -373,7 +373,7 @@
       ],
       "rates": {
         "summary": "Room 305 KRW 450,000/month total; Room 303 KRW 600,000/month total",
-        "deposit": "None on Enko; long stays: ask us",
+        "deposit": "None on Enko; long terms: ask us",
         "cleaningFee": 30000,
         "cleaningTiming": "once, at move-out"
       },
@@ -426,7 +426,7 @@
             "utilities": 100000
           }
         ],
-        "deposit": "None on Enko; long stays: ask us",
+        "deposit": "None on Enko; long terms: ask us",
         "cleaningFee": 50000,
         "cleaningTiming": "once, at move-out",
         "enkoLongStayFreeNights": [

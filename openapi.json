@@ -37,7 +37,7 @@
     "/api/rates.json": {
       "get": {
         "operationId": "getRates",
-        "summary": "Rates, deposit, cleaning, minimum term and long-stay discounts",
+        "summary": "Rates, deposit, cleaning, minimum term and long-term discounts",
         "responses": {
           "200": {
             "description": "Rates document",

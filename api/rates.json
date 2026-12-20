@@ -8,7 +8,7 @@
   "maximumContractMonths": 12,
   "notes": [
     "Year-end move-in offer (Haeundae Oceanfront Studio only, move in 21 Dec 2026 - 11 Jan 2027): 10% off the monthly rent. 30 nights KRW 1,780,000 rent + 200,000 utilities + 50,000 cleaning = KRW 2,030,000 direct (one booking only); 7-29 nights also 10% off (7 nights KRW 512,000 incl. cleaning). On Enko the reduced rent is applied: 30 nights KRW 2,233,000 total incl. Enko service fee and cleaning; 7 nights KRW 563,201 (checked 2026-12-20). Regular rates apply again after the offer period.",
-    "Yeongdo has a set weekly rate. For the other four homes, stays shorter than 30 nights are pro-rated from the 30-night rent (rent / 30 * 7); the 7-night figures are quotes for 4-11 January 2027 (Songdo: 1-8 February 2027) and change with the dates.",
+    "Yeongdo has a set weekly rate. For the other four homes, terms shorter than 30 nights are pro-rated from the 30-night rent (rent / 30 * 7); the 7-night figures are quotes for 4-11 January 2027 (Songdo: 1-8 February 2027) and change with the dates.",
     "Utilities are a fixed fee; extra use may be charged.",
     "Bookings made on a platform follow that platform's own prices and terms.",
     "Prices are subject to availability and confirmed in writing before payment."
@@ -53,7 +53,7 @@
       ],
       "cleaningFee": 100000,
       "minimumTermNights": 7,
-      "longStayDiscount": "6-12 months at KRW 1,700,000/month; Enko long-stay 60+ nights 3 free, 90+ 6, 120+ 12, 180+ 18, 365+ 25"
+      "longStayDiscount": "6-12 months at KRW 1,700,000/month; Enko long-term 60+ nights 3 free, 90+ 6, 120+ 12, 180+ 18, 365+ 25"
     },
     {
       "slug": "haeundae-oceanfront-studio",
@@ -72,7 +72,7 @@
           "utilities": 200000
         }
       ],
-      "deposit": "None on Enko; long stays: ask us",
+      "deposit": "None on Enko; long terms: ask us",
       "cleaningFee": 50000,
       "minimumTermNights": 7,
       "longStayDiscount": null,
@@ -135,10 +135,10 @@
           "utilities": 150000
         }
       ],
-      "deposit": "None on Enko; long stays: ask us",
+      "deposit": "None on Enko; long terms: ask us",
       "cleaningFee": 50000,
       "minimumTermNights": 7,
-      "longStayDiscount": "Enko long-stay 60+ nights 3 free, 90+ 6, 120+ 12, 180+ 15, 365+ 25"
+      "longStayDiscount": "Enko long-term 60+ nights 3 free, 90+ 6, 120+ 12, 180+ 15, 365+ 25"
     },
     {
       "slug": "manchon-sunset-house",
@@ -168,7 +168,7 @@
           "utilities": 100000
         }
       ],
-      "deposit": "None on Enko; long stays: ask us",
+      "deposit": "None on Enko; long terms: ask us",
       "cleaningFee": 30000,
       "minimumTermNights": 7,
       "longStayDiscount": null
@@ -189,10 +189,10 @@
           "utilities": 100000
         }
       ],
-      "deposit": "None on Enko; long stays: ask us",
+      "deposit": "None on Enko; long terms: ask us",
       "cleaningFee": 50000,
       "minimumTermNights": 7,
-      "longStayDiscount": "Enko long-stay 60+ nights 6 free, 90+ 9, 120+ 15, 180+ 24, 365+ 60"
+      "longStayDiscount": "Enko long-term 60+ nights 6 free, 90+ 9, 120+ 15, 180+ 24, 365+ 60"
     }
   ]
 }
