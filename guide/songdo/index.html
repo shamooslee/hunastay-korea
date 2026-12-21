@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>송도 비치 입주 안내 · Songdo Beach Studio Guest Guide</title>
+<meta name="description" content="예약 확정 손님께 보내는 송도 비치 입주 안내 (비공개 페이지)" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="theme-color" content="#0d4f63" />
+<style>
+  :root{--ink:#10222b;--ink-soft:#4d6069;--sand:#f6f1ea;--sea:#0d4f63;--sea-2:#e6f0f3;--line:#ded6ca;--white:#fffdfa}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:"Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:var(--sea)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  .topnav{max-width:980px;margin:0 auto;padding:18px 22px 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;font-weight:600}
+  .topnav a{color:var(--sea);text-decoration:none}
+  .topnav a:hover{text-decoration:underline}
+  .hero{padding:22px 0 0}
+  .hero-card{display:grid;grid-template-columns:1.2fr .8fr;background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+  .hero-copy{padding:34px 36px 26px}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--sea);font-weight:700;margin:0}
+  h1{font-size:40px;line-height:1.15;margin:10px 0;letter-spacing:-.02em}
+  h1 span{color:var(--ink-soft);font-weight:500;font-size:.72em}
+  .lede{font-size:16.5px;color:var(--ink-soft);margin:0 0 16px}
+  .pill{display:inline-block;background:var(--sea-2);color:var(--sea);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;margin:0 6px 6px 0}
+  .hero-img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+  .legend{font-size:12.5px;color:var(--ink-soft);margin:12px 4px 0}
+  .dv{color:#6b7c85;border-bottom:1px dotted #b9c4ca}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+  .quick a{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;text-decoration:none;color:var(--sea)}
+  .quick a:hover{background:var(--sea-2)}
+  main{padding-top:4px;padding-bottom:40px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px 28px 22px;margin-top:16px}
+  .sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+  .sec-num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--sea);color:#fff;font-size:13px;font-weight:700;align-items:center;justify-content:center}
+  h2{font-size:22px;margin:0;letter-spacing:-.01em}
+  .en{color:var(--ink-soft);font-weight:500;font-size:13.5px}
+  h3{font-size:14px;margin:20px 0 6px;color:var(--sea);letter-spacing:.02em}
+  .addr-line{font-size:17px;font-weight:700;margin:0}
+  .addr-sub{margin:2px 0 8px;color:var(--ink-soft);font-size:14.5px}
+  .btnrow{margin:6px 0 0}
+  .btn{display:inline-block;background:var(--sea);color:#fff;text-decoration:none;border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px;margin:4px 6px 0 0}
+  .btn.ghost{background:var(--white);color:var(--sea);border:1px solid var(--line)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+  .tile{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbf8f4}
+  .tile-k{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);font-weight:700}
+  .tile-v{display:block;font-size:16px;font-weight:700}
+  .tile-s{display:block;font-size:13px;color:var(--ink-soft)}
+  .route-row{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .route-row:last-child{border-bottom:0}
+  .bus{display:inline-block;background:var(--sea-2);color:var(--sea);font-weight:700;border-radius:6px;padding:0 7px;margin-left:3px;font-size:13px}
+  .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:6px}
+  .place{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fbf8f4}
+  .place:hover{border-color:var(--sea)}
+  .place b{display:block;font-size:15px}
+  .place span{display:block;font-size:13px;color:var(--ink-soft)}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .rule{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbf8f4;font-size:14.5px}
+  .rule b{display:block;font-size:15px}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .steps li{display:flex;gap:12px;align-items:flex-start}
+  .step-n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--sea-2);color:var(--sea);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+  .links{display:flex;flex-wrap:wrap;gap:8px}
+  .links a{display:inline-block;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:14px;font-weight:600}
+  .note{background:#fbf8f4;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--ink-soft);margin:0}
+  footer{padding:26px 0 60px;color:var(--ink-soft);font-size:13px;border-top:1px solid var(--line);margin-top:22px}
+  @media(max-width:720px){
+    .hero-card{grid-template-columns:1fr}
+    .hero-img{min-height:200px;order:-1}
+    .hero-copy{padding:24px 22px 18px}
+    h1{font-size:30px}
+    .card{padding:20px 18px 16px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <a href="https://hunastay.com/">HunaStay</a>
+  <a href="https://hunastay.com/songdo/">Songdo Beach Studio</a>
+  <a href="https://hunastay.com/#inquiry">문의</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">HunaStay · Guest guide</p>
+        <h1>송도 비치 <span>입주 안내</span></h1>
+        <p class="lede">부산 송도해수욕장 바로 앞의 풀옵션 오피스텔. 킹 침대, 로봇청소기, 인덕션, 건조기, 와이파이까지 생활에 필요한 모든 것이 갖춰져 있습니다.</p>
+        <div><span class="pill">45㎡</span><span class="pill">4층</span><span class="pill">오피스텔</span><span class="pill">최대 2명</span><span class="pill">킹 1</span></div>
+      </div>
+      <img class="hero-img" src="/img/songdo-1.jpg" alt="송도 비치 스튜디오 — 송도해수욕장 전망" />
+    </div>
+    <p class="legend">예약을 확정해 주신 분께 보내는 안내예요. <span class="dv">회색 글씨</span>는 일반적인 숙소 안내를 기준으로 채운 기본값이라, 실제와 다르면 알려 주세요.</p>
+  </div>
+</header>
+
+<nav class="quick wrap" aria-label="Sections">
+  <a href="#arrival">🚌 오시는 길</a>
+  <a href="#entry">🔑 출입</a>
+  <a href="#inside">🏠 집 안</a>
+  <a href="#rules">🤫 지켜 주실 것</a>
+  <a href="#trash">🗑️ 쓰레기</a>
+  <a href="#moveout">🧳 퇴실</a>
+  <a href="#links">🔗 참고 링크</a>
+  <a href="#contact">💬 연락</a>
+</nav>
+
+<main class="wrap">
+<section id="arrival" class="card">
+  <div class="sec-head"><span class="sec-num">1</span><h2>오시는 길</h2><span class="en">Getting here</span></div>
+  <p class="addr-line">부산 서구 송도해수욕장 앞</p>
+  <p class="addr-sub"><span class="dv">정확한 주소는 예약 확정 후 안내드려요.</span></p>
+  <p class="btnrow"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%86%A1%EB%8F%84%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5" target="_blank" rel="noopener">Google 지도</a><a class="btn ghost" href="https://map.naver.com/p/search/%EC%86%A1%EB%8F%84%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5" target="_blank" rel="noopener">네이버 지도</a></p>
+  <div class="tiles"><div class="tile"><span class="tile-k">주차</span><span class="tile-v">무료 주차</span><span class="tile-s"><span class="dv">차량 번호를 알려 주시면 주차 위치·입차 방법을 안내드려요.</span></span></div></div>
+  <h3>🚌 대중교통</h3><p style="margin:0"><span class="dv">지도 앱에서 '송도해수욕장'을 검색해 주세요 — 해변 바로 앞이에요.</span></p>
+</section>
+
+<section id="entry" class="card">
+  <div class="sec-head"><span class="sec-num">2</span><h2>출입</h2><span class="en">Entry</span></div>
+  <p class="addr-line">🔐 도어락</p>
+  <p class="addr-sub"><span class="dv">출입 비밀번호는 입실 당일 문자·WhatsApp으로 안내드려요.</span></p>
+</section>
+
+<section id="inside" class="card">
+  <div class="sec-head"><span class="sec-num">3</span><h2>집 안</h2><span class="en">Inside the home</span></div>
+  <div class="tiles">
+    <div class="tile"><span class="tile-k">공간</span><span class="tile-v">개인 스튜디오 · 개인 욕실 1 · 개인 주방</span></div>
+    <div class="tile"><span class="tile-k">침구</span><span class="tile-v">킹 1</span></div>
+    <div class="tile"><span class="tile-k">냉난방</span><span class="tile-v"><span class="dv">리모컨으로 조절</span></span><span class="tile-s"></span></div>
+    <div class="tile"><span class="tile-k">Wi-Fi</span><span class="tile-s"><span class="dv">입실 안내 메시지에 네트워크 이름·비밀번호를 함께 보내드려요.</span></span></div>
+    <div class="tile"><span class="tile-k">그 밖에</span><span class="tile-v" style="font-size:14.5px">로봇청소기 · 건조기 · 인덕션</span></div>
+  </div>
+  <h3>어메니티</h3>
+  <div><span class="pill">주차</span><span class="pill">엘리베이터</span><span class="pill">CCTV</span><span class="pill">Wi-Fi</span><span class="pill">에어컨</span><span class="pill">건조기</span><span class="pill">로봇청소기</span><span class="pill">인덕션</span><span class="pill">풀옵션</span><span class="pill">바다전망</span></div>
+</section>
+
+<section id="rules" class="card">
+  <div class="sec-head"><span class="sec-num">4</span><h2>지켜 주실 것</h2><span class="en">House rules</span></div>
+
+      <div class="rules">
+        <div class="rule"><b>🕙 조용한 시간</b><span class="dv">밤 10시 ~ 아침 8시</span></div>
+        <div class="rule"><b>🚭 금연</b><span class="dv">실내 금연</span></div>
+        <div class="rule"><b>🐾 반려동물</b><span class="dv">반려동물 동반 불가</span></div>
+        <div class="rule"><b>🔧 파손 시</b><span class="dv">시설·비품이 파손되면 바로 알려 주세요</span></div>
+      </div>
+</section>
+
+<section id="trash" class="card">
+  <div class="sec-head"><span class="sec-num">5</span><h2>쓰레기·분리수거</h2><span class="en">Trash &amp; recycling</span></div>
+
+      <p class="note"><span class="dv">일반·재활용·음식물 쓰레기를 분리수거해 건물 지정 장소에 배출해 주세요. 배출 장소와 요일은 입실 안내에 함께 알려 드려요.</span></p>
+</section>
+
+<section id="moveout" class="card">
+  <div class="sec-head"><span class="sec-num">6</span><h2>퇴실</h2><span class="en">Move-out</span></div>
+
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><b>오전 11시까지</b> <span class="dv">퇴실</span></div></li>
+        <li><span class="step-n">2</span><div><b>정리</b> — <span class="dv">사용한 식기는 설거지하고, 쓰레기는 버리고, 창문은 닫아 주세요.</span></div></li>
+        <li><span class="step-n">3</span><div><b>문 잠금</b> — <span class="dv">도어락을 잠그고 나가시면 돼요. 별도 키 반납은 없어요.</span></div></li>
+      </ol>
+</section>
+
+<section id="links" class="card">
+  <div class="sec-head"><span class="sec-num">7</span><h2>참고 링크</h2><span class="en">Links</span></div>
+
+      <div class="links">
+        <a href="https://hunastay.com/songdo/" target="_blank" rel="noopener">송도 비치 소개 페이지</a>
+        <a href="https://hunastay.com/#rates" target="_blank" rel="noopener">요금·조건</a>
+        <a href="https://hunastay.com/#faq" target="_blank" rel="noopener">자주 묻는 질문</a>
+        <a href="https://hunastay.com/#inquiry" target="_blank" rel="noopener">문의하기</a>
+      </div>
+</section>
+
+<section id="contact" class="card">
+  <div class="sec-head"><span class="sec-num">8</span><h2>연락</h2><span class="en">Contact</span></div>
+
+      <p class="btnrow">
+        <a class="btn" href="https://wa.me/821042224442">WhatsApp +82 10-4222-4442</a>
+        <a class="btn ghost" href="mailto:shamoos.lee@gmail.com">shamoos.lee@gmail.com</a>
+      </p>
+      <p class="legend">이 페이지는 검색에 노출되지 않아요. 링크를 공개 게시판에 올리지는 말아 주세요.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">HunaStay · 송도 비치 (Songdo Beach Studio) · 부산 서구 송도</div>
+</footer>
+
+</body>
+</html>
