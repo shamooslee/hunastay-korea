@@ -8,7 +8,7 @@ import { searchFaq } from "./lib/faq.js";
 import { getListing, summarizeListing } from "./data.js";
 
 export const SERVER_NAME = "hunastay-korea-mcp";
-export const SERVER_VERSION = "1.1.0";
+export const SERVER_VERSION = "1.2.0";
 
 export const SLUGS = [
   "yeongdo-oceanview-2br",
@@ -19,13 +19,16 @@ export const SLUGS = [
 ];
 
 export const LEASE_OPTIONS_NOTE =
-  "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease) directly with the owner (no real estate agent). Lease deposit and terms are discussed on inquiry.";
+  "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Lease deposit and terms are discussed on inquiry.";
+
+export const JEONSE_OPTIONS_NOTE =
+  "Jeonse (lump-sum deposit lease) terms are published for Daegu Manchon Sunset House only: ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee · 2 two-room units — direct with owner or via licensed real estate agent. For the other four homes, lease deposit and terms are discussed on inquiry.";
 
 export const LEASE_ESTIMATE_NOTE =
-  "This server estimates the published short-term and monthly rental rates only. A long-term monthly lease or Jeonse (lump-sum deposit lease) is contracted directly with the owner; lease deposit, lease period and monthly rent are discussed on inquiry via https://hunastay.com/#inquiry and are not estimated here.";
+  "This server estimates the published short-term and monthly rental rates only. A long-term monthly lease or Jeonse (lump-sum deposit lease) is available direct with the owner or through a licensed real estate agent; lease deposit, lease period and monthly rent are discussed on inquiry via https://hunastay.com/#inquiry and are not estimated here.";
 
 const DISCLAIMER =
-  "Estimate only, calculated from HunaStay's published rates. Availability, move-in date and the final total are confirmed in writing via https://hunastay.com/#inquiry before any payment. On Enko a service fee is added to the total; a direct contract through the inquiry form pays no platform fee. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner (no real estate agent); lease deposit and terms are discussed on inquiry.";
+  "Estimate only, calculated from HunaStay's published rates. Availability, move-in date and the final total are confirmed in writing via https://hunastay.com/#inquiry before any payment. On Enko a service fee is added to the total; a direct contract through the inquiry form pays no platform fee. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; lease deposit and terms are discussed on inquiry. Daegu Manchon Sunset House has published Jeonse terms: ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee, 2 two-room units.";
 
 const CITY_ALIASES = {
   busan: "Busan",
@@ -78,15 +81,19 @@ function leaseOptionsBlock(data, listing = null) {
   const longTermLeaseAvailable = listing
     ? listing.longTermLeaseAvailable ?? data.meta.longTermLeaseAvailable ?? null
     : data.meta.longTermLeaseAvailable ?? null;
-  return {
+  const block = {
     longTermLeaseAvailable,
     note: (listing && listing.leaseOptionsNote) || data.meta.leaseOptionsNote || LEASE_OPTIONS_NOTE,
     checkedAt: data.meta.leaseOptionsCheckedAt,
     contract:
-      "Direct with the owner (임대인 직거래) — no real estate agent. Lease deposit, lease period and monthly rent are discussed on inquiry; this server does not estimate them.",
+      "Direct lease with the owner (임대인 직거래) or lease through a licensed real estate agent — both are available. Lease deposit, lease period and monthly rent are discussed on inquiry; this server does not estimate them.",
     estimateNote: LEASE_ESTIMATE_NOTE,
+    jeonseOptionsNote: data.meta.jeonseOptionsNote ?? null,
+    jeonseCheckedAt: data.meta.jeonseOptionsCheckedAt ?? null,
     inquiryUrl: "https://hunastay.com/#inquiry",
   };
+  if (listing && listing.jeonse) block.jeonse = listing.jeonse;
+  return block;
 }
 
 export function createMcpServer({ getData }) {
@@ -99,7 +106,7 @@ export function createMcpServer({ getData }) {
     },
     {
       instructions:
-        "HunaStay is a furnished short-term and monthly rental operator in Korea (Busan, Daegu, Seoul) — not a hotel or tourist lodging. Terms run from 7 nights to 12 months; move-in is self-service. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner (no real estate agent); lease deposit and terms are discussed on inquiry and are never estimated by this server. This server is read-only: it lists rentals, published rates, a manual availability snapshot, FAQs and booking links. It cannot submit an inquiry or take a booking — send renters to https://hunastay.com/#inquiry. Always present prices as estimates to be confirmed in writing, and never describe availability as real-time.",
+        "HunaStay is a furnished short-term and monthly rental operator in Korea (Busan, Daegu, Seoul) — not a hotel or tourist lodging. Terms run from 7 nights to 12 months; move-in is self-service. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; lease deposit and terms are discussed on inquiry and are never estimated by this server (Daegu Manchon Sunset House publishes Jeonse terms: KRW 90,000,000 deposit, negotiable / KRW 50,000 monthly maintenance fee, 2 two-room units). This server is read-only: it lists rentals, published rates, a manual availability snapshot, FAQs and booking links. It cannot submit an inquiry or take a booking — send renters to https://hunastay.com/#inquiry. Always present prices as estimates to be confirmed in writing, and never describe availability as real-time.",
       capabilities: { tools: {}, resources: {} },
     }
   );
@@ -110,7 +117,7 @@ export function createMcpServer({ getData }) {
     {
       title: "List HunaStay rentals",
       description:
-        "List HunaStay furnished short-term and monthly rental homes with published monthly/weekly rates and the operator's public availability status. All five homes are also offered for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner (no real estate agent) — lease deposit and terms are discussed on inquiry, not estimated. Filter by city, number of residents, budget per 30 nights, rental length, amenities, or availability. Read-only. Final availability and price are confirmed in writing via https://hunastay.com/#inquiry.",
+        "List HunaStay furnished short-term and monthly rental homes with published monthly/weekly rates and the operator's public availability status. All five homes are also offered for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; lease deposit and terms are discussed on inquiry, not estimated (Daegu Manchon Sunset House publishes Jeonse terms: KRW 90,000,000 deposit, negotiable / KRW 50,000 monthly maintenance fee, 2 two-room units). Filter by city, number of residents, budget per 30 nights, rental length, amenities, or availability. Read-only. Final availability and price are confirmed in writing via https://hunastay.com/#inquiry.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: z.object({
         city: z
@@ -199,6 +206,7 @@ export function createMcpServer({ getData }) {
           item.capacityUnknown = true;
           item.capacityNote = "Capacity is not published for this home — confirm by inquiry.";
         }
+        if (s.jeonse) item.jeonse = s.jeonse;
         items.push(item);
       }
 
@@ -227,7 +235,7 @@ export function createMcpServer({ getData }) {
     {
       title: "Get one HunaStay rental",
       description:
-        "Full details of one HunaStay rental home: facts (area, bedrooms, bathrooms, capacity, amenities), published rates, rooms (Daegu only), description, image, booking links, the operator's public availability status, and the long-term lease option (long-term monthly lease or Jeonse directly with the owner; lease deposit and terms discussed on inquiry).",
+        "Full details of one HunaStay rental home: facts (area, bedrooms, bathrooms, capacity, amenities), published rates, rooms (Daegu only), description, image, booking links, the operator's public availability status, and the long-term lease option (long-term monthly lease or Jeonse, direct with the owner or through a licensed real estate agent; lease deposit and terms discussed on inquiry; published Jeonse terms for Daegu Manchon Sunset House).",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: z.object({
         slug: z.enum(SLUGS).describe("Listing slug, e.g. 'yeongdo-oceanview-2br'. Use list_properties to see all slugs."),
@@ -256,6 +264,7 @@ export function createMcpServer({ getData }) {
           leaseOptions: {
             longTermLeaseAvailable: l.longTermLeaseAvailable ?? data.meta.longTermLeaseAvailable ?? null,
             note: l.leaseOptionsNote || data.meta.leaseOptionsNote || LEASE_OPTIONS_NOTE,
+            jeonse: l.jeonse || null,
           },
           booking: {
             enko: l.booking?.enko || null,
@@ -277,7 +286,7 @@ export function createMcpServer({ getData }) {
     {
       title: "Estimate HunaStay rent",
       description:
-        "Estimate HunaStay rent for a home and a rental length in nights (minimum 7). Returns rent, utilities/maintenance, one-time move-out cleaning fee, deposit and the total before deposit, with the calculation basis. Yeongdo uses a set weekly rate and monthly tiers (1–5 months, 6–12 months); the other homes are priced per night from the 30-night rent (rent ÷ 30 per night). Items not published for that term are returned as null and listed in askUs. The published rates cover short-term and monthly rentals only — a long-term monthly lease or Jeonse (lump-sum deposit lease) is contracted directly with the owner and its deposit and terms are discussed on inquiry, not estimated here. Estimate only — the final quote is confirmed in writing.",
+        "Estimate HunaStay rent for a home and a rental length in nights (minimum 7). Returns rent, utilities/maintenance, one-time move-out cleaning fee, deposit and the total before deposit, with the calculation basis. Yeongdo uses a set weekly rate and monthly tiers (1–5 months, 6–12 months); the other homes are priced per night from the 30-night rent (rent ÷ 30 per night). Items not published for that term are returned as null and listed in askUs. The published rates cover short-term and monthly rentals only — a long-term monthly lease or Jeonse (lump-sum deposit lease) is available direct with the owner or through a licensed real estate agent, and its deposit and terms are discussed on inquiry, not estimated here. Estimate only — the final quote is confirmed in writing.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: z.object({
         slug: z.enum(SLUGS).describe("Listing slug."),
@@ -311,7 +320,7 @@ export function createMcpServer({ getData }) {
     {
       title: "Get published HunaStay rates",
       description:
-        "Get the published HunaStay rate table (weekly per 7 nights, monthly per 30 nights, deposits, cleaning fees, long-stay notes) for all five homes or one home, with the date the rates were checked. Each home also notes that a long-term monthly lease or Jeonse (lump-sum deposit lease) is available directly with the owner — lease deposit and terms are discussed on inquiry, not estimated.",
+        "Get the published HunaStay rate table (weekly per 7 nights, monthly per 30 nights, deposits, cleaning fees, long-stay notes) for all five homes or one home, with the date the rates were checked. Each home also notes that a long-term monthly lease or Jeonse (lump-sum deposit lease) is available — direct with the owner or through a licensed real estate agent; lease deposit and terms are discussed on inquiry, not estimated. Includes the published Jeonse terms for Daegu Manchon Sunset House (KRW 90,000,000 deposit, negotiable / KRW 50,000 monthly maintenance fee, 2 two-room units).",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: z.object({
         slug: z.enum(SLUGS).optional().describe("Optional listing slug. Omit for the whole rate table."),
@@ -360,7 +369,7 @@ export function createMcpServer({ getData }) {
     {
       title: "Search HunaStay FAQ",
       description:
-        "Search the seven questions renters most often ask HunaStay (minimum term, semester/year contracts, Jeonse or long-term monthly lease directly with the owner, what is included, payment without a Korean phone/bank account, locations, more photos). Returns the best-matching question(s) and answer(s) from https://hunastay.com/.",
+        "Search the seven questions renters most often ask HunaStay (minimum term, semester/year contracts, Jeonse or long-term monthly lease — direct with the owner or through a licensed real estate agent — what is included, payment without a Korean phone/bank account, locations, more photos). Returns the best-matching question(s) and answer(s) from https://hunastay.com/.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: z.object({
         query: z.string().min(1).max(200).describe("Question or keywords, e.g. 'minimum stay' or 'deposit included'."),
@@ -383,7 +392,7 @@ export function createMcpServer({ getData }) {
     {
       title: "Get HunaStay booking / inquiry link",
       description:
-        "Return the booking and inquiry links for a HunaStay home: the Enko listing page (card payment, service fee added), the direct-contract path (inquiry form https://hunastay.com/#inquiry — no platform fee), and the Yeongdo direct booking page. Also notes the long-term lease option (long-term monthly lease or Jeonse directly with the owner; lease deposit and terms discussed on inquiry). This server cannot submit a booking or inquiry.",
+        "Return the booking and inquiry links for a HunaStay home: the Enko listing page (card payment, service fee added), the direct-contract path (inquiry form https://hunastay.com/#inquiry — no platform fee), and the Yeongdo direct booking page. Also notes the long-term lease option (long-term monthly lease or Jeonse, direct with the owner or through a licensed real estate agent; lease deposit and terms discussed on inquiry). This server cannot submit a booking or inquiry.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: z.object({
         slug: z.enum(SLUGS).describe("Listing slug."),
@@ -424,7 +433,7 @@ export function createMcpServer({ getData }) {
         },
         notes: [
           "HunaStay is a furnished short-term and monthly rental operator — not a hotel or tourist lodging. Minimum term is 7 nights; move-in is self-service.",
-          "Long-term lease: all five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner (no real estate agent). For a lease, send the preferred home and dates through https://hunastay.com/#inquiry — lease deposit and terms are discussed on inquiry.",
+          "Long-term lease: all five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available. For a lease, send the preferred home and dates through https://hunastay.com/#inquiry — lease deposit and terms are discussed on inquiry. Daegu Manchon Sunset House: Jeonse ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee, 2 two-room units.",
           "Enko bookings accept cards issued abroad; Enko adds a service fee to the total.",
           "A direct contract through https://hunastay.com/#inquiry pays no platform fee. Send the preferred home, move-in date and rental length; availability and a full quote are confirmed in writing.",
           slug === "yeongdo-oceanview-2br"
@@ -440,7 +449,7 @@ export function createMcpServer({ getData }) {
   server.registerResource(
     "listings",
     "hunastay://listings",
-    { title: "HunaStay listings", description: "All five HunaStay rentals with published rates, availability status and the long-term lease option (long-term monthly lease or Jeonse directly with the owner).", mimeType: "application/json" },
+    { title: "HunaStay listings", description: "All five HunaStay rentals with published rates, availability status and the long-term lease option (long-term monthly lease or Jeonse, direct with the owner or through a licensed real estate agent).", mimeType: "application/json" },
     async (uri) => {
       const data = await getData();
       return {

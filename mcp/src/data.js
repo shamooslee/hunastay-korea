@@ -96,6 +96,8 @@ export async function loadData(env, { fresh = false } = {}) {
       leaseOptionsCheckedAt: listingsDoc.leaseOptionsCheckedAt || ratesDoc.leaseOptionsCheckedAt || null,
       longTermLeaseAvailable: listingsDoc.longTermLeaseAvailable ?? ratesDoc.longTermLeaseAvailable ?? null,
       leaseOptionsNote: listingsDoc.leaseOptionsNote || ratesDoc.leaseOptionsNote || null,
+      jeonseOptionsCheckedAt: listingsDoc.jeonseOptionsCheckedAt || ratesDoc.jeonseOptionsCheckedAt || null,
+      jeonseOptionsNote: listingsDoc.jeonseOptionsNote || ratesDoc.jeonseOptionsNote || null,
       availabilityGeneratedAt: availabilityDoc.generatedAt || null,
       availabilityStatusCheckedAt: availabilityDoc.statusCheckedAt || null,
       availabilitySource: availabilityDoc.source || "manual",
@@ -171,6 +173,7 @@ export function summarizeListing(l) {
     maximumMonths: facts.maximumMonths ?? 12,
     longTermLeaseAvailable: l.longTermLeaseAvailable ?? null,
     leaseOptionsNote: l.leaseOptionsNote ?? null,
+    jeonse: l.jeonse ?? null,
     maxResidents: facts.maxResidents ?? null,
     amenities: facts.amenities || [],
     availability: l.availability

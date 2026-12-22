@@ -4,7 +4,9 @@
   "leaseOptionsCheckedAt": "2026-12-23",
   "source": "https://hunastay.com/",
   "longTermLeaseAvailable": true,
-  "leaseOptionsNote": "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease) directly with the owner (no real estate agent). Lease deposit and terms are discussed on inquiry.",
+  "leaseOptionsNote": "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Lease deposit and terms are discussed on inquiry.",
+  "jeonseOptionsCheckedAt": "2026-12-23",
+  "jeonseOptionsNote": "Jeonse (lump-sum deposit lease) terms are published for Daegu Manchon Sunset House only: ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee · 2 two-room units — direct with owner or via licensed real estate agent. For the other four homes, lease deposit and terms are discussed on inquiry.",
   "business": {
     "name": "HunaStay",
     "type": "furnished short-term and monthly rental operator (not a hotel or tourist lodging)",
@@ -25,7 +27,7 @@
     "minimumStayNights": 7,
     "maximumContractMonths": 12,
     "longTermLeaseAvailable": true,
-    "leaseOptionsNote": "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease) directly with the owner (no real estate agent). Lease deposit and terms are discussed on inquiry.",
+    "leaseOptionsNote": "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Lease deposit and terms are discussed on inquiry.",
     "addressNote": "Exact addresses are shared after a booking is confirmed.",
     "inquiryUrl": "https://hunastay.com/#inquiry",
     "sameAs": [
@@ -44,7 +46,7 @@
       "area": "Dongsam-dong",
       "locationNote": "17F ocean view",
       "longTermLeaseAvailable": true,
-      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Deposit and terms are discussed on inquiry.",
+      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#yeongdo",
       "booking": {
         "direct": "https://hunastay-booking.shamoos-lee.chatgpt.site",
@@ -162,7 +164,7 @@
       "area": "Haeundae",
       "locationNote": "Directly in front of Haeundae beach",
       "longTermLeaseAvailable": true,
-      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Deposit and terms are discussed on inquiry.",
+      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#haeundae",
       "booking": {
         "enko": "https://stay.enko.kr/en/house/61434b2d-bb93-409d-a5eb-a5c2bea3a754",
@@ -256,7 +258,7 @@
       "area": "Songdo Beach",
       "locationNote": "Facing Songdo Beach; beach in front of the building",
       "longTermLeaseAvailable": true,
-      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Deposit and terms are discussed on inquiry.",
+      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#songdo",
       "booking": {
         "enko": "https://stay.enko.kr/en/house/5a8127ca-6be9-4a99-8d7f-3cbefe84f5eb",
@@ -335,7 +337,19 @@
       "area": "Manchon-dong",
       "locationNote": "Near Manchon Station",
       "longTermLeaseAvailable": true,
-      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Deposit and terms are discussed on inquiry.",
+      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit and terms are discussed on inquiry.",
+      "jeonse": {
+        "available": true,
+        "units": 2,
+        "unitType": "two-room",
+        "depositKRW": 90000000,
+        "depositNegotiable": true,
+        "maintenanceKRW": 50000,
+        "currency": "KRW",
+        "note": "Jeonse (lump-sum deposit lease): ₩90,000,000 deposit / ₩50,000 monthly maintenance fee (deposit negotiable · 2 two-room units — direct with owner or via licensed real estate agent).",
+        "noteKo": "전세 9,000만 원 / 관리비 5만 원 (보증금 조절 가능 · 투룸 2실 · 임대인 직거래 또는 공인중개사 계약 가능)",
+        "checkedAt": "2026-12-23"
+      },
       "url": "https://hunastay.com/#daegu",
       "booking": {
         "enko": "https://stay.enko.kr/en/house/73d17e67-0920-49cd-a52a-e6b5b35ab91d",
@@ -402,7 +416,7 @@
       "area": "Seorae Village, Banpo-dong",
       "locationNote": "About 15 minutes from the Han River in Banpo and 10 minutes from the subway",
       "longTermLeaseAvailable": true,
-      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Deposit and terms are discussed on inquiry.",
+      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#seorae",
       "booking": {
         "enko": "https://stay.enko.kr/en/house/d159ed1d-42aa-4111-9890-2587e1a04126",
@@ -471,5 +485,5 @@
       "image": "https://hunastay.com/img/seorae-1.jpg"
     }
   ],
-  "disclaimer": "Prices are in KRW, per the owner's published rates checked 2026-12-19, subject to availability and confirmed in writing before payment. Weekly figures for homes other than Yeongdo are date-based quotes. Direct-contract terms (deposit, availability) are confirmed by inquiry. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner; lease deposit and terms are discussed on inquiry. Availability is not real-time in this file — check the Enko page or send an inquiry."
+  "disclaimer": "Prices are in KRW, per the owner's published rates checked 2026-12-19, subject to availability and confirmed in writing before payment. Weekly figures for homes other than Yeongdo are date-based quotes. Direct-contract terms (deposit, availability) are confirmed by inquiry. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; lease deposit and terms are discussed on inquiry (Daegu Manchon Sunset House: Jeonse ₩90,000,000 deposit, deposit negotiable / ₩50,000 monthly maintenance fee, 2 two-room units). Availability is not real-time in this file — check the Enko page or send an inquiry."
 }
