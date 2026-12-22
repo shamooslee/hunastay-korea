@@ -65,6 +65,29 @@
   dl.faq dd{margin:6px 0 0;color:var(--ink-soft);font-size:15px}
   .badge{display:inline-block;background:var(--sea-soft);color:var(--sea);font-size:11px;font-weight:700;
     letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;vertical-align:middle;margin-left:8px}
+  .filters{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 20px 14px;margin:0 0 26px}
+  .filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+  .filter-row:last-of-type{margin-bottom:0}
+  .filter-label{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);min-width:132px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:inherit;font-size:13.5px;font-weight:600;color:var(--sea);background:transparent;
+    border:1px solid var(--sea);border-radius:999px;padding:6px 14px;line-height:1.35;cursor:pointer}
+  .chip:hover{background:var(--sea-soft)}
+  .chip:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+  .chip[aria-pressed="true"]{background:var(--sea);color:#fff}
+  .chip .ko{font-weight:400;font-size:12px;margin-left:4px}
+  .filter-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:12px 0 0;padding-top:12px;
+    border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink-soft)}
+  .filter-status b{color:var(--ink)}
+  .filter-reset{font:inherit;font-size:12.5px;font-weight:600;color:var(--sea);background:none;border:0;
+    padding:0;margin-top:8px;text-decoration:underline;cursor:pointer}
+  .filter-reset[hidden]{display:none}
+  .card[hidden]{display:none}
+  .deal-note{display:none;margin:14px 0 0;padding:12px 16px;background:var(--sea-soft);border-radius:12px;
+    font-size:13.5px;line-height:1.55;color:var(--ink)}
+  .deal-note.is-shown{display:block}
+  .deal-note .badge{margin-left:0;margin-right:8px;background:var(--white)}
+  .deal-note .ko{display:block;margin-top:3px;font-size:12.5px;color:var(--ink-soft)}
   .hero-cta{margin:22px 0 0}
   .inquiry-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 26px 24px}
   .field{margin-bottom:16px}
@@ -118,6 +141,7 @@
     h1{font-size:30px} .shots{grid-template-columns:1fr 1fr} .shots .lead{grid-row:auto;grid-column:span 2;min-height:0;aspect-ratio:4/3}
     .grid2{grid-template-columns:1fr}
     .field-row{grid-template-columns:1fr}
+    .filter-label{min-width:0;width:100%}
   }
 </style>
 </head>
@@ -173,10 +197,34 @@
 <section id="rentals">
   <div class="wrap">
     <h2>Our homes</h2>
-    <p class="sub">Every home is fully furnished. Rentals start at 7 nights; the first contract runs up to 12 months and can be renewed by mutual agreement.</p>
+    <p class="sub">Every home is fully furnished. Rentals start at 7 nights; the first contract runs up to 12 months and can be renewed by mutual agreement. All five homes are available for short-term rental (단기임대), Jeonse (전세), monthly lease (월세) and sale (매매) — filter by deal type and region below.</p>
+
+    <div class="filters" id="home-filters" role="search" aria-label="Filter homes by deal type and region">
+      <div class="filter-row">
+        <span class="filter-label" id="filter-label-type">Deal type · 거래 유형</span>
+        <div class="chips" role="group" aria-labelledby="filter-label-type">
+          <button type="button" class="chip" data-filter="type" data-value="all" aria-pressed="true">All <span class="ko" lang="ko">(전체)</span></button>
+          <button type="button" class="chip" data-filter="type" data-value="short-term" aria-pressed="false">Short-term <span class="ko" lang="ko">(단기임대)</span></button>
+          <button type="button" class="chip" data-filter="type" data-value="jeonse" aria-pressed="false">Jeonse <span class="ko" lang="ko">(전세)</span></button>
+          <button type="button" class="chip" data-filter="type" data-value="monthly" aria-pressed="false">Monthly <span class="ko" lang="ko">(월세)</span></button>
+          <button type="button" class="chip" data-filter="type" data-value="sale" aria-pressed="false">Sale <span class="ko" lang="ko">(매매)</span></button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label" id="filter-label-region">Region · 지역</span>
+        <div class="chips" role="group" aria-labelledby="filter-label-region">
+          <button type="button" class="chip" data-filter="region" data-value="all" aria-pressed="true">All <span class="ko" lang="ko">(전체)</span></button>
+          <button type="button" class="chip" data-filter="region" data-value="seoul" aria-pressed="false">Seoul <span class="ko" lang="ko">(서울)</span></button>
+          <button type="button" class="chip" data-filter="region" data-value="daegu" aria-pressed="false">Daegu <span class="ko" lang="ko">(대구)</span></button>
+          <button type="button" class="chip" data-filter="region" data-value="busan" aria-pressed="false">Busan <span class="ko" lang="ko">(부산)</span></button>
+        </div>
+      </div>
+      <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing <b>5</b> of 5 homes · 5곳 중 <b>5</b>곳</p>
+      <button type="button" class="filter-reset" id="filter-reset" hidden>Reset filters · 필터 초기화</button>
+    </div>
 
     <!-- 1. Yeongdo -->
-    <article class="card" id="yeongdo">
+    <article class="card" id="yeongdo" data-types="short-term,jeonse,monthly,sale" data-region="busan">
       <div class="shots">
         <img class="lead" src="img/yeongdo-2.jpg" alt="Living room with ocean view at Yeongdo, Busan" />
         <img src="img/yeongdo-1.jpg" alt="Bedroom at Yeongdo apartment" />
@@ -191,6 +239,18 @@
             <h3>Ocean-view 2BR on Yeongdo island — 17F</h3>
           </div>
           <p class="price">₩700,000 <small>per week · + maintenance ₩50,000 (₩70,000 Jun–Sep, Dec–Feb)</small><span class="alt">₩2,000,000 <small>per month (1–5 months) · + maintenance ₩200,000 / ₩280,000</small></span><span class="alt">₩1,700,000 <small>per month (6–12 months) · + maintenance ₩250,000</small></span></p>
+        </div>
+        <div class="deal-note" data-deal="jeonse">
+          <span class="badge">Jeonse · 전세</span> Jeonse terms and deposit are discussed on inquiry — direct with the owner or via a licensed real estate agent.
+          <span class="ko" lang="ko">전세 조건·보증금 문의 시 별도 협의 · 임대인 직거래 또는 공인중개사 계약 가능</span>
+        </div>
+        <div class="deal-note" data-deal="monthly">
+          <span class="badge">Monthly · 월세</span> Short-term or long-term monthly lease available — direct with the owner or via a licensed real estate agent.
+          <span class="ko" lang="ko">단기·장기 월세 가능 · 임대인 직거래 또는 공인중개사 계약 모두 가능</span>
+        </div>
+        <div class="deal-note" data-deal="sale">
+          <span class="badge">Sale · 매매</span> Available for sale — price and detailed terms are discussed on inquiry (direct with the owner or via a licensed real estate agent).
+          <span class="ko" lang="ko">매매 가능 · 가격 및 세부 조건 문의 시 별도 협의 · 임대인 직거래 또는 공인중개사 계약 가능</span>
         </div>
         <p class="desc">
           59 m², two bedrooms (queen and king beds), living room, kitchen and one bathroom on the
@@ -215,7 +275,7 @@
     </article>
 
     <!-- 2. Haeundae -->
-    <article class="card" id="haeundae">
+    <article class="card" id="haeundae" data-types="short-term,jeonse,monthly,sale" data-region="busan">
       <div class="shots">
         <img class="lead" src="img/haeundae-1.jpg" alt="Terrace of the Haeundae condominium overlooking Haeundae Beach and the sea" />
         <img src="img/haeundae-2.jpg" alt="Haeundae Beach plaza right in front of the building" />
@@ -227,6 +287,18 @@
             <h3>Haeundae Oceanfront Studio — pool, gym, free parking</h3>
           </div>
           <p class="price">₩2,200,000 <small>per month · rent ₩2,000,000 + utilities ₩200,000</small><span class="alt"><small>Weekly &amp; monthly options on the booking page</small></span></p>
+        </div>
+        <div class="deal-note" data-deal="jeonse">
+          <span class="badge">Jeonse · 전세</span> Jeonse terms and deposit are discussed on inquiry — direct with the owner or via a licensed real estate agent.
+          <span class="ko" lang="ko">전세 조건·보증금 문의 시 별도 협의 · 임대인 직거래 또는 공인중개사 계약 가능</span>
+        </div>
+        <div class="deal-note" data-deal="monthly">
+          <span class="badge">Monthly · 월세</span> Short-term or long-term monthly lease available — direct with the owner or via a licensed real estate agent.
+          <span class="ko" lang="ko">단기·장기 월세 가능 · 임대인 직거래 또는 공인중개사 계약 모두 가능</span>
+        </div>
+        <div class="deal-note" data-deal="sale">
+          <span class="badge">Sale · 매매</span> Available for sale — price and detailed terms are discussed on inquiry (direct with the owner or via a licensed real estate agent).
+          <span class="ko" lang="ko">매매 가능 · 가격 및 세부 조건 문의 시 별도 협의 · 임대인 직거래 또는 공인중개사 계약 가능</span>
         </div>
         <p class="note" style="margin:14px 0 0">
           <b>Year-end move-in offer — move in 21 December 2026 – 11 January 2027.</b>
@@ -255,7 +327,7 @@
     </article>
 
     <!-- 3. Songdo -->
-    <article class="card" id="songdo">
+    <article class="card" id="songdo" data-types="short-term,jeonse,monthly,sale" data-region="busan">
       <div class="shots">
         <img class="lead" src="img/songdo-1.jpg" alt="Songdo studio wide view" />
         <img src="img/songdo-2.jpg" alt="King bed at Songdo studio" />
@@ -267,6 +339,18 @@
             <h3>Songdo Beach Studio — king bed, beachfront, 45 m²</h3>
           </div>
           <p class="price">₩750,000 <small>per month · rent ₩600,000 + utilities ₩150,000</small><span class="alt"><small>Weekly &amp; monthly options on the booking page</small></span></p>
+        </div>
+        <div class="deal-note" data-deal="jeonse">
+          <span class="badge">Jeonse · 전세</span> Jeonse terms and deposit are discussed on inquiry — direct with the owner or via a licensed real estate agent.
+          <span class="ko" lang="ko">전세 조건·보증금 문의 시 별도 협의 · 임대인 직거래 또는 공인중개사 계약 가능</span>
+        </div>
+        <div class="deal-note" data-deal="monthly">
+          <span class="badge">Monthly · 월세</span> Short-term or long-term monthly lease available — direct with the owner or via a licensed real estate agent.
+          <span class="ko" lang="ko">단기·장기 월세 가능 · 임대인 직거래 또는 공인중개사 계약 모두 가능</span>
+        </div>
+        <div class="deal-note" data-deal="sale">
+          <span class="badge">Sale · 매매</span> Available for sale — price and detailed terms are discussed on inquiry (direct with the owner or via a licensed real estate agent).
+          <span class="ko" lang="ko">매매 가능 · 가격 및 세부 조건 문의 시 별도 협의 · 임대인 직거래 또는 공인중개사 계약 가능</span>
         </div>
         <p class="desc">
           A bright 45 m² studio facing Songdo Beach. King bed, private bathroom, full kitchen with
@@ -289,7 +373,7 @@
     </article>
 
     <!-- 4. Daegu -->
-    <article class="card" id="daegu">
+    <article class="card" id="daegu" data-types="short-term,jeonse,monthly,sale" data-region="daegu">
       <div class="shots">
         <img class="lead" src="img/daegu-1.jpg" alt="Sunset House exterior in Manchon, Daegu" />
         <img src="img/daegu-2.jpg" alt="Private room at Sunset House, Daegu" />
@@ -301,6 +385,18 @@
             <h3>Manchon Sunset House — own kitchen &amp; bathroom</h3>
           </div>
           <p class="price">₩450,000 <small>per month · rent ₩350,000 + utilities ₩100,000 (Room 305)</small><span class="alt"><small>Room 303: rent ₩500,000 + utilities ₩100,000</small></span></p>
+        </div>
+        <div class="deal-note" data-deal="jeonse">
+          <span class="badge">Jeonse · 전세</span> ₩90,000,000 deposit · ₩50,000 monthly maintenance fee · two two-room units · deposit negotiable — direct with the owner or via a licensed real estate agent.
+          <span class="ko" lang="ko">전세 9,000만 원 / 관리비 5만 원 · 보증금 조절 가능 · 투룸 2실 · 임대인 직거래 또는 공인중개사 계약 가능</span>
+        </div>
+        <div class="deal-note" data-deal="monthly">
+          <span class="badge">Monthly · 월세</span> Short-term or long-term monthly lease available — direct with the owner or via a licensed real estate agent.
+          <span class="ko" lang="ko">단기·장기 월세 가능 · 임대인 직거래 또는 공인중개사 계약 모두 가능</span>
+        </div>
+        <div class="deal-note" data-deal="sale">
+          <span class="badge">Sale · 매매</span> Available for sale — price and detailed terms are discussed on inquiry (direct with the owner or via a licensed real estate agent).
+          <span class="ko" lang="ko">매매 가능 · 가격 및 세부 조건 문의 시 별도 협의 · 임대인 직거래 또는 공인중개사 계약 가능</span>
         </div>
         <p class="desc">
           A private single room near Manchon Station, with its own kitchen, bathroom and utility
@@ -322,7 +418,7 @@
     </article>
 
     <!-- 5. Seoul Seorae -->
-    <article class="card" id="seorae">
+    <article class="card" id="seorae" data-types="short-term,jeonse,monthly,sale" data-region="seoul">
       <div class="shots">
         <img class="lead" src="img/seorae-1.jpg" alt="Bedroom at Seoul Seorae Share House, Seorae Village" />
         <img src="img/seorae-2.jpg" alt="Shared kitchen at Seoul Seorae Share House" />
@@ -335,6 +431,18 @@
             <h3>Seoul Seorae Share House — private room in a 3-room flat</h3>
           </div>
           <p class="price">₩900,000 <small>per month · rent ₩800,000 + utilities ₩100,000</small><span class="alt"><small>Weekly &amp; monthly options on the booking page</small></span></p>
+        </div>
+        <div class="deal-note" data-deal="jeonse">
+          <span class="badge">Jeonse · 전세</span> Jeonse terms and deposit are discussed on inquiry — direct with the owner or via a licensed real estate agent.
+          <span class="ko" lang="ko">전세 조건·보증금 문의 시 별도 협의 · 임대인 직거래 또는 공인중개사 계약 가능</span>
+        </div>
+        <div class="deal-note" data-deal="monthly">
+          <span class="badge">Monthly · 월세</span> Short-term or long-term monthly lease available — direct with the owner or via a licensed real estate agent.
+          <span class="ko" lang="ko">단기·장기 월세 가능 · 임대인 직거래 또는 공인중개사 계약 모두 가능</span>
+        </div>
+        <div class="deal-note" data-deal="sale">
+          <span class="badge">Sale · 매매</span> Available for sale — price and detailed terms are discussed on inquiry (direct with the owner or via a licensed real estate agent).
+          <span class="ko" lang="ko">매매 가능 · 가격 및 세부 조건 문의 시 별도 협의 · 임대인 직거래 또는 공인중개사 계약 가능</span>
         </div>
         <p class="desc">
           A share flat in Seorae Village, Banpo-dong — three bedrooms, one shared bathroom and a
@@ -896,6 +1004,113 @@
         status.innerHTML = 'Something went wrong while sending your inquiry. Please email us at ' + MAIL_LINK + '.';
       });
   });
+})();
+</script>
+
+<script>
+(function () {
+  var box = document.getElementById('home-filters');
+  if (!box) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#rentals .card'));
+  var chips = Array.prototype.slice.call(box.querySelectorAll('.chip'));
+  var statusEl = document.getElementById('filter-status');
+  var resetEl = document.getElementById('filter-reset');
+  if (!cards.length || !statusEl || !resetEl) return;
+  var TYPES = ['all', 'short-term', 'jeonse', 'monthly', 'sale'];
+  var REGIONS = ['all', 'seoul', 'daegu', 'busan'];
+  var TYPE_LABEL = { 'all': 'All (전체)', 'short-term': 'Short-term (단기임대)', 'jeonse': 'Jeonse (전세)', 'monthly': 'Monthly (월세)', 'sale': 'Sale (매매)' };
+  var REGION_LABEL = { 'all': 'All (전체)', 'seoul': 'Seoul (서울)', 'daegu': 'Daegu (대구)', 'busan': 'Busan (부산)' };
+  var state = { type: 'all', region: 'all' };
+
+  function matches(card) {
+    var types = (card.getAttribute('data-types') || '').split(',');
+    var typeOk = state.type === 'all' || types.indexOf(state.type) !== -1;
+    var regionOk = state.region === 'all' || card.getAttribute('data-region') === state.region;
+    return typeOk && regionOk;
+  }
+
+  function render() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = matches(card);
+      card.hidden = !ok;
+      if (ok) shown++;
+      Array.prototype.forEach.call(card.querySelectorAll('.deal-note'), function (note) {
+        note.classList.toggle('is-shown', note.getAttribute('data-deal') === state.type);
+      });
+    });
+    chips.forEach(function (chip) {
+      var key = chip.getAttribute('data-filter');
+      chip.setAttribute('aria-pressed', chip.getAttribute('data-value') === state[key] ? 'true' : 'false');
+    });
+    var line = 'Showing <b>' + shown + '</b> of ' + cards.length + ' homes · ' + cards.length + '곳 중 <b>' + shown + '곳</b>';
+    var active = [];
+    if (state.type !== 'all') active.push(TYPE_LABEL[state.type]);
+    if (state.region !== 'all') active.push(REGION_LABEL[state.region]);
+    if (active.length) line += ' <span aria-hidden="true">·</span> ' + active.join(' · ');
+    statusEl.innerHTML = line;
+    resetEl.hidden = active.length === 0;
+  }
+
+  function syncUrl() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (state.type === 'all') params.delete('type'); else params.set('type', state.type);
+      if (state.region === 'all') params.delete('region'); else params.set('region', state.region);
+      var qs = params.toString();
+      var url = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+      window.history.replaceState(null, '', url);
+    } catch (err) {}
+  }
+
+  function readUrl() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var t = (params.get('type') || '').toLowerCase();
+      var r = (params.get('region') || '').toLowerCase();
+      if (TYPES.indexOf(t) !== -1) state.type = t;
+      if (REGIONS.indexOf(r) !== -1) state.region = r;
+    } catch (err) {}
+  }
+
+  // Deep links such as /#seorae should still land on their home even when a URL filter would hide it.
+  function keepHashTargetVisible() {
+    var id = (window.location.hash || '').slice(1);
+    if (!id) return false;
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].id === id && !matches(cards[i])) {
+        state.type = 'all';
+        state.region = 'all';
+        return true;
+      }
+    }
+    return false;
+  }
+
+  box.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== box && !(el.classList && el.classList.contains('chip'))) el = el.parentNode;
+    if (!el || el === box) return;
+    var key = el.getAttribute('data-filter');
+    var value = el.getAttribute('data-value');
+    if (key !== 'type' && key !== 'region') return;
+    if (key === 'type' && TYPES.indexOf(value) === -1) return;
+    if (key === 'region' && REGIONS.indexOf(value) === -1) return;
+    state[key] = value;
+    render();
+    syncUrl();
+  });
+
+  resetEl.addEventListener('click', function () {
+    state.type = 'all';
+    state.region = 'all';
+    render();
+    syncUrl();
+  });
+
+  readUrl();
+  if (keepHashTargetVisible()) syncUrl();
+  render();
 })();
 </script>
 
