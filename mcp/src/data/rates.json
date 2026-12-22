@@ -8,9 +8,11 @@
   "minimumNights": 7,
   "maximumContractMonths": 12,
   "longTermLeaseAvailable": true,
-  "leaseOptionsNote": "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease) directly with the owner (no real estate agent). Lease deposit and terms are discussed on inquiry.",
+  "leaseOptionsNote": "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Lease deposit and terms are discussed on inquiry.",
+  "jeonseOptionsCheckedAt": "2026-12-23",
+  "jeonseOptionsNote": "Jeonse (lump-sum deposit lease) terms are published for Daegu Manchon Sunset House only: ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee · 2 two-room units — direct with owner or via licensed real estate agent. For the other four homes, lease deposit and terms are discussed on inquiry.",
   "notes": [
-    "All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Lease deposit and terms are discussed on inquiry.",
+    "All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Lease deposit and terms are discussed on inquiry. Daegu Manchon Sunset House: Jeonse ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee, 2 two-room units.",
     "Year-end move-in offer (Haeundae Oceanfront Studio only, move in 21 Dec 2026 - 11 Jan 2027): 10% off the monthly rent. 30 nights KRW 1,780,000 rent + 200,000 utilities + 50,000 cleaning = KRW 2,030,000 direct (one booking only); 7-29 nights also 10% off (7 nights KRW 512,000 incl. cleaning). On Enko the reduced rent is applied: 30 nights KRW 2,233,000 total incl. Enko service fee and cleaning; 7 nights KRW 563,201 (checked 2026-12-20). Regular rates apply again after the offer period.",
     "Yeongdo has a set weekly rate. For the other four homes, terms shorter than 30 nights are pro-rated from the 30-night rent (rent / 30 * 7); the 7-night figures are quotes for 4-11 January 2027 (Songdo: 1-8 February 2027) and change with the dates.",
     "Utilities are a fixed fee; extra use may be charged.",
@@ -179,6 +181,18 @@
       "cleaningFee": 30000,
       "minimumTermNights": 7,
       "longTermLeaseAvailable": true,
+      "jeonse": {
+        "available": true,
+        "units": 2,
+        "unitType": "two-room",
+        "depositKRW": 90000000,
+        "depositNegotiable": true,
+        "maintenanceKRW": 50000,
+        "currency": "KRW",
+        "note": "Jeonse (lump-sum deposit lease): ₩90,000,000 deposit / ₩50,000 monthly maintenance fee (deposit negotiable · 2 two-room units — direct with owner or via licensed real estate agent).",
+        "noteKo": "전세 9,000만 원 / 관리비 5만 원 (보증금 조절 가능 · 투룸 2실 · 임대인 직거래 또는 공인중개사 계약 가능)",
+        "checkedAt": "2026-12-23"
+      },
       "longStayDiscount": null
     },
     {

@@ -144,11 +144,23 @@ let tools = [];
     r.payload?.listings?.every((l) => l.longTermLeaseAvailable === true && /Jeonse/i.test(l.leaseOptionsNote || ""))
   );
   check(
-    "list_properties: leaseOptions block (available, direct with owner, inquiry URL)",
+    "list_properties: leaseOptions block (available, direct with owner or licensed real estate agent, inquiry URL)",
     r.payload?.leaseOptions?.longTermLeaseAvailable === true &&
-      /directly with the owner/i.test(r.payload?.leaseOptions?.note || "") &&
-      /no real estate agent/i.test(r.payload?.leaseOptions?.contract || "") &&
+      /direct lease with the owner/i.test(r.payload?.leaseOptions?.note || "") &&
+      /licensed real estate agent/i.test(r.payload?.leaseOptions?.contract || "") &&
+      /direct lease with the owner/i.test(r.payload?.leaseOptions?.contract || "") &&
+      /deposit negotiable/i.test(r.payload?.leaseOptions?.jeonseOptionsNote || "") &&
       r.payload?.leaseOptions?.inquiryUrl === "https://hunastay.com/#inquiry"
+  );
+  const daeguItem = r.payload?.listings?.find((l) => l.slug === "manchon-sunset-house");
+  check(
+    "list_properties: Daegu item carries published Jeonse terms (90,000,000 deposit, negotiable / 50,000 maintenance, 2 two-room units)",
+    daeguItem?.jeonse?.depositKRW === 90000000 &&
+      daeguItem?.jeonse?.depositNegotiable === true &&
+      daeguItem?.jeonse?.maintenanceKRW === 50000 &&
+      daeguItem?.jeonse?.units === 2 &&
+      daeguItem?.jeonse?.unitType === "two-room" &&
+      /deposit negotiable/i.test(daeguItem?.jeonse?.note || "")
   );
 }
 
@@ -165,6 +177,26 @@ let tools = [];
   );
   const bad = await callTool("get_property", { slug: "does-not-exist" });
   check("get_property rejects unknown slug (protocol validation error)", bad.status === 400 || bad.isError || !!bad.raw.json?.error, `status=${bad.status}`);
+  const daegu = await callTool("get_property", { slug: "manchon-sunset-house" });
+  const dj = daegu.payload?.property?.leaseOptions?.jeonse;
+  check(
+    "get_property Daegu exposes Jeonse terms (90,000,000 / 50,000, negotiable, 2 two-room units, direct or licensed agent)",
+    dj?.depositKRW === 90000000 &&
+      dj?.depositNegotiable === true &&
+      dj?.maintenanceKRW === 50000 &&
+      dj?.units === 2 &&
+      dj?.unitType === "two-room" &&
+      /licensed real estate agent/i.test(dj?.note || "") &&
+      /licensed real estate agent/i.test(daegu.payload?.leaseOptions?.contract || "") &&
+      daegu.payload?.leaseOptions?.jeonse?.depositKRW === 90000000
+  );
+  check(
+    "get_property Daegu Jeonse note has Korean wording and exposes no room numbers",
+    /9,000만 원/.test(dj?.noteKo || "") && /투룸 2실/.test(dj?.noteKo || "") && /보증금 조절 가능/.test(dj?.noteKo || "") &&
+      !/301호|302호|Room 301|Room 302/.test(JSON.stringify(daegu.payload))
+  );
+  const seorae = await callTool("get_property", { slug: "seoul-seorae-share-house" });
+  check("get_property for other homes has no invented Jeonse amount (jeonse = null)", seorae.payload?.property?.leaseOptions?.jeonse === null && seorae.payload?.leaseOptions?.jeonse === undefined);
 }
 
 // 8. tools/call estimate_rental_rate
@@ -218,6 +250,19 @@ for (const c of cases) {
   );
   const one = await callTool("get_rates", { slug: "songdo-beach-studio" });
   check("get_rates slug filter works", one.payload?.slug === "songdo-beach-studio" && !!one.payload?.rate);
+  const daeguRate = await callTool("get_rates", { slug: "manchon-sunset-house" });
+  check(
+    "get_rates Daegu row carries Jeonse (90,000,000 / 50,000, negotiable, 2 two-room units)",
+    daeguRate.payload?.rate?.jeonse?.depositKRW === 90000000 &&
+      daeguRate.payload?.rate?.jeonse?.depositNegotiable === true &&
+      daeguRate.payload?.rate?.jeonse?.maintenanceKRW === 50000 &&
+      daeguRate.payload?.rate?.jeonse?.units === 2 &&
+      daeguRate.payload?.leaseOptions?.jeonse?.depositKRW === 90000000
+  );
+  check(
+    "get_rates notes mention direct lease with the owner or through a licensed real estate agent",
+    daeguRate.payload?.notes?.some((n) => /licensed real estate agent/i.test(n))
+  );
   check(
     "get_rates slug row carries longTermLeaseAvailable",
     one.payload?.rate?.longTermLeaseAvailable === true && one.payload?.leaseOptions?.longTermLeaseAvailable === true
@@ -235,8 +280,17 @@ for (const c of cases) {
   const jeonse = await callTool("search_faq", { query: "Jeonse long-term monthly lease" });
   check("search_faq finds the Jeonse / long-term lease entry", jeonse.payload?.matches?.[0]?.id === "jeonse-long-term-lease", JSON.stringify(jeonse.payload?.matches?.map((m) => m.id)));
   check(
-    "search_faq lease answer says direct with owner + lease deposit on inquiry",
-    /directly with the owner/i.test(jeonse.payload?.matches?.[0]?.answer || "") && /discussed on inquiry/i.test(jeonse.payload?.matches?.[0]?.answer || "")
+    "search_faq lease answer says direct lease with the owner or through a licensed real estate agent + lease deposit on inquiry",
+    /direct lease with the owner/i.test(jeonse.payload?.matches?.[0]?.answer || "") &&
+      /licensed real estate agent/i.test(jeonse.payload?.matches?.[0]?.answer || "") &&
+      /discussed on inquiry/i.test(jeonse.payload?.matches?.[0]?.answer || "")
+  );
+  check(
+    "search_faq lease answer carries Daegu Jeonse terms (9,000만 / 90,000,000, deposit negotiable) and no exclusion wording",
+    /90,000,000/.test(jeonse.payload?.matches?.[0]?.answer || "") &&
+      /deposit negotiable/i.test(jeonse.payload?.matches?.[0]?.answer || "") &&
+      /9,000만 원/.test(jeonse.payload?.matches?.[0]?.answer || "") &&
+      !/no real estate agent|not through a real estate agent/i.test(jeonse.payload?.matches?.[0]?.answer || "")
   );
   const jeonseKr = await callTool("search_faq", { query: "전세" });
   check("search_faq Korean '전세' finds the lease entry", jeonseKr.payload?.matches?.[0]?.id === "jeonse-long-term-lease", JSON.stringify(jeonseKr.payload?.matches?.map((m) => m.id)));
@@ -278,9 +332,19 @@ for (const c of cases) {
 {
   const all = await callTool("list_properties", {});
   const dump = JSON.stringify(all.payload);
-  const banned = ["보증금", "tenant", "세입자", "계약서", "대출", "동우", "010-4", "효정", "이효정", "호수", "unit number"];
+  const banned = ["tenant", "세입자", "계약서", "대출", "동우", "010-4", "효정", "이효정", "호수", "unit number"];
   const hit = banned.filter((b) => dump.toLowerCase().includes(b.toLowerCase()));
   check("list_properties output contains no private fields", hit.length === 0, hit.join(","));
+
+  const gp = await callTool("get_property", { slug: "manchon-sunset-house" });
+  const gr = await callTool("get_rates", {});
+  const sf = await callTool("search_faq", { query: "전세" });
+  const card = await (await fetch(`${base}/`)).text();
+  const allOut = JSON.stringify([all.payload, gp.payload, gr.payload, sf.payload, tools, card]);
+  check("no 'no real estate agent' exclusion wording anywhere in responses", !/no real estate agent|not through a real estate agent/i.test(allOut));
+  check("no 301호 / 302호 room numbers anywhere in responses", !/301호|302호|Room 301|Room 302/.test(allOut));
+  check("no stale 8,000만 / 80,000,000 Jeonse amount in responses", !/8,000만|80,000,000/.test(allOut));
+  check("licensed real estate agent wording present in lease block and service card", /licensed real estate agent/i.test(all.payload?.leaseOptions?.contract || "") && /licensed real estate agent/i.test(card));
 }
 
 // 14. Rate limit (only meaningful on live; skips gracefully on localhost dev)
