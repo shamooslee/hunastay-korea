@@ -2,11 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "HunaStay public data API (static)",
-    "version": "1.0.0",
-    "description": "Read-only static JSON files published from hunastay.com (GitHub Pages, Access-Control-Allow-Origin: *). Furnished short-term and monthly rentals in Busan, Daegu and Seoul, Korea. Not real-time availability: availability is confirmed through Enko or the inquiry form.",
+    "version": "1.1.0",
+    "description": "Read-only static JSON files published from hunastay.com (GitHub Pages, Access-Control-Allow-Origin: *). Furnished short-term and monthly rental homes in Busan, Daegu and Seoul, Korea — all five homes are offered for four deal types: short-term rental (단기임대), Jeonse (전세, lump-sum deposit lease), monthly lease (월세) and sale (매매), direct with the owner (임대인 직거래) or through a licensed real estate agent. Sale price and lease deposit terms are discussed on inquiry (no sale price is published). Inquiries: WhatsApp / phone +82 10-4222-4442 (010-4222-4442) or shamoos.lee@gmail.com. Not real-time availability: availability is confirmed through Enko or the inquiry form.",
     "contact": {
       "email": "shamoos.lee@gmail.com",
-      "url": "https://hunastay.com/"
+      "phone": "+82-10-4222-4442",
+      "url": "https://hunastay.com/",
+      "whatsapp": "+82-10-4222-4442"
     }
   },
   "servers": [
@@ -19,7 +21,7 @@
     "/api/listings.json": {
       "get": {
         "operationId": "listListings",
-        "summary": "All five homes with facts, rates and booking links",
+        "summary": "All five homes with facts, rates, deal types (short-term · Jeonse · monthly · sale), K-culture keywords, filter deep links and booking links",
         "responses": {
           "200": {
             "description": "Listings document",
@@ -37,7 +39,7 @@
     "/api/rates.json": {
       "get": {
         "operationId": "getRates",
-        "summary": "Rates, deposit, cleaning, minimum term and long-term discounts",
+        "summary": "Rates, deposit, cleaning, minimum term, long-term lease and Jeonse terms",
         "responses": {
           "200": {
             "description": "Rates document",
@@ -116,6 +118,74 @@
           },
           "disclaimer": {
             "type": "string"
+          },
+          "leaseOptionsCheckedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "longTermLeaseAvailable": {
+            "type": "boolean",
+            "description": "All five homes are available for a long-term monthly lease or Jeonse (전세)."
+          },
+          "leaseOptionsNote": {
+            "type": "string"
+          },
+          "jeonseOptionsCheckedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "jeonseOptionsNote": {
+            "type": "string"
+          },
+          "saleAvailableNote": {
+            "type": "string",
+            "description": "All five homes are also available for sale (매매). Sale price and detailed terms are discussed on inquiry — direct with the owner or via a licensed real estate agent."
+          },
+          "seoUpdatedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "transactionTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionType"
+            },
+            "description": "Deal types offered on all five homes: short-term, jeonse, monthly, sale."
+          },
+          "transactionTypesKo": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Korean label per deal type — short-term 단기임대, jeonse 전세, monthly 월세, sale 매매."
+          },
+          "transactionTypesAliases": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Search aliases per deal type (e.g. 단기임대/한달살기/달방, 전세/jeonse, 월세/wolse, 매매/for sale)."
+          },
+          "contractMethodNote": {
+            "type": "string",
+            "description": "Both direct lease with the owner (임대인 직거래) and lease through a licensed real estate agent are available (임대인 직거래 또는 공인중개사를 통한 계약 모두 가능)."
+          },
+          "filterDeepLinks": {
+            "$ref": "#/components/schemas/FilterDeepLinks"
+          },
+          "kCulture": {
+            "$ref": "#/components/schemas/KCulture"
+          },
+          "residenceDocumentsNote": {
+            "type": "string",
+            "description": "Where an ARC residence verification / residence certificate can be prepared, and the inquiry caveat."
+          },
+          "inquiryNote": {
+            "type": "string",
+            "description": "WhatsApp +82-10-4222-4442 or shamoos.lee@gmail.com — no Korean phone number needed to inquire."
           }
         }
       },
@@ -174,6 +244,15 @@
               "type": "string",
               "format": "uri"
             }
+          },
+          "whatsapp": {
+            "type": "string"
+          },
+          "longTermLeaseAvailable": {
+            "type": "boolean"
+          },
+          "leaseOptionsNote": {
+            "type": "string"
           }
         }
       },
@@ -247,6 +326,42 @@
           "image": {
             "type": "string",
             "format": "uri"
+          },
+          "nameKo": {
+            "type": "string",
+            "description": "Korean name of the home (e.g. 만촌 선셋하우스)."
+          },
+          "longTermLeaseAvailable": {
+            "type": "boolean"
+          },
+          "transactionTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionType"
+            }
+          },
+          "saleAvailable": {
+            "type": "boolean",
+            "description": "True for all five homes — available for sale (매매); sale price and detailed terms discussed on inquiry."
+          },
+          "leaseOptionsNote": {
+            "type": "string"
+          },
+          "jeonse": {
+            "$ref": "#/components/schemas/JeonseOffer"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Bilingual search keywords (Korean and English deal types, location, K-culture)."
+          },
+          "kCultureNote": {
+            "type": "string"
+          },
+          "residenceDocumentsNote": {
+            "type": "string"
           }
         }
       },
@@ -333,8 +448,155 @@
                     "string",
                     "null"
                   ]
+                },
+                "longTermLeaseAvailable": {
+                  "type": "boolean"
+                },
+                "jeonse": {
+                  "$ref": "#/components/schemas/JeonseOffer"
+                },
+                "promotion": {
+                  "type": "object",
+                  "description": "Optional dated move-in promotion (e.g. Haeundae year-end offer) with direct and Enko totals; regular rates resume after the offer period."
                 }
               }
+            }
+          },
+          "leaseOptionsCheckedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "longTermLeaseAvailable": {
+            "type": "boolean"
+          },
+          "leaseOptionsNote": {
+            "type": "string"
+          },
+          "jeonseOptionsCheckedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "jeonseOptionsNote": {
+            "type": "string"
+          }
+        }
+      },
+      "TransactionType": {
+        "type": "string",
+        "enum": [
+          "short-term",
+          "jeonse",
+          "monthly",
+          "sale"
+        ],
+        "description": "Deal type: short-term rental (단기임대 · 한달살기), Jeonse (전세), monthly lease (월세) or sale (매매)."
+      },
+      "JeonseOffer": {
+        "type": "object",
+        "description": "Published Jeonse (lump-sum deposit lease) terms. Published for Daegu Manchon Sunset House only; other homes: discussed on inquiry (jeonse omitted or null).",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "units": {
+            "type": "integer"
+          },
+          "unitType": {
+            "type": "string"
+          },
+          "depositKRW": {
+            "type": "integer"
+          },
+          "depositNegotiable": {
+            "type": "boolean"
+          },
+          "maintenanceKRW": {
+            "type": "integer"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "noteKo": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "FilterDeepLinks": {
+        "type": "object",
+        "description": "Deep links to https://hunastay.com/ pre-filtered by deal type and/or region.",
+        "additionalProperties": {
+          "type": "string",
+          "format": "uri"
+        },
+        "properties": {
+          "all": {
+            "type": "string",
+            "format": "uri"
+          },
+          "shortTerm": {
+            "type": "string",
+            "format": "uri"
+          },
+          "jeonse": {
+            "type": "string",
+            "format": "uri"
+          },
+          "monthly": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sale": {
+            "type": "string",
+            "format": "uri"
+          },
+          "seoul": {
+            "type": "string",
+            "format": "uri"
+          },
+          "daegu": {
+            "type": "string",
+            "format": "uri"
+          },
+          "busan": {
+            "type": "string",
+            "format": "uri"
+          },
+          "jeonseDaegu": {
+            "type": "string",
+            "format": "uri"
+          },
+          "shortTermSeoul": {
+            "type": "string",
+            "format": "uri"
+          },
+          "monthlyBusan": {
+            "type": "string",
+            "format": "uri"
+          },
+          "saleBusan": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "KCulture": {
+        "type": "object",
+        "description": "K-culture and long-term living keywords (K-pop, K-drama, K-beauty, K-food, Korean language school 어학당, exchange students, working holiday Korea, digital nomad Busan).",
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         }

@@ -68,6 +68,15 @@ console.log(`HunaStay MCP smoke test → ${endpoint}\n`);
   check("GET /healthz 200 ok", h.status === 200 && (await h.json()).ok === true);
   const cors = res.headers.get("access-control-allow-origin");
   check("CORS header on /", cors === "*");
+  check(
+    "GET / service card exposes dealTypes (saleAvailable, transactionTypes, filterDeepLinks) and kCulture",
+    card.dealTypes?.saleAvailable === true &&
+      JSON.stringify(card.dealTypes?.transactionTypes) === JSON.stringify(["short-term", "jeonse", "monthly", "sale"]) &&
+      card.dealTypes?.saleAvailableNoteKo?.includes("매매가·조건 문의 시 별도 협의") &&
+      card.dealTypes?.filterDeepLinks?.sale === "https://hunastay.com/?type=sale" &&
+      card.dealTypes?.filterDeepLinks?.jeonseDaegu === "https://hunastay.com/?type=jeonse&region=daegu" &&
+      Array.isArray(card.kCulture?.keywords) && card.kCulture.keywords.includes("어학당")
+  );
 }
 
 // 2. initialize
@@ -162,6 +171,40 @@ let tools = [];
       daeguItem?.jeonse?.unitType === "two-room" &&
       /deposit negotiable/i.test(daeguItem?.jeonse?.note || "")
   );
+  check(
+    "list_properties: every home carries saleAvailable: true and the four transactionTypes",
+    r.payload?.listings?.every(
+      (l) =>
+        l.saleAvailable === true &&
+        JSON.stringify(l.transactionTypes) === JSON.stringify(["short-term", "jeonse", "monthly", "sale"]) &&
+        typeof l.nameKo === "string" &&
+        l.nameKo.length > 0
+    )
+  );
+  check(
+    "list_properties: top-level saleAvailable + sale note (매매 가능, 매매가·조건 문의 시 별도 협의) + 4 transactionTypes",
+    r.payload?.saleAvailable === true &&
+      JSON.stringify(r.payload?.transactionTypes) === JSON.stringify(["short-term", "jeonse", "monthly", "sale"]) &&
+      /available for sale/i.test(r.payload?.saleAvailableNote || "") &&
+      /매매 가능/.test(r.payload?.saleAvailableNoteKo || "") &&
+      /매매가·조건 문의 시 별도 협의/.test(r.payload?.saleAvailableNoteKo || "")
+  );
+  check(
+    "list_properties: filterDeepLinks cover deal types and regions (sale, jeonseDaegu, saleBusan)",
+    r.payload?.filterDeepLinks?.sale === "https://hunastay.com/?type=sale" &&
+      r.payload?.filterDeepLinks?.jeonseDaegu === "https://hunastay.com/?type=jeonse&region=daegu" &&
+      r.payload?.filterDeepLinks?.saleBusan === "https://hunastay.com/?type=sale&region=busan" &&
+      r.payload?.filterDeepLinks?.monthlyBusan === "https://hunastay.com/?type=monthly&region=busan"
+  );
+  check(
+    "list_properties: K-culture keywords + contract method note (임대인 직거래 또는 공인중개사) + residenceDocumentsNote",
+    Array.isArray(r.payload?.kCulture?.keywords) &&
+      r.payload.kCulture.keywords.includes("K-culture") &&
+      r.payload.kCulture.keywords.includes("어학당") &&
+      /licensed real estate agent/i.test(r.payload?.contractMethodNote || "") &&
+      /임대인 직거래/.test(r.payload?.contractMethodNote || "") &&
+      /Seorae Share House/.test(r.payload?.residenceDocumentsNote || "")
+  );
 }
 
 // 7. tools/call get_property
@@ -197,6 +240,19 @@ let tools = [];
   );
   const seorae = await callTool("get_property", { slug: "seoul-seorae-share-house" });
   check("get_property for other homes has no invented Jeonse amount (jeonse = null)", seorae.payload?.property?.leaseOptions?.jeonse === null && seorae.payload?.leaseOptions?.jeonse === undefined);
+  check(
+    "get_property exposes saleAvailable, transactionTypes, nameKo, keywords, kCultureNote, residenceDocumentsNote",
+    r.payload?.property?.saleAvailable === true &&
+      JSON.stringify(r.payload?.property?.transactionTypes) === JSON.stringify(["short-term", "jeonse", "monthly", "sale"]) &&
+      typeof r.payload?.property?.nameKo === "string" &&
+      Array.isArray(r.payload?.property?.keywords) &&
+      r.payload.property.keywords.includes("매매") &&
+      typeof r.payload?.property?.kCultureNote === "string" &&
+      typeof r.payload?.property?.residenceDocumentsNote === "string" &&
+      r.payload?.saleAvailable === true &&
+      r.payload?.filterDeepLinks?.sale === "https://hunastay.com/?type=sale" &&
+      r.payload?.kCulture?.keywords?.includes("K-culture")
+  );
 }
 
 // 8. tools/call estimate_rental_rate
@@ -294,6 +350,32 @@ for (const c of cases) {
   );
   const jeonseKr = await callTool("search_faq", { query: "전세" });
   check("search_faq Korean '전세' finds the lease entry", jeonseKr.payload?.matches?.[0]?.id === "jeonse-long-term-lease", JSON.stringify(jeonseKr.payload?.matches?.map((m) => m.id)));
+  check(
+    "search_faq covers all 11 published FAQ entries (incl. sale, K-culture, ARC, homestay)",
+    Array.isArray(r.payload?.allQuestions) && r.payload.allQuestions.length === 11
+  );
+  const saleFaq = await callTool("search_faq", { query: "for sale 매매" });
+  check(
+    "search_faq finds the sale / deal types entry with transaction types and filter deep link",
+    saleFaq.payload?.matches?.[0]?.id === "sale-deal-types" &&
+      /sale \(매매\)/.test(saleFaq.payload?.matches?.[0]?.answer || "") &&
+      /type=jeonse&region=daegu/.test(saleFaq.payload?.matches?.[0]?.answer || "") &&
+      saleFaq.payload?.saleAvailable === true &&
+      JSON.stringify(saleFaq.payload?.transactionTypes) === JSON.stringify(["short-term", "jeonse", "monthly", "sale"]) &&
+      saleFaq.payload?.filterDeepLinks?.sale === "https://hunastay.com/?type=sale"
+  );
+  const kcFaq = await callTool("search_faq", { query: "K-culture 어학당" });
+  check(
+    "search_faq finds the K-culture entry and returns K-culture keywords",
+    kcFaq.payload?.matches?.[0]?.id === "k-culture-long-stay" &&
+      /K-pop/.test(kcFaq.payload?.matches?.[0]?.answer || "") &&
+      kcFaq.payload?.kCulture?.keywords?.includes("어학당") &&
+      kcFaq.payload?.kCulture?.keywords?.includes("K-culture")
+  );
+  const arcFaq = await callTool("search_faq", { query: "ARC residence certificate" });
+  check("search_faq finds the ARC / residence certificate entry", arcFaq.payload?.matches?.[0]?.id === "arc-residence-certificate", JSON.stringify(arcFaq.payload?.matches?.map((m) => m.id)));
+  const homestayFaq = await callTool("search_faq", { query: "homestay" });
+  check("search_faq finds the homestay program entry", homestayFaq.payload?.matches?.[0]?.id === "homestay-program", JSON.stringify(homestayFaq.payload?.matches?.map((m) => m.id)));
 }
 
 // 11. tools/call get_booking_link
@@ -307,6 +389,15 @@ for (const c of cases) {
     "get_booking_link notes the long-term lease option with the inquiry form",
     r.payload?.leaseOptions?.longTermLeaseAvailable === true &&
       r.payload?.notes?.some((n) => /Jeonse/i.test(n) && /#inquiry/.test(n))
+  );
+  check(
+    "get_booking_link exposes saleAvailable, transactionTypes, filterDeepLinks, K-culture keywords and sale note",
+    r.payload?.saleAvailable === true &&
+      JSON.stringify(r.payload?.transactionTypes) === JSON.stringify(["short-term", "jeonse", "monthly", "sale"]) &&
+      r.payload?.filterDeepLinks?.sale === "https://hunastay.com/?type=sale" &&
+      r.payload?.kCulture?.keywords?.includes("K-culture") &&
+      r.payload?.notes?.some((n) => /sale \(매매\)/i.test(n) && /매매가·조건 문의 시 별도 협의/.test(n)) &&
+      r.payload?.notes?.some((n) => /K-culture/.test(n) && /어학당/.test(n))
   );
 }
 
@@ -345,6 +436,9 @@ for (const c of cases) {
   check("no 301호 / 302호 room numbers anywhere in responses", !/301호|302호|Room 301|Room 302/.test(allOut));
   check("no stale 8,000만 / 80,000,000 Jeonse amount in responses", !/8,000만|80,000,000/.test(allOut));
   check("licensed real estate agent wording present in lease block and service card", /licensed real estate agent/i.test(all.payload?.leaseOptions?.contract || "") && /licensed real estate agent/i.test(card));
+  check("no invented or estimated sale price anywhere in responses", !/sale price[^.]*?(?:KRW|₩)\s*[\d,]+/i.test(allOut) && !/매매가\s*[₩\d]/.test(allOut));
+  check("no lodging-law forbidden Korean wording in responses", !/숙소|숙박|게스트하우스|에어비앤비|호텔|체크인|체크아웃/.test(allOut));
+  check("no detailed Seorae address anywhere in responses", !/서래로7길|106-9/.test(allOut));
 }
 
 // 14. Rate limit (only meaningful on live; skips gracefully on localhost dev)

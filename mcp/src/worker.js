@@ -13,7 +13,7 @@
 //   * No write tools; no personal data is accepted, stored or proxied
 
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import { createMcpServer, SERVER_NAME, SERVER_VERSION, SLUGS, LEASE_OPTIONS_NOTE, LEASE_ESTIMATE_NOTE, JEONSE_OPTIONS_NOTE } from "./mcp.js";
+import { createMcpServer, SERVER_NAME, SERVER_VERSION, SLUGS, LEASE_OPTIONS_NOTE, LEASE_ESTIMATE_NOTE, JEONSE_OPTIONS_NOTE, SALE_AVAILABLE_NOTE, SALE_AVAILABLE_NOTE_KO, TRANSACTION_TYPES, TRANSACTION_TYPES_KO, K_CULTURE_DEFAULT } from "./mcp.js";
 import { loadData, DEFAULT_URLS } from "./data.js";
 
 const MAX_BODY_BYTES = 32 * 1024;
@@ -106,7 +106,7 @@ function serviceInfo(env) {
   return {
     name: "HunaStay MCP",
     description:
-      "Read-only Model Context Protocol server for HunaStay — a furnished short-term and monthly rental operator in Korea (Busan, Daegu, Seoul). Rentals from 7 nights to 12 months; not a hotel or tourist lodging. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; lease deposit and terms are discussed on inquiry. Daegu Manchon Sunset House has published Jeonse terms (KRW 90,000,000 deposit, negotiable / KRW 50,000 monthly maintenance fee, 2 two-room units).",
+      "Read-only Model Context Protocol server for HunaStay — a furnished short-term and monthly rental operator in Korea (Busan, Daegu, Seoul). Rentals from 7 nights to 12 months; not a hotel or tourist lodging. Every home is offered for four deal types — short-term rental (단기임대), monthly lease (월세), Jeonse (전세, lump-sum deposit lease) and sale (매매) — direct with the owner (임대인 직거래) or through a licensed real estate agent. All five homes are also available for sale (매매): sale price and detailed terms are discussed on inquiry and no sale price is published. Lease deposit and terms are discussed on inquiry. Daegu Manchon Sunset House has published Jeonse terms (KRW 90,000,000 deposit, negotiable / KRW 50,000 monthly maintenance fee, 2 two-room units). A furnished Korea base for K-culture and long-term living: K-pop, K-drama, K-beauty, K-food, Korean language school (어학당), exchange students, working holiday Korea (워킹홀리데이) and digital nomad Busan.",
     server: { name: SERVER_NAME, version: SERVER_VERSION },
     mcp: {
       endpoint: "https://mcp.hunastay.com/mcp",
@@ -116,12 +116,12 @@ function serviceInfo(env) {
       contentType: "application/json",
     },
     tools: [
-      { name: "list_properties", description: "List rentals with filters (city, guests, budget, length, amenities, availability), including the long-term lease option (long-term monthly lease or Jeonse, direct with the owner or through a licensed real estate agent) and the published Daegu Jeonse terms." },
-      { name: "get_property", description: "Full details of one rental by slug, including the long-term lease option." },
+      { name: "list_properties", description: "List rentals with filters (city, guests, budget, length, amenities, availability). Every home is offered for four deal types — short-term rental (단기임대), monthly lease (월세), Jeonse (전세) and sale (매매; saleAvailable: true, 매매 가능, 매매가·조건 문의 시 별도 협의 — sale price and detailed terms discussed on inquiry, no sale price published) — direct with the owner or through a licensed real estate agent, with transactionTypes, filterDeepLinks (home-page deep links by deal type and region), K-culture keywords, the long-term lease option and the published Daegu Jeonse terms." },
+      { name: "get_property", description: "Full details of one rental by slug: bilingual keywords (nameKo, keywords, kCultureNote), residenceDocumentsNote, transactionTypes, saleAvailable, filterDeepLinks and the long-term lease option." },
       { name: "estimate_rental_rate", description: "Estimate rent for a rental length in nights (rent, utilities, cleaning, deposit, total). Covers published short-term and monthly rates only — a long-term monthly lease or Jeonse is discussed on inquiry." },
       { name: "get_rates", description: "Published rate table (all homes or one), with the long-term lease option per home." },
-      { name: "search_faq", description: "Search the seven published FAQ entries." },
-      { name: "get_booking_link", description: "Enko listing link, direct inquiry form and Yeongdo booking link, plus the long-term lease (direct with the owner or through a licensed real estate agent) inquiry note." },
+      { name: "search_faq", description: "Search the eleven published FAQ entries, including Jeonse / long-term lease, sale (매매) and the four deal types, K-culture / Korean language school (어학당) / working holiday stays, ARC address registration, and the homestay program. Responses carry transactionTypes, saleAvailable, filterDeepLinks and K-culture keywords." },
+      { name: "get_booking_link", description: "Enko listing link, direct inquiry form and Yeongdo booking link, plus the deal types (short-term / Jeonse / monthly / sale — saleAvailable: true, 매매 가능, 매매가·조건 문의 시 별도 협의), transactionTypes, filterDeepLinks, K-culture keywords and the long-term lease (direct with the owner or through a licensed real estate agent) inquiry note." },
     ],
     resources: ["hunastay://listings", "hunastay://rates", "hunastay://availability", "hunastay://faq"],
     listings: SLUGS,
@@ -135,6 +135,29 @@ function serviceInfo(env) {
       checkedAt: "2026-12-23",
       inquiryUrl: "https://hunastay.com/#inquiry",
     },
+    dealTypes: {
+      transactionTypes: TRANSACTION_TYPES,
+      transactionTypesKo: TRANSACTION_TYPES_KO,
+      saleAvailable: true,
+      saleAvailableNote: SALE_AVAILABLE_NOTE,
+      saleAvailableNoteKo: SALE_AVAILABLE_NOTE_KO,
+      contract: "Both direct with the owner (임대인 직거래) and through a licensed real estate agent are available (임대인 직거래 또는 공인중개사 계약 모두 가능).",
+      filterDeepLinks: {
+        all: "https://hunastay.com/",
+        shortTerm: "https://hunastay.com/?type=short-term",
+        jeonse: "https://hunastay.com/?type=jeonse",
+        monthly: "https://hunastay.com/?type=monthly",
+        sale: "https://hunastay.com/?type=sale",
+        seoul: "https://hunastay.com/?region=seoul",
+        daegu: "https://hunastay.com/?region=daegu",
+        busan: "https://hunastay.com/?region=busan",
+        jeonseDaegu: "https://hunastay.com/?type=jeonse&region=daegu",
+        shortTermSeoul: "https://hunastay.com/?type=short-term&region=seoul",
+        monthlyBusan: "https://hunastay.com/?type=monthly&region=busan",
+        saleBusan: "https://hunastay.com/?type=sale&region=busan",
+      },
+    },
+    kCulture: K_CULTURE_DEFAULT,
     dataSources: {
       listings: env?.LISTINGS_URL || DEFAULT_URLS.LISTINGS_URL,
       rates: env?.RATES_URL || DEFAULT_URLS.RATES_URL,
