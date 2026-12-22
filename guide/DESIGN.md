@@ -1,5 +1,7 @@
 # HunaStay Guest Guide — DESIGN.md
 
+> **상태**: 확정 (2026-12-22) · 선택 스타일: 코스탈 미니멀
+
 모든 HunaStay 입주 안내 페이지(`/guide/`, `/guide/yeongdo/`, `/guide/haeundae/`, `/guide/songdo/`, `/guide/daegu/`, `/guide/seorae/`)가 따르는 단일 디자인 시스템 기준서다.
 
 ---
