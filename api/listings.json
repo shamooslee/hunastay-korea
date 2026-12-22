@@ -14,6 +14,95 @@
     "monthly",
     "sale"
   ],
+  "seoUpdatedAt": "2026-12-23",
+  "transactionTypesKo": {
+    "short-term": "단기임대",
+    "jeonse": "전세",
+    "monthly": "월세",
+    "sale": "매매"
+  },
+  "transactionTypesAliases": {
+    "short-term": [
+      "단기임대",
+      "한달살기",
+      "달방",
+      "dangi imdae",
+      "dalbang",
+      "short-term rental"
+    ],
+    "jeonse": [
+      "전세",
+      "jeonse"
+    ],
+    "monthly": [
+      "월세",
+      "wolse",
+      "monthly lease",
+      "monthly rental"
+    ],
+    "sale": [
+      "매매",
+      "for sale"
+    ]
+  },
+  "contractMethodNote": "Both direct lease with the owner (임대인 직거래) and lease through a licensed real estate agent are available (임대인 직거래 또는 공인중개사를 통한 계약 모두 가능).",
+  "filterDeepLinks": {
+    "all": "https://hunastay.com/",
+    "shortTerm": "https://hunastay.com/?type=short-term",
+    "jeonse": "https://hunastay.com/?type=jeonse",
+    "monthly": "https://hunastay.com/?type=monthly",
+    "sale": "https://hunastay.com/?type=sale",
+    "seoul": "https://hunastay.com/?region=seoul",
+    "daegu": "https://hunastay.com/?region=daegu",
+    "busan": "https://hunastay.com/?region=busan",
+    "jeonseDaegu": "https://hunastay.com/?type=jeonse&region=daegu",
+    "shortTermSeoul": "https://hunastay.com/?type=short-term&region=seoul",
+    "monthlyBusan": "https://hunastay.com/?type=monthly&region=busan",
+    "saleBusan": "https://hunastay.com/?type=sale&region=busan"
+  },
+  "kCulture": {
+    "summary": "A furnished apartment Korea base for K-culture and long-term living — K-pop, K-drama, K-beauty and K-food fans, Korean language school (어학당) students, exchange students, working holiday Korea (워킹홀리데이) and digital nomad Busan living.",
+    "keywords": [
+      "K-culture",
+      "Hallyu",
+      "Korean wave",
+      "K-pop",
+      "K-drama",
+      "K-beauty",
+      "K-food",
+      "K-컬처",
+      "한류",
+      "K-팝",
+      "K-드라마",
+      "K-뷰티",
+      "K-푸드",
+      "Korean language school",
+      "어학당",
+      "exchange student",
+      "exchange student housing",
+      "working holiday Korea",
+      "워킹홀리데이",
+      "digital nomad Busan",
+      "live in Korea",
+      "Korea long-term stay",
+      "외국인 장기체류",
+      "한국 한달살기",
+      "furnished apartment Korea",
+      "full option",
+      "풀옵션",
+      "low deposit",
+      "dangi imdae",
+      "단기임대",
+      "dalbang",
+      "달방",
+      "wolse",
+      "월세",
+      "jeonse",
+      "전세"
+    ]
+  },
+  "residenceDocumentsNote": "RC residence verification can be prepared at Seoul Seorae Share House for foreign residents; a residence certificate can be provided on request at Songdo Beach Studio (ask before booking). For the other homes, confirm in writing on inquiry — no document is promised before it is confirmed for your term. Exact addresses are shared after a booking is confirmed.",
+  "inquiryNote": "WhatsApp +82-10-4222-4442 or shamoos.lee@gmail.com — no Korean phone number needed to inquire (English and Korean).",
   "business": {
     "name": "HunaStay",
     "type": "furnished short-term and monthly rental operator (not a hotel or tourist lodging)",
@@ -167,7 +256,26 @@
         ]
       },
       "description": "59 m², two bedrooms (queen and king beds), living room, kitchen and one bathroom on the 17th floor in Dongsam-dong, Yeongdo. Sea and sky fill the living room and the bath by the window — stone walls, natural wood floors, a cloud-white palette. In-ceiling speakers, smart beam projector, IoT lighting and door lock, OTT included. Dedicated workspace, full kitchen, washing machine, air conditioning and heating. Parking by prior arrangement.",
-      "image": "https://hunastay.com/img/yeongdo-2.jpg"
+      "image": "https://hunastay.com/img/yeongdo-2.jpg",
+      "nameKo": "영도적인집",
+      "keywords": [
+        "부산 영도",
+        "영도구 동삼동",
+        "단기임대",
+        "한달살기",
+        "달방",
+        "월세",
+        "전세",
+        "매매",
+        "바다뷰 투룸",
+        "furnished apartment Korea",
+        "full option (풀옵션)",
+        "low deposit",
+        "digital nomad Busan",
+        "K-food"
+      ],
+      "kCultureNote": "A furnished apartment Korea base for a Busan month-long stay (한달살기), digital nomad Busan living and K-food and K-culture living.",
+      "residenceDocumentsNote": "Confirm in writing on inquiry."
     },
     {
       "slug": "haeundae-oceanfront-studio",
@@ -268,7 +376,26 @@
         }
       },
       "description": "A furnished 45 m² studio in a premium condominium directly in front of Haeundae beach. The building has a swimming pool, a golf practice range and a terrace, with free parking. Bed, kitchen, washing machine and air conditioning are ready; the beach, cafés and Haeundae Station are a walk away.",
-      "image": "https://hunastay.com/img/haeundae-1.jpg"
+      "image": "https://hunastay.com/img/haeundae-1.jpg",
+      "nameKo": "해운대 오션프론트 스튜디오",
+      "keywords": [
+        "부산 해운대",
+        "해운대 해변",
+        "단기임대",
+        "한달살기",
+        "달방",
+        "월세",
+        "전세",
+        "매매",
+        "furnished apartment Korea",
+        "full option (풀옵션)",
+        "low deposit",
+        "digital nomad Busan",
+        "K-drama",
+        "K-food"
+      ],
+      "kCultureNote": "A beachfront base for a Busan month-long stay (한달살기), digital nomad Busan living and K-food and K-drama city living.",
+      "residenceDocumentsNote": "Confirm in writing on inquiry."
     },
     {
       "slug": "songdo-beach-studio",
@@ -354,7 +481,26 @@
         ]
       },
       "description": "A bright 45 m² studio facing Songdo Beach. King bed, private bathroom, full kitchen with an induction cooktop, LG dryer, washing machine, robot vacuum, Wi-Fi, TV and air conditioning. Cafés, convenience stores and the beach walk are downstairs. A residence certificate can be provided on request — ask before booking.",
-      "image": "https://hunastay.com/img/songdo-1.jpg"
+      "image": "https://hunastay.com/img/songdo-1.jpg",
+      "nameKo": "송도 비치 스튜디오",
+      "keywords": [
+        "부산 송도",
+        "송도해변",
+        "단기임대",
+        "한달살기",
+        "달방",
+        "월세",
+        "전세",
+        "매매",
+        "furnished apartment Korea",
+        "full option (풀옵션)",
+        "low deposit",
+        "digital nomad Busan",
+        "K-food",
+        "residence certificate on request"
+      ],
+      "kCultureNote": "A beachfront base for a Busan month-long stay (한달살기), digital nomad Busan living and K-food living; residence certificate on request.",
+      "residenceDocumentsNote": "A residence certificate can be provided on request — ask before booking. For ARC address registration, confirm in writing on inquiry."
     },
     {
       "slug": "manchon-sunset-house",
@@ -440,7 +586,29 @@
         "cleaningTiming": "once, at move-out"
       },
       "description": "A private single room near Manchon Station, with its own kitchen, bathroom and utility room. TV, microwave, gas range, dishes, free Wi-Fi and free parking. A quiet residential street with easy access to central Daegu and the express bus terminal.",
-      "image": "https://hunastay.com/img/daegu-1.jpg"
+      "image": "https://hunastay.com/img/daegu-1.jpg",
+      "nameKo": "만촌 선셋하우스",
+      "keywords": [
+        "대구 수성구 만촌동",
+        "만촌역",
+        "단기임대",
+        "한달살기",
+        "달방",
+        "월세",
+        "전세",
+        "매매",
+        "대구 만촌동 투룸 전세 9,000만 원",
+        "관리비 5만 원",
+        "보증금 조절 가능",
+        "투룸 2실",
+        "jeonse",
+        "full option (풀옵션)",
+        "low deposit",
+        "K-food",
+        "K-culture"
+      ],
+      "kCultureNote": "A quiet local base for everyday K-culture — Korean food (K-food), neighbourhood cafés — for exchange students, Korean language school (어학당) students and professionals staying long-term.",
+      "residenceDocumentsNote": "Confirm in writing on inquiry."
     },
     {
       "slug": "seoul-seorae-share-house",
@@ -524,7 +692,32 @@
         ]
       },
       "description": "A share flat in Seorae Village, Banpo-dong — three bedrooms, one shared bathroom and a shared kitchen, about 15 minutes from the Han River in Banpo and 10 minutes from the subway. Rent a private room (queen and super-single beds, up to 2 residents) or the whole house; RC residence verification can be prepared for foreign residents.",
-      "image": "https://hunastay.com/img/seorae-1.jpg"
+      "image": "https://hunastay.com/img/seorae-1.jpg",
+      "nameKo": "서래마을 셰어하우스",
+      "keywords": [
+        "서울 서초구",
+        "서래마을",
+        "반포동",
+        "단기임대",
+        "한달살기",
+        "달방",
+        "월세",
+        "전세",
+        "매매",
+        "furnished apartment Korea",
+        "full option (풀옵션)",
+        "low deposit",
+        "K-pop",
+        "K-beauty",
+        "K-drama",
+        "K-food",
+        "Korean language school (어학당)",
+        "exchange student",
+        "working holiday Korea (워킹홀리데이)",
+        "RC residence verification"
+      ],
+      "kCultureNote": "A Seoul base for K-pop, K-beauty, K-drama and K-food fans, Korean language school (어학당) students, exchange students and working holiday Korea (워킹홀리데이) makers. RC residence verification can be prepared for foreign residents.",
+      "residenceDocumentsNote": "RC residence verification can be prepared for foreign residents — ask before booking. For ARC address registration, confirm in writing on inquiry."
     }
   ],
   "disclaimer": "Prices are in KRW, per the owner's published rates checked 2026-12-19, subject to availability and confirmed in writing before payment. Weekly figures for homes other than Yeongdo are date-based quotes. Direct-contract terms (deposit, availability) are confirmed by inquiry. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; lease deposit and terms are discussed on inquiry (Daegu Manchon Sunset House: Jeonse ₩90,000,000 deposit, deposit negotiable / ₩50,000 monthly maintenance fee, 2 two-room units). Availability is not real-time in this file — check the Enko page or send an inquiry."

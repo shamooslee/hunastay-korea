@@ -1,7 +1,7 @@
 # HunaStay — full text
 
-Source: https://hunastay.com/ (rates checked 20 December 2026; long-term lease option added 23 December 2026)
-HunaStay is a furnished short-term and monthly rental operator in Korea, not a hotel or tourist lodging business. Rental terms from 7 nights to 12 months, English support. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; lease deposit and terms are discussed on inquiry. HunaStay also runs a separate International Student Homestay program with a Korean host family (see "Programs under HunaStay" below) — it is not a rental.
+Source: https://hunastay.com/ (rates checked 20 December 2026; long-term lease option added 23 December 2026; deal types, search filters and K-culture keywords added 23 December 2026)
+HunaStay is a furnished short-term and monthly rental operator in Korea, not a hotel or tourist lodging business. Rental terms from 7 nights to 12 months, English and Korean support; no Korean phone number needed to inquire (WhatsApp or email). All five homes are offered for four deal types — short-term rental (단기임대 · 한달살기 · 달방), monthly lease (월세 · wolse), Jeonse (전세 · jeonse) and sale (매매) — direct with the owner (임대인 직거래) or through a licensed real estate agent; lease deposit and terms are discussed on inquiry. A furnished apartment Korea base for K-culture and long-term living: K-pop, K-drama, K-beauty and K-food fans, Korean language school (어학당) students, exchange students, working holiday Korea (워킹홀리데이) and digital nomad Busan living. HunaStay also runs a separate International Student Homestay program with a Korean host family (see "Programs under HunaStay" below) — it is not a rental.
 
 Contact: Phone / WhatsApp +82 10-4222-4442 · Email shamoos.lee@gmail.com
 Languages: English, Korean. Exact addresses are shared after a booking is confirmed.
@@ -11,7 +11,13 @@ Languages: English, Korean. Exact addresses are shared after a booking is confir
 Four furnished homes in Busan and Daegu, plus a share house in Seorae Village, Seoul — from one week up to twelve months: an ocean-view two-bedroom in Yeongdo, studios in front of Haeundae and Songdo beaches, a private room at Manchon Station in Daegu, and a private room in a three-room share flat in Seoul.
 
 - Term: 7 nights to 12 months, renewable by agreement
+- Deal types (all five homes): short-term rental (단기임대 · 한달살기 · 달방), monthly lease (월세 · wolse), Jeonse (전세 · jeonse) and sale (매매)
+- Search filter deep links: type = short-term | jeonse | monthly | sale; region = seoul | daegu | busan — e.g. https://hunastay.com/?type=jeonse&region=daegu
 - Long-term lease: all five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; deposit and terms discussed on inquiry
+- Sale: all five homes are also available for sale (매매) — price and detailed terms are discussed on inquiry; no sale prices are published
+- Fully furnished (full option · 풀옵션); low deposit — from KRW 300,000 at Yeongdo, none on Enko for the other four homes (long-term deposits discussed on inquiry)
+- Residence documents (ARC address registration / residence certificate): RC residence verification can be prepared at Seoul Seorae Share House (foreign residents); a residence certificate on request at Songdo Beach Studio (ask before booking); other homes: confirm in writing on inquiry
+- Inquiry: WhatsApp +82 10-4222-4442 or shamoos.lee@gmail.com — no Korean phone number needed to inquire
 - Jeonse terms (published for Daegu Manchon Sunset House only): ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee · 2 two-room units — direct with owner or via licensed real estate agent
 - No nightly rentals
 - Rent from KRW 450,000 / month (rent + utilities)
@@ -38,7 +44,8 @@ Ocean-view 2BR on Yeongdo island, 17F.
 59 m², two bedrooms (queen and king beds), living room, kitchen and one bathroom on the 17th floor in Dongsam-dong, Yeongdo. Sea and sky fill the living room and the bath by the window — stone walls, natural wood floors, a cloud-white palette. In-ceiling speakers, smart beam projector, IoT lighting and door lock, OTT included. Dedicated workspace, full kitchen, washing machine, air conditioning and heating. Parking by prior arrangement.
 Facts: 2 bedrooms · 1 bath · 59 m² · up to 4 residents; 17F ocean view; workspace & Wi-Fi; cleaning KRW 100,000 once at move-out; deposit KRW 300,000 / 1,000,000 / 1,500,000 by term; 6+ months high-deposit option KRW 1,000,000/month; rent paid in advance, deposit back within 7 days.
 Rates: KRW 700,000 per week + maintenance KRW 50,000 (KRW 70,000 Jun–Sep, Dec–Feb); KRW 2,000,000 per month for 1–5 months + maintenance KRW 200,000 / 280,000; KRW 1,700,000 per month for 6–12 months + maintenance KRW 250,000.
-Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry.
+Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry. Sale: also available for sale (매매) — price and terms on inquiry.
+K-culture & long-term: a furnished apartment Korea base for a Busan month-long stay (한달살기), digital nomad Busan living and K-food and K-culture living.
 Enko long-term: 60+ nights 3 free, 90+ 6 free, 120+ 12 free, 180+ 18 free, 365+ 25 free.
 Booking: https://hunastay-booking.shamoos-lee.chatgpt.site (direct) · https://stay.enko.kr/en/house/30671c90-9fea-48a7-9fe3-93012b0d3672 (Enko)
 
@@ -49,7 +56,8 @@ A furnished 45 m² studio in a premium condominium directly in front of Haeundae
 Facts: studio · 45 m²; pool · golf range · terrace; free parking; steps to the beach; cleaning fee KRW 50,000; self move-in.
 Rates: KRW 2,200,000 per month (rent KRW 2,000,000 + utilities KRW 200,000); KRW 466,667 + utilities KRW 46,667 for 7 nights (date-based quote, 4–11 Jan 2027).
 Year-end move-in offer (move in 21 December 2026 – 11 January 2027): 10% off the monthly rent — 30 nights KRW 1,780,000 rent + KRW 200,000 utilities = KRW 1,980,000, plus KRW 50,000 move-out cleaning = KRW 2,030,000 direct (one booking only); 7–29 nights also 10% off (rent + utilities KRW 462,000 for 7 nights + KRW 50,000 cleaning = KRW 512,000 incl. cleaning). On Enko the reduced rent is applied to the listing: 30 nights (21 Dec 2026 – 20 Jan 2027) KRW 2,233,000 total incl. KRW 203,000 Enko service fee and KRW 50,000 cleaning; 7 nights (21–28 Dec 2026) KRW 563,201 total incl. KRW 51,200 Enko service fee and KRW 50,000 cleaning (checked 20 Dec 2026). Regular rates apply again after the offer period.
-Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry.
+Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry. Sale: also available for sale (매매) — price and terms on inquiry.
+K-culture & long-term: a beachfront base for a Busan month-long stay (한달살기), digital nomad Busan living and K-food and K-drama city living.
 Booking: https://stay.enko.kr/en/house/61434b2d-bb93-409d-a5eb-a5c2bea3a754
 
 ### 3. Songdo Beach Studio — Busan, Songdo Beach
@@ -58,7 +66,8 @@ Songdo Beach Studio — king bed, beachfront, 45 m².
 A bright 45 m² studio facing Songdo Beach. King bed, private bathroom, full kitchen with an induction cooktop, LG dryer, washing machine, robot vacuum, Wi-Fi, TV and air conditioning. Cafés, convenience stores and the beach walk are downstairs. A residence certificate can be provided on request — ask before booking.
 Facts: studio · 45 m²; king bed · private bath; washer · dryer · robot vacuum; beach in front of the building; residence certificate on request; cleaning fee KRW 50,000.
 Rates: KRW 750,000 per month (rent KRW 600,000 + utilities KRW 150,000); KRW 140,000 + utilities KRW 35,000 for 7 nights (date-based quote, 1–8 Feb 2027).
-Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry.
+Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry. Sale: also available for sale (매매) — price and terms on inquiry.
+K-culture & long-term: a beachfront base for a Busan month-long stay (한달살기), digital nomad Busan living and K-food living; residence certificate on request.
 Enko long-term: 60+ nights 3 free, 90+ 6 free, 120+ 12 free, 180+ 15 free, 365+ 25 free.
 Booking: https://stay.enko.kr/en/house/5a8127ca-6be9-4a99-8d7f-3cbefe84f5eb
 
@@ -68,8 +77,9 @@ Manchon Sunset House — own kitchen & bathroom.
 A private single room near Manchon Station, with its own kitchen, bathroom and utility room. TV, microwave, gas range, dishes, free Wi-Fi and free parking. A quiet residential street with easy access to central Daegu and the express bus terminal.
 Facts: private room · own kitchen & bath; free Wi-Fi & parking; near Manchon Station; quiet residential street; cleaning fee KRW 30,000; self move-in.
 Rates: Room 305 KRW 450,000 per month (rent KRW 350,000 + utilities KRW 100,000); Room 303 rent KRW 500,000 + utilities KRW 100,000. Weekly: Room 305 KRW 81,667 + KRW 23,334; Room 303 KRW 116,667 + KRW 23,334.
-Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry.
-Jeonse (lump-sum deposit lease): ₩90,000,000 deposit / ₩50,000 monthly maintenance fee (deposit negotiable · 2 two-room units — direct with owner or via licensed real estate agent).
+Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry. Sale: also available for sale (매매) — price and terms on inquiry.
+K-culture & long-term: a quiet local base for everyday K-culture — Korean food (K-food), neighbourhood cafés — for exchange students, Korean language school (어학당) students and professionals staying long-term.
+Jeonse (lump-sum deposit lease): ₩90,000,000 deposit / ₩50,000 monthly maintenance fee (deposit negotiable · 2 two-room units — direct with owner or via licensed real estate agent). 대구 만촌동 투룸 전세 9,000만 원 / 관리비 5만 원 (보증금 조절 가능 · 투룸 2실).
 Booking: https://stay.enko.kr/en/house/73d17e67-0920-49cd-a52a-e6b5b35ab91d
 
 ### 5. Seoul Seorae Share House — Seoul, Seocho-gu, Seorae Village (Banpo-dong)
@@ -78,11 +88,36 @@ Seoul Seorae Share House — private room in a 3-room flat.
 A share flat in Seorae Village, Banpo-dong — three bedrooms, one shared bathroom and a shared kitchen, about 15 minutes from the Han River in Banpo and 10 minutes from the subway. Rent a private room (queen and super-single beds, up to 2 residents) or the whole house; RC residence verification can be prepared for foreign residents.
 Facts: private room · shared bath & kitchen; up to 2 residents · 30 m²; queen + super-single bed; 7 nights minimum; RC residence document prepared; cleaning fee KRW 50,000.
 Rates: KRW 900,000 per month (rent KRW 800,000 + utilities KRW 100,000); KRW 186,667 + utilities KRW 23,334 for 7 nights (date-based).
-Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry.
+Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry. Sale: also available for sale (매매) — price and terms on inquiry.
+K-culture & long-term: a Seoul base for K-pop, K-beauty, K-drama and K-food fans, Korean language school (어학당) students, exchange students and working holiday Korea (워킹홀리데이) makers. RC residence verification can be prepared for foreign residents.
 Enko long-term: 60+ nights 6 free, 90+ 9 free, 120+ 15 free, 180+ 24 free, 365+ 60 free.
 Booking: https://stay.enko.kr/en/house/d159ed1d-42aa-4111-9890-2587e1a04126
 
 Each home also has its own page with photos, rates and terms, location, FAQ and Apartment/Offer structured data: https://hunastay.com/yeongdo/ · https://hunastay.com/haeundae/ · https://hunastay.com/songdo/ · https://hunastay.com/daegu/ · https://hunastay.com/seorae/ (facts identical to https://hunastay.com/api/rates.json and https://hunastay.com/api/listings.json).
+
+## Deal types and search filters (거래 유형·지역)
+
+All five homes are offered for four deal types. Filter on the home page with the chips, or open a deep link:
+
+- Short-term rental · 단기임대 · 한달살기 · 달방 — from 7 nights to 12 months: https://hunastay.com/?type=short-term · Seoul https://hunastay.com/?type=short-term&region=seoul · Daegu https://hunastay.com/?type=short-term&region=daegu · Busan https://hunastay.com/?type=short-term&region=busan
+- Monthly lease · 월세 · wolse — https://hunastay.com/?type=monthly · Seoul https://hunastay.com/?type=monthly&region=seoul · Daegu https://hunastay.com/?type=monthly&region=daegu · Busan https://hunastay.com/?type=monthly&region=busan
+- Jeonse · 전세 · jeonse — https://hunastay.com/?type=jeonse&region=daegu (Daegu Manchon Sunset House: KRW 90,000,000 deposit, negotiable / KRW 50,000 monthly maintenance fee · 2 two-room units; other homes: deposit and terms discussed on inquiry) · Seoul https://hunastay.com/?type=jeonse&region=seoul · Busan https://hunastay.com/?type=jeonse&region=busan
+- Sale · 매매 — https://hunastay.com/?type=sale · Seoul https://hunastay.com/?type=sale&region=seoul · Daegu https://hunastay.com/?type=sale&region=daegu · Busan https://hunastay.com/?type=sale&region=busan (price and detailed terms discussed on inquiry — no sale prices are published)
+
+Query parameters: type = short-term | jeonse | monthly | sale · region = seoul | daegu | busan. Regions: seoul = Seorae Village, Seocho-gu; daegu = Manchon-dong, Suseong-gu; busan = Yeongdo, Haeundae, Songdo.
+Contract: both direct with the owner (임대인 직거래) and through a licensed real estate agent are available (임대인 직거래 또는 공인중개사를 통한 계약 모두 가능).
+
+## K-culture and long-term living in Korea (K-컬처·한류·장기체류)
+
+HunaStay is a base to live in Korea for one week to twelve months — for K-culture and for study or work.
+
+- K-culture: K-culture · Hallyu · Korean wave · K-pop · K-drama · K-beauty · K-food · K-컬처 · 한류 · K-팝 · K-드라마 · K-뷰티 · K-푸드
+- Study and work: Korean language school (어학당) · exchange student · exchange student housing · working holiday Korea (워킹홀리데이) · digital nomad Busan · 외국인 장기체류 · live in Korea · Korea long-term stay
+- Housing terms people search: furnished apartment Korea · Korea furnished apartment · full option (풀옵션) · low deposit · dangi imdae (단기임대) · dalbang (달방) · wolse (월세) · jeonse (전세) · 임대인 직거래 (direct with the owner) · licensed real estate agent
+- Seoul (서래마을 · 반포동): Seoul Seorae Share House — about 15 minutes from the Han River in Banpo and 10 minutes from the subway, with Gangnam a short ride away; a base for K-pop, K-beauty and K-drama fans, Korean language school (어학당) students, exchange students and working holiday Korea (워킹홀리데이) makers. RC residence verification can be prepared for foreign residents.
+- Busan (영도 · 해운대 · 송도): three beach-side homes — a base for a month-long stay (한달살기), K-food and K-drama fans, digital nomad Busan living and a long-term rental in Korea's film city.
+- Daegu (만촌동): Manchon Sunset House — a quiet local base for everyday K-culture: Korean food, neighbourhood cafés; suits exchange students and professionals on a long-term rental in Daegu. Two two-room units are also offered for Jeonse (전세 · ₩90,000,000 deposit, negotiable / ₩50,000 monthly maintenance fee).
+- Inquiry: WhatsApp +82 10-4222-4442 or shamoos.lee@gmail.com — no Korean phone number needed to inquire; English and Korean.
 
 ## Rates & terms at a glance (owner's rates, checked 20 December 2026)
 
@@ -153,6 +188,15 @@ A. Each home has a full photo set on its booking page. Ask us for a video walk-t
 Q. Does HunaStay also run a homestay program?
 A. Yes — as a separate program from these rentals. HunaStay International Homestay places an international student with a Korean host family in Daegu or Seoul, hosting exchange students since 2019. It is a family homestay, not a rental, and the rental rates on this page do not apply to it. Details are at https://hunastay-v2.vercel.app/; ask through the inquiry form (write "homestay"), WhatsApp +82 10-4222-4442, or thewidekorea@gmail.com.
 
+Q. Are the homes also available for sale (매매), or on a long-term monthly lease (월세)?
+A. Yes. All five homes are offered for short-term rental (단기임대), monthly lease (월세 · wolse), Jeonse (전세 · jeonse) and sale (매매). Lease deposit, monthly rent and sale price are discussed on inquiry — direct with the owner or through a licensed real estate agent. Filter the home page by deal type and region, or use a deep link such as https://hunastay.com/?type=jeonse&region=daegu.
+
+Q. Is HunaStay a good base for a K-culture, Korean language school (어학당) or working holiday Korea (워킹홀리데이) year?
+A. Yes. A furnished base in Seoul (Seorae Village, near Banpo and the Han River), Busan (Yeongdo, Haeundae and Songdo beaches) or Daegu (Manchon-dong) for one week to twelve months — handy for K-pop, K-drama, K-beauty and K-food, Korean language school (어학당) students, exchange students and working holiday Korea (워킹홀리데이) makers, for a Korea long-term stay (외국인 장기체류 · 한달살기 · 달방) or a digital nomad Busan stay. Furnished apartment Korea rentals are full option (풀옵션) with a low deposit option; inquire by WhatsApp or email — no Korean phone number needed to inquire.
+
+Q. Can I use the address for ARC address registration or a residence certificate?
+A. It depends on the home. RC residence verification can be prepared at Seoul Seorae Share House for foreign residents, and a residence certificate can be provided on request at Songdo Beach Studio (ask before booking). For the other homes, confirm in writing on inquiry — no document is promised before it is confirmed for your term. Exact addresses are shared after a booking is confirmed.
+
 ## Notes
 
-Prices in KRW, subject to availability and confirmed in writing before payment. Photographs are of the actual homes. Exact addresses are shared after a booking is confirmed. Rates and availability verified 19 December 2026; long-term lease option (Jeonse or long-term monthly, direct with the owner or through a licensed real estate agent) added 23 December 2026; Daegu Manchon Sunset House Jeonse terms (₩90,000,000 deposit, negotiable / ₩50,000 monthly maintenance fee, 2 two-room units) added 23 December 2026; check https://hunastay.com/ for the latest. Machine-readable: https://hunastay.com/api/listings.json, https://hunastay.com/api/rates.json, https://hunastay.com/api/availability.json (manual status snapshot, not real-time). Read-only MCP server: https://mcp.hunastay.com/mcp (service card https://mcp.hunastay.com/). HunaStay also runs a separate International Student Homestay program (not a rental) — see https://hunastay.com/#homestay and https://hunastay-v2.vercel.app/.
+Prices in KRW, subject to availability and confirmed in writing before payment. Photographs are of the actual homes. Exact addresses are shared after a booking is confirmed. Rates and availability verified 19 December 2026; long-term lease option (Jeonse or long-term monthly, direct with the owner or through a licensed real estate agent) added 23 December 2026; Daegu Manchon Sunset House Jeonse terms (₩90,000,000 deposit, negotiable / ₩50,000 monthly maintenance fee, 2 two-room units) added 23 December 2026; deal types (short-term / Jeonse / monthly / sale), search filter deep links and K-culture keywords added 23 December 2026; check https://hunastay.com/ for the latest. Machine-readable: https://hunastay.com/api/listings.json, https://hunastay.com/api/rates.json, https://hunastay.com/api/availability.json (manual status snapshot, not real-time). Read-only MCP server: https://mcp.hunastay.com/mcp (service card https://mcp.hunastay.com/). HunaStay also runs a separate International Student Homestay program (not a rental) — see https://hunastay.com/#homestay and https://hunastay-v2.vercel.app/.
