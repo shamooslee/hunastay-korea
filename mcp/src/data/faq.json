@@ -2,7 +2,7 @@
   {
     "id": "rent-one-week",
     "question": "Can I rent for just one week?",
-    "answer": "Yes — stays from 7 nights are possible at all five homes. Yeongdo is ₩700,000 per week plus maintenance of ₩50,000 (₩70,000 in June–September and December–February), with a ₩300,000 deposit and a one-time ₩100,000 cleaning fee. Weekly rates for the other homes are in the rates table above.",
+    "answer": "Yes — rentals from 7 nights are possible at all five homes. Yeongdo is ₩700,000 per week plus maintenance of ₩50,000 (₩70,000 in June–September and December–February), with a ₩300,000 deposit and a one-time ₩100,000 cleaning fee. Weekly rates for the other homes are in the rates table above.",
     "tags": [
       "week",
       "weekly",
@@ -17,7 +17,7 @@
   {
     "id": "semester-or-year",
     "question": "Can I stay for a semester or a year?",
-    "answer": "Yes. The first contract can run up to 12 months and be renewed by mutual agreement. At Yeongdo, 6–12 month stays are ₩1,700,000 per month plus ₩250,000 maintenance, or ₩1,000,000 per month with a deposit from ₩10,000,000 and utilities at cost.",
+    "answer": "Yes. The first contract can run up to 12 months and be renewed by mutual agreement. At Yeongdo, 6–12 month terms are ₩1,700,000 per month plus ₩250,000 maintenance, or ₩1,000,000 per month with a deposit from ₩10,000,000 and utilities at cost.",
     "tags": [
       "semester",
       "year",
@@ -33,7 +33,7 @@
   {
     "id": "jeonse-long-term-lease",
     "question": "Can I sign a Jeonse or long-term monthly lease with HunaStay?",
-    "answer": "Yes. All five homes are available for a long-term monthly lease or Jeonse (lump-sum deposit lease), in addition to short-term rentals from 7 nights to 12 months. Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit, lease period and monthly rent are discussed on inquiry: send your preferred home and dates through the inquiry form, email shamoos.lee@gmail.com or WhatsApp +82 10-4222-4442. At Daegu Manchon Sunset House, two two-room units are offered for Jeonse at a ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee. (국문: 모든 집은 전세·장기 월세가 가능하며, 임대인 직거래 또는 공인중개사를 통한 계약 모두 가능합니다. 대구 만촌 선셋하우스는 투룸 2실 전세 9,000만 원 / 관리비 5만 원(보증금 조절 가능)이며, 그 외 집의 보증금·조건은 문의 시 별도 협의합니다.)",
+    "answer": "Yes. All five homes are available for a long-term monthly lease or Jeonse (lump-sum deposit lease), in addition to short-term rentals from 7 nights to 12 months. Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit, lease period and monthly rent are discussed on inquiry: send your preferred home and dates through the inquiry form (https://hunastay.com/#inquiry), email shamoos.lee@gmail.com or WhatsApp +82 10-4222-4442. At Daegu Manchon Sunset House, two two-room units are offered for Jeonse at a ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee. (국문: 모든 집은 전세·장기 월세가 가능하며, 임대인 직거래 또는 공인중개사를 통한 계약 모두 가능합니다. 대구 만촌 선셋하우스는 투룸 2실 전세 9,000만 원 / 관리비 5만 원(보증금 조절 가능)이며, 그 외 집의 보증금·조건은 문의 시 별도 협의합니다.)",
     "tags": [
       "jeonse",
       "long-term lease",
@@ -116,6 +116,93 @@
       "video",
       "사진",
       "영상"
+    ]
+  },
+  {
+    "id": "homestay-program",
+    "question": "Does HunaStay also run a homestay program?",
+    "answer": "Yes — as a separate program from these rentals. HunaStay International Homestay places an international student with a Korean host family in Daegu or Seoul, hosting exchange students since 2019. It is a family homestay, not a rental, and the rental rates on this page do not apply to it. Details are at https://hunastay-v2.vercel.app/; ask through the inquiry form (write \"homestay\"), WhatsApp +82 10-4222-4442, or thewidekorea@gmail.com.",
+    "tags": [
+      "homestay",
+      "host family",
+      "exchange student",
+      "international student",
+      "홈스테이",
+      "교환학생",
+      "어학연수"
+    ]
+  },
+  {
+    "id": "sale-deal-types",
+    "question": "Are the homes also available for sale (매매), or on a long-term monthly lease (월세)?",
+    "answer": "Yes. All five homes are offered for short-term rental (단기임대), monthly lease (월세 · wolse), Jeonse (전세 · jeonse) and sale (매매). Lease deposit, monthly rent and sale price are discussed on inquiry — direct with the owner or through a licensed real estate agent. Filter the home page by deal type and region, or use a deep link such as https://hunastay.com/?type=jeonse&region=daegu.",
+    "tags": [
+      "sale",
+      "for sale",
+      "매매",
+      "sell",
+      "deal type",
+      "deal types",
+      "transaction type",
+      "transaction types",
+      "filter",
+      "deep link",
+      "?type=sale",
+      "?type=jeonse&region=daegu",
+      "공인중개사",
+      "real estate agent",
+      "licensed real estate agent"
+    ]
+  },
+  {
+    "id": "k-culture-long-stay",
+    "question": "Is HunaStay a good base for a K-culture, Korean language school (어학당) or working holiday Korea (워킹홀리데이) year?",
+    "answer": "Yes. A furnished base in Seoul (Seorae Village, near Banpo and the Han River), Busan (Yeongdo, Haeundae and Songdo beaches) or Daegu (Manchon-dong) for one week to twelve months — handy for K-pop, K-drama, K-beauty and K-food, Korean language school (어학당) students, exchange students and working holiday Korea (워킹홀리데이) makers, for a Korea long-term stay (외국인 장기체류 · 한달살기 · 달방) or a digital nomad Busan stay. Furnished apartment Korea rentals are full option (풀옵션) with a low deposit option; inquire by WhatsApp or email — no Korean phone number needed to inquire.",
+    "tags": [
+      "k-culture",
+      "k culture",
+      "K-pop",
+      "K-drama",
+      "K-beauty",
+      "K-food",
+      "hallyu",
+      "korean wave",
+      "한류",
+      "K-컬처",
+      "K-팝",
+      "K-드라마",
+      "K-뷰티",
+      "K-푸드",
+      "korean language school",
+      "어학당",
+      "exchange student",
+      "working holiday",
+      "워킹홀리데이",
+      "digital nomad",
+      "busan",
+      "외국인 장기체류",
+      "한달살기",
+      "full option",
+      "풀옵션"
+    ]
+  },
+  {
+    "id": "arc-residence-certificate",
+    "question": "Can I use the address for ARC address registration or a residence certificate?",
+    "answer": "It depends on the home. RC residence verification can be prepared at Seoul Seorae Share House for foreign residents, and a residence certificate can be provided on request at Songdo Beach Studio (ask before booking). For the other homes, confirm in writing on inquiry — no document is promised before it is confirmed for your term. Exact addresses are shared after a booking is confirmed.",
+    "tags": [
+      "ARC",
+      "alien registration",
+      "address registration",
+      "residence certificate",
+      "resident registration",
+      "주민등록",
+      "거주확인",
+      "외국인등록",
+      "address",
+      "주소",
+      "비자",
+      "visa"
     ]
   }
 ]
