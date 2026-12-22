@@ -1,9 +1,11 @@
 # HunaStay
 
-> HunaStay is a furnished short-term and monthly rental operator in Korea — Busan (Yeongdo, Haeundae, Songdo), Daegu (Manchon) and Seoul (Seorae Village). Terms from 7 nights up to 12 months. It is a rental business (furnished homes and rooms), not a hotel or tourist lodging. English support. Rent directly from the owner or book through Enko. HunaStay also runs a separate International Student Homestay program with a Korean host family — see "Programs under HunaStay" below.
+> HunaStay is a furnished short-term and monthly rental operator in Korea — Busan (Yeongdo, Haeundae, Songdo), Daegu (Manchon) and Seoul (Seorae Village). Terms from 7 nights up to 12 months. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner (no real estate agent); lease deposit and terms are discussed on inquiry. It is a rental business (furnished homes and rooms), not a hotel or tourist lodging. English support. Rent directly from the owner or book through Enko. HunaStay also runs a separate International Student Homestay program with a Korean host family — see "Programs under HunaStay" below.
 
-Key facts (checked 20 December 2026):
+Key facts (rates checked 20 December 2026; long-term lease option added 23 December 2026):
 - Minimum term: 7 nights (no nightly rentals). First contract up to 12 months, renewable by agreement.
+- Long-term lease: all five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner (no real estate agent). Lease deposit and terms are discussed on inquiry.
+- Lease options: short-term rental (7 nights–12 months), long-term monthly lease, Jeonse — directly with the owner (임대인 직거래).
 - Rent from: KRW 450,000 / month (rent + utilities, Daegu Manchon Room 305). Range: KRW 450,000 – 2,200,000 / month.
 - Cleaning: from KRW 30,000 (once, at move-out). Deposit: from KRW 300,000 (Yeongdo); none on Enko for the other four homes.
 - Payment: rent in advance; deposit refunded after the move-out check (within 7 days at Yeongdo). Invoices and receipts on request.
@@ -16,7 +18,7 @@ Key facts (checked 20 December 2026):
 HunaStay runs two separate programs. Do not confuse them: the rentals are not a homestay, and the homestay is not a rental.
 
 1. Furnished Short-Term Rentals — this site, https://hunastay.com/
-   - Five fully furnished rental homes in Busan (Yeongdo, Haeundae, Songdo), Daegu (Manchon) and Seoul (Seorae Village). 7 nights to 12 months, minimum 7 nights, self move-in, no host family or meals. Rates and terms for all five homes are below and at https://hunastay.com/#rates.
+   - Five fully furnished rental homes in Busan (Yeongdo, Haeundae, Songdo), Daegu (Manchon) and Seoul (Seorae Village). 7 nights to 12 months, minimum 7 nights, self move-in, no host family or meals. Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Rates and terms for all five homes are below and at https://hunastay.com/#rates.
    - Covers everything in the Homes, Rates and terms, Booking and enquiry, and Machine-readable data sections of this file.
 2. International Student Homestay — https://hunastay.com/#homestay · details at https://hunastay-v2.vercel.app/
    - An international exchange student lives with a Korean host family in Daegu or Seoul: meals together, family trips and cultural activities, help settling into school and daily life in Korea, and regular contact between the host family and the student's parents.
@@ -39,15 +41,16 @@ Each home has its own page with photos, rates and terms, location, FAQ and struc
 - [Rates & terms at a glance](https://hunastay.com/#rates): weekly and monthly rates, deposits, cleaning fees, minimum term and long-term discounts for all five homes.
 - Year-end move-in offer (Haeundae Oceanfront Studio only, move in 21 December 2026 – 11 January 2027): 10% off the monthly rent. 30 nights KRW 1,980,000 (rent 1,780,000 + utilities 200,000) + KRW 50,000 move-out cleaning = KRW 2,030,000 direct, one booking only; 7–29 nights also 10% off (7 nights KRW 512,000 incl. cleaning). The Enko listing has the reduced rent applied (30 nights KRW 2,233,000 total; 7 nights KRW 563,201). Regular rates apply again after the offer period.
 - How weekly rates work: Yeongdo has a set weekly rate. For the other four homes, terms shorter than 30 nights are pro-rated from the 30-night rent (rent ÷ 30 × 7); the 7-night figures are date-based quotes and change with the dates. Utilities are a fixed fee; extra use may be charged. Bookings made on a platform follow that platform's own prices and terms.
-- [How renting works](https://hunastay.com/#how): no two-year lease, no key money, no guarantor; self move-in; English support; 7 nights minimum; deposit refunded after move-out check; lower monthly rate for 6+ month terms.
+- [How renting works](https://hunastay.com/#how): short-term rentals — no two-year lease, no key money, no guarantor; self move-in; English support; 7 nights minimum; deposit refunded after move-out check; lower monthly rate for 6+ month terms.
+- Long-term lease (all five homes): long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner (no real estate agent). Lease deposit and terms are discussed on inquiry — https://hunastay.com/#inquiry.
 
 ## Questions renters ask
 
-- [FAQ](https://hunastay.com/#faq): one-week rentals, semester/year terms, what is included in the rent, whether a Korean phone number or bank account is needed, where the homes are, how to see more photos, and whether HunaStay also runs a homestay program.
+- [FAQ](https://hunastay.com/#faq): one-week rentals, semester/year terms, whether you can sign a Jeonse or long-term monthly lease (yes — all five homes, direct with the owner), what is included in the rent, whether a Korean phone number or bank account is needed, where the homes are, how to see more photos, and whether HunaStay also runs a homestay program.
 
 ## Booking and enquiry
 
-- [Direct & long-term inquiry](https://hunastay.com/#inquiry): direct contract with the owner. Send home, move-in date and length; reply within 24 hours by email or WhatsApp.
+- [Direct & long-term inquiry](https://hunastay.com/#inquiry): direct contract with the owner. Send home, move-in date and length; reply within 24 hours by email or WhatsApp. For a long-term monthly lease or Jeonse, write "long-term lease" or "Jeonse" with your preferred home — deposit and terms are discussed on inquiry.
 - Enko listing pages (English): Yeongdo https://stay.enko.kr/en/house/30671c90-9fea-48a7-9fe3-93012b0d3672 · Haeundae https://stay.enko.kr/en/house/61434b2d-bb93-409d-a5eb-a5c2bea3a754 · Songdo https://stay.enko.kr/en/house/5a8127ca-6be9-4a99-8d7f-3cbefe84f5eb · Daegu https://stay.enko.kr/en/house/73d17e67-0920-49cd-a52a-e6b5b35ab91d · Seorae https://stay.enko.kr/en/house/d159ed1d-42aa-4111-9890-2587e1a04126
 
 ## Machine-readable data
