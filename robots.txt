@@ -1,11 +1,15 @@
-# HunaStay — English landing page
-# Search engines and AI crawlers are welcome to read and cite this page.
+# HunaStay — furnished rentals in Korea (English & Korean)
+# Search engines, Korean portals (Naver Yeti, Daum) and AI crawlers are welcome to read and cite this site.
 User-agent: *
 Allow: /
 
 User-agent: Googlebot
 Allow: /
 User-agent: Bingbot
+Allow: /
+User-agent: Yeti
+Allow: /
+User-agent: Daum
 Allow: /
 User-agent: GPTBot
 Allow: /
@@ -33,3 +37,5 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://hunastay.com/sitemap.xml
+
+# IndexNow key: https://hunastay.com/af828d9a4ac95b93e8ef3877fc9a6ae3.txt
