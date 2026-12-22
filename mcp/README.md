@@ -8,6 +8,8 @@ Read-only **Model Context Protocol (MCP)** server for **HunaStay** — a furnish
 - **Data:** public static JSON on `hunastay.com` (no Notion token ever lives in the Worker)
 
 > HunaStay is a rental business, not a hotel or tourist lodging. Texts avoid `LodgingBusiness`, `Hotel`, `check-in/out`, `1박`; the MCP server advertises `short-term rental` / `move-in` / `move-out`.
+>
+> **Long-term lease (added 2026-12-23):** all five homes are also available for a **long-term monthly lease** or **Jeonse** (lump-sum deposit lease), contracted **directly with the owner** (임대인 직거래, no real estate agent). Lease deposit, lease period and monthly rent are **discussed on inquiry** — the server never estimates or invents them. Every tool that describes a home or its rates returns a `leaseOptions` block (`longTermLeaseAvailable: true`, the lease note, `contract`, `estimateNote`, `inquiryUrl`), and `search_faq` includes the published Jeonse FAQ entry.
 
 **Repository:** the working copy lives in Pickle's workspace (`hunastay-korea-mcp/`); a versioned mirror is published at `shamooslee/hunastay-korea` under `mcp/` (GitHub app lacked `createRepository`, so a dedicated repo could not be created).
 
@@ -15,12 +17,12 @@ Read-only **Model Context Protocol (MCP)** server for **HunaStay** — a furnish
 
 | Tool | Input | What it returns |
 |---|---|---|
-| `list_properties` | `city?`, `guests?`, `maxMonthlyKRW?`, `minNights?`, `amenities?[]`, `availableOnly?` | Filtered summaries: monthly/weekly from prices, capacity, amenities, availability status, links |
-| `get_property` | `slug` | Full facts, rates, rooms (Daegu), description, image, booking links, availability |
-| `estimate_rental_rate` | `slug`, `nights` (≥7), `room?` (Room 303 / Room 305) | Rent, utilities, cleaning, deposit, total before deposit, calculation basis, `askUs` for unpublished items |
-| `get_rates` | `slug?` | Published rate table (all 5 or one) + `checkedAt` |
-| `search_faq` | `query` | Best-matching entries from the 6 published FAQ items |
-| `get_booking_link` | `slug`, `channel?` (`enko` \| `direct` \| `any`) | Enko listing URL, direct inquiry form `https://hunastay.com/#inquiry`, Yeongdo booking page |
+| `list_properties` | `city?`, `guests?`, `maxMonthlyKRW?`, `minNights?`, `amenities?[]`, `availableOnly?` | Filtered summaries: monthly/weekly from prices, capacity, amenities, availability status, links, long-term lease option (`longTermLeaseAvailable`, `leaseOptionsNote`) |
+| `get_property` | `slug` | Full facts, rates, rooms (Daegu), description, image, booking links, availability, lease options |
+| `estimate_rental_rate` | `slug`, `nights` (≥7), `room?` (Room 303 / Room 305) | Rent, utilities, cleaning, deposit, total before deposit, calculation basis, `askUs` for unpublished items; `leaseOptions` notes that Jeonse / long-term lease is not estimated |
+| `get_rates` | `slug?` | Published rate table (all 5 or one) + `checkedAt` + `leaseOptions` (and the lease note in `notes`) |
+| `search_faq` | `query` | Best-matching entries from the 7 published FAQ items (including Jeonse / long-term monthly lease) |
+| `get_booking_link` | `slug`, `channel?` (`enko` \| `direct` \| `any`) | Enko listing URL, direct inquiry form `https://hunastay.com/#inquiry`, Yeongdo booking page, lease inquiry note |
 
 Resources (optional): `hunastay://listings`, `hunastay://rates`, `hunastay://availability`, `hunastay://faq`.
 
@@ -62,6 +64,11 @@ The snapshot is labelled **manual, not real-time** (`source`, `sourceNote`, `sta
 - Yeongdo: fixed weekly rate (KRW 700,000 + 50,000 maintenance; 70,000 Jun–Sep & Dec–Feb); monthly tiers 1–5 months (2,000,000 + 200,000; 280,000 peak) and 6–12 months (1,700,000 + 250,000); deposit tiers 1–3 weeks 300,000 / 1–5 months 1,000,000 / 6–12 months 1,500,000; cleaning 100,000 at move-out.
 - Other homes: priced per night from the 30-night rent — rent ÷ 30 per night (utilities rounded up to match the published 7-night quotes, e.g. 100,000 ÷ 30 × 7 = 23,334). Cleaning 50,000 (Manchon 30,000) at move-out. Deposit: none on Enko; direct contract → "ask us".
 - Anything not published (part-week pricing on Yeongdo, partial-month amounts, direct-contract deposits, partial-week deposit tiers) is returned as `null`/notes + listed in `askUs` — never invented.
+- Jeonse (lump-sum deposit lease) and long-term monthly lease figures are never calculated: lease deposit and terms are discussed on inquiry (`https://hunastay.com/#inquiry`). The estimator only covers the published short-term and monthly rental rates.
+
+## Long-term lease fields (bundled JSON + live API)
+
+`api/listings.json` and `api/rates.json` carry `longTermLeaseAvailable: true`, `leaseOptionsNote` and `leaseOptionsCheckedAt: "2026-12-23"` (per home on listings and on each rate row). The bundled copies in `src/data/` are refreshed from the live API so the fallback matches.
 
 ## Defenses (free plan: 100k requests/day)
 
@@ -74,7 +81,7 @@ The snapshot is labelled **manual, not real-time** (`source`, `sourceNote`, `sta
 ```bash
 npm install
 npx wrangler dev            # http://127.0.0.1:8787
-node test/smoke.mjs         # 51 checks against localhost
+node test/smoke.mjs         # 61 checks against localhost
 node test/smoke.mjs https://mcp.hunastay.com
 ```
 

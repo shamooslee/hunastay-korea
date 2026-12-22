@@ -1,7 +1,10 @@
 {
   "generatedAt": "2026-12-20T09:32:23+09:00",
   "ratesCheckedAt": "2026-12-20",
+  "leaseOptionsCheckedAt": "2026-12-23",
   "source": "https://hunastay.com/",
+  "longTermLeaseAvailable": true,
+  "leaseOptionsNote": "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease) directly with the owner (no real estate agent). Lease deposit and terms are discussed on inquiry.",
   "business": {
     "name": "HunaStay",
     "type": "furnished short-term and monthly rental operator (not a hotel or tourist lodging)",
@@ -21,6 +24,8 @@
     "currency": "KRW",
     "minimumStayNights": 7,
     "maximumContractMonths": 12,
+    "longTermLeaseAvailable": true,
+    "leaseOptionsNote": "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease) directly with the owner (no real estate agent). Lease deposit and terms are discussed on inquiry.",
     "addressNote": "Exact addresses are shared after a booking is confirmed.",
     "inquiryUrl": "https://hunastay.com/#inquiry",
     "sameAs": [
@@ -38,6 +43,8 @@
       "district": "Yeongdo-gu",
       "area": "Dongsam-dong",
       "locationNote": "17F ocean view",
+      "longTermLeaseAvailable": true,
+      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#yeongdo",
       "booking": {
         "direct": "https://hunastay-booking.shamoos-lee.chatgpt.site",
@@ -154,6 +161,8 @@
       "district": "Haeundae-gu",
       "area": "Haeundae",
       "locationNote": "Directly in front of Haeundae beach",
+      "longTermLeaseAvailable": true,
+      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#haeundae",
       "booking": {
         "enko": "https://stay.enko.kr/en/house/61434b2d-bb93-409d-a5eb-a5c2bea3a754",
@@ -190,7 +199,7 @@
             "utilities": 200000
           }
         ],
-        "deposit": "None on Enko; long stays: ask us",
+        "deposit": "None on Enko; long terms: ask us",
         "cleaningFee": 50000,
         "cleaningTiming": "once, at move-out",
         "promotion": {
@@ -246,6 +255,8 @@
       "district": "Seo-gu",
       "area": "Songdo Beach",
       "locationNote": "Facing Songdo Beach; beach in front of the building",
+      "longTermLeaseAvailable": true,
+      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#songdo",
       "booking": {
         "enko": "https://stay.enko.kr/en/house/5a8127ca-6be9-4a99-8d7f-3cbefe84f5eb",
@@ -286,7 +297,7 @@
             "utilities": 150000
           }
         ],
-        "deposit": "None on Enko; long stays: ask us",
+        "deposit": "None on Enko; long terms: ask us",
         "cleaningFee": 50000,
         "cleaningTiming": "once, at move-out",
         "enkoLongStayFreeNights": [
@@ -323,6 +334,8 @@
       "district": "Suseong-gu",
       "area": "Manchon-dong",
       "locationNote": "Near Manchon Station",
+      "longTermLeaseAvailable": true,
+      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#daegu",
       "booking": {
         "enko": "https://stay.enko.kr/en/house/73d17e67-0920-49cd-a52a-e6b5b35ab91d",
@@ -373,7 +386,7 @@
       ],
       "rates": {
         "summary": "Room 305 KRW 450,000/month total; Room 303 KRW 600,000/month total",
-        "deposit": "None on Enko; long stays: ask us",
+        "deposit": "None on Enko; long terms: ask us",
         "cleaningFee": 30000,
         "cleaningTiming": "once, at move-out"
       },
@@ -388,6 +401,8 @@
       "district": "Seocho-gu",
       "area": "Seorae Village, Banpo-dong",
       "locationNote": "About 15 minutes from the Han River in Banpo and 10 minutes from the subway",
+      "longTermLeaseAvailable": true,
+      "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#seorae",
       "booking": {
         "enko": "https://stay.enko.kr/en/house/d159ed1d-42aa-4111-9890-2587e1a04126",
@@ -426,7 +441,7 @@
             "utilities": 100000
           }
         ],
-        "deposit": "None on Enko; long stays: ask us",
+        "deposit": "None on Enko; long terms: ask us",
         "cleaningFee": 50000,
         "cleaningTiming": "once, at move-out",
         "enkoLongStayFreeNights": [
@@ -456,5 +471,5 @@
       "image": "https://hunastay.com/img/seorae-1.jpg"
     }
   ],
-  "disclaimer": "Prices are in KRW, per the owner's published rates checked 2026-12-19, subject to availability and confirmed in writing before payment. Weekly figures for homes other than Yeongdo are date-based quotes. Direct-contract terms (deposit, availability) are confirmed by inquiry. Availability is not real-time in this file — check the Enko page or send an inquiry."
+  "disclaimer": "Prices are in KRW, per the owner's published rates checked 2026-12-19, subject to availability and confirmed in writing before payment. Weekly figures for homes other than Yeongdo are date-based quotes. Direct-contract terms (deposit, availability) are confirmed by inquiry. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner; lease deposit and terms are discussed on inquiry. Availability is not real-time in this file — check the Enko page or send an inquiry."
 }

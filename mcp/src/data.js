@@ -93,6 +93,9 @@ export async function loadData(env, { fresh = false } = {}) {
     meta: {
       listingsGeneratedAt: listingsDoc.generatedAt || null,
       ratesCheckedAt: listingsDoc.ratesCheckedAt || ratesDoc.checkedAt || null,
+      leaseOptionsCheckedAt: listingsDoc.leaseOptionsCheckedAt || ratesDoc.leaseOptionsCheckedAt || null,
+      longTermLeaseAvailable: listingsDoc.longTermLeaseAvailable ?? ratesDoc.longTermLeaseAvailable ?? null,
+      leaseOptionsNote: listingsDoc.leaseOptionsNote || ratesDoc.leaseOptionsNote || null,
       availabilityGeneratedAt: availabilityDoc.generatedAt || null,
       availabilityStatusCheckedAt: availabilityDoc.statusCheckedAt || null,
       availabilitySource: availabilityDoc.source || "manual",
@@ -166,6 +169,8 @@ export function summarizeListing(l) {
     cleaningFeeKRW,
     minimumNights: facts.minimumNights ?? 7,
     maximumMonths: facts.maximumMonths ?? 12,
+    longTermLeaseAvailable: l.longTermLeaseAvailable ?? null,
+    leaseOptionsNote: l.leaseOptionsNote ?? null,
     maxResidents: facts.maxResidents ?? null,
     amenities: facts.amenities || [],
     availability: l.availability

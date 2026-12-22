@@ -139,6 +139,17 @@ let tools = [];
   check("list_properties amenities=['parking'] filters", pet.payload?.count >= 1 && pet.payload?.listings?.every((l) => l.amenities.some((a) => a.toLowerCase().includes("parking"))));
   const guests = await callTool("list_properties", { guests: 4 });
   check("list_properties guests=4 keeps Yeongdo (max 4)", guests.payload?.listings?.some((l) => l.slug === "yeongdo-oceanview-2br") && !guests.payload?.listings?.some((l) => l.slug === "seoul-seorae-share-house"));
+  check(
+    "list_properties: every home carries the long-term lease option (Jeonse / long-term monthly, direct with owner)",
+    r.payload?.listings?.every((l) => l.longTermLeaseAvailable === true && /Jeonse/i.test(l.leaseOptionsNote || ""))
+  );
+  check(
+    "list_properties: leaseOptions block (available, direct with owner, inquiry URL)",
+    r.payload?.leaseOptions?.longTermLeaseAvailable === true &&
+      /directly with the owner/i.test(r.payload?.leaseOptions?.note || "") &&
+      /no real estate agent/i.test(r.payload?.leaseOptions?.contract || "") &&
+      r.payload?.leaseOptions?.inquiryUrl === "https://hunastay.com/#inquiry"
+  );
 }
 
 // 7. tools/call get_property
@@ -146,6 +157,12 @@ let tools = [];
   const r = await callTool("get_property", { slug: "yeongdo-oceanview-2br" });
   check("get_property yeongdo returns property + monthly rates", r.payload?.property?.slug === "yeongdo-oceanview-2br" && Array.isArray(r.payload?.property?.rates?.monthly));
   check("get_property includes availability + disclaimer", !!r.payload?.availability?.status && /confirmed in writing/i.test(r.payload?.disclaimer || ""));
+  check(
+    "get_property includes leaseOptions (Jeonse / long-term monthly, direct with owner)",
+    r.payload?.property?.leaseOptions?.longTermLeaseAvailable === true &&
+      /Jeonse/i.test(r.payload?.property?.leaseOptions?.note || "") &&
+      r.payload?.leaseOptions?.longTermLeaseAvailable === true
+  );
   const bad = await callTool("get_property", { slug: "does-not-exist" });
   check("get_property rejects unknown slug (protocol validation error)", bad.status === 400 || bad.isError || !!bad.raw.json?.error, `status=${bad.status}`);
 }
@@ -176,6 +193,13 @@ for (const c of cases) {
 {
   const r = await callTool("estimate_rental_rate", { slug: "yeongdo-oceanview-2br", nights: 10 });
   check("estimate 10 nights (part-week) → askUs lists part-week pricing", r.payload?.askUs?.some((x) => /part-week/i.test(x)) && r.payload?.estimate?.rent === 700000, JSON.stringify(r.payload?.askUs));
+  const leaseNote = await callTool("estimate_rental_rate", { slug: "yeongdo-oceanview-2br", nights: 30 });
+  check(
+    "estimate includes leaseOptions and never invents a Jeonse deposit (deposit stays the published short-term tier)",
+    leaseNote.payload?.leaseOptions?.longTermLeaseAvailable === true &&
+      /not estimated here/i.test(leaseNote.payload?.leaseOptions?.estimateNote || "") &&
+      leaseNote.payload?.estimate?.deposit === 1000000
+  );
   const lo = await callTool("estimate_rental_rate", { slug: "haeundae-oceanfront-studio", nights: 3 });
   check("estimate <7 nights rejected (minimum term)", lo.isError || lo.status === 400, `status=${lo.status}`);
   const badRoom = await callTool("estimate_rental_rate", { slug: "manchon-sunset-house", nights: 30, room: "Room 999" });
@@ -186,8 +210,18 @@ for (const c of cases) {
 {
   const r = await callTool("get_rates", {});
   check("get_rates returns 5 rate rows + checkedAt", r.payload?.rates?.length === 5 && !!r.payload?.checkedAt);
+  check(
+    "get_rates includes the long-term lease option (block + notes)",
+    r.payload?.leaseOptions?.longTermLeaseAvailable === true &&
+      /Jeonse/i.test(r.payload?.leaseOptions?.note || "") &&
+      r.payload?.notes?.some((n) => /Jeonse/i.test(n))
+  );
   const one = await callTool("get_rates", { slug: "songdo-beach-studio" });
   check("get_rates slug filter works", one.payload?.slug === "songdo-beach-studio" && !!one.payload?.rate);
+  check(
+    "get_rates slug row carries longTermLeaseAvailable",
+    one.payload?.rate?.longTermLeaseAvailable === true && one.payload?.leaseOptions?.longTermLeaseAvailable === true
+  );
 }
 
 // 10. tools/call search_faq
@@ -198,6 +232,14 @@ for (const c of cases) {
   check("search_faq Korean query returns a match or graceful note", Array.isArray(kr.payload?.matches));
   const none = await callTool("search_faq", { query: "zzzzqqqq" });
   check("search_faq no match → links inquiry form", none.payload?.matches?.length === 0 && /#inquiry/.test(none.payload?.note || ""));
+  const jeonse = await callTool("search_faq", { query: "Jeonse long-term monthly lease" });
+  check("search_faq finds the Jeonse / long-term lease entry", jeonse.payload?.matches?.[0]?.id === "jeonse-long-term-lease", JSON.stringify(jeonse.payload?.matches?.map((m) => m.id)));
+  check(
+    "search_faq lease answer says direct with owner + lease deposit on inquiry",
+    /directly with the owner/i.test(jeonse.payload?.matches?.[0]?.answer || "") && /discussed on inquiry/i.test(jeonse.payload?.matches?.[0]?.answer || "")
+  );
+  const jeonseKr = await callTool("search_faq", { query: "전세" });
+  check("search_faq Korean '전세' finds the lease entry", jeonseKr.payload?.matches?.[0]?.id === "jeonse-long-term-lease", JSON.stringify(jeonseKr.payload?.matches?.map((m) => m.id)));
 }
 
 // 11. tools/call get_booking_link
@@ -207,6 +249,11 @@ for (const c of cases) {
   check("get_booking_link always includes inquiry form link", r.payload?.links?.inquiryForm === "https://hunastay.com/#inquiry");
   const e = await callTool("get_booking_link", { slug: "songdo-beach-studio", channel: "enko" });
   check("get_booking_link songdo enko → stay.enko.kr URL", /stay\.enko\.kr\/en\/house\//.test(e.payload?.links?.enko || "") && e.payload?.recommended === e.payload?.links?.enko);
+  check(
+    "get_booking_link notes the long-term lease option with the inquiry form",
+    r.payload?.leaseOptions?.longTermLeaseAvailable === true &&
+      r.payload?.notes?.some((n) => /Jeonse/i.test(n) && /#inquiry/.test(n))
+  );
 }
 
 // 12. Protocol errors + HTTP methods

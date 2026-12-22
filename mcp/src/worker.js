@@ -13,7 +13,7 @@
 //   * No write tools; no personal data is accepted, stored or proxied
 
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import { createMcpServer, SERVER_NAME, SERVER_VERSION, SLUGS } from "./mcp.js";
+import { createMcpServer, SERVER_NAME, SERVER_VERSION, SLUGS, LEASE_OPTIONS_NOTE, LEASE_ESTIMATE_NOTE } from "./mcp.js";
 import { loadData, DEFAULT_URLS } from "./data.js";
 
 const MAX_BODY_BYTES = 32 * 1024;
@@ -106,7 +106,7 @@ function serviceInfo(env) {
   return {
     name: "HunaStay MCP",
     description:
-      "Read-only Model Context Protocol server for HunaStay — a furnished short-term and monthly rental operator in Korea (Busan, Daegu, Seoul). Rentals from 7 nights to 12 months; not a hotel or tourist lodging.",
+      "Read-only Model Context Protocol server for HunaStay — a furnished short-term and monthly rental operator in Korea (Busan, Daegu, Seoul). Rentals from 7 nights to 12 months; not a hotel or tourist lodging. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease), contracted directly with the owner (no real estate agent); lease deposit and terms are discussed on inquiry.",
     server: { name: SERVER_NAME, version: SERVER_VERSION },
     mcp: {
       endpoint: "https://mcp.hunastay.com/mcp",
@@ -116,15 +116,23 @@ function serviceInfo(env) {
       contentType: "application/json",
     },
     tools: [
-      { name: "list_properties", description: "List rentals with filters (city, guests, budget, length, amenities, availability)." },
-      { name: "get_property", description: "Full details of one rental by slug." },
-      { name: "estimate_rental_rate", description: "Estimate rent for a rental length in nights (rent, utilities, cleaning, deposit, total)." },
-      { name: "get_rates", description: "Published rate table (all homes or one)." },
-      { name: "search_faq", description: "Search the six published FAQ entries." },
-      { name: "get_booking_link", description: "Enko listing link, direct inquiry form and Yeongdo booking link." },
+      { name: "list_properties", description: "List rentals with filters (city, guests, budget, length, amenities, availability), including the long-term lease option (long-term monthly lease or Jeonse directly with the owner)." },
+      { name: "get_property", description: "Full details of one rental by slug, including the long-term lease option." },
+      { name: "estimate_rental_rate", description: "Estimate rent for a rental length in nights (rent, utilities, cleaning, deposit, total). Covers published short-term and monthly rates only — a long-term monthly lease or Jeonse is discussed on inquiry." },
+      { name: "get_rates", description: "Published rate table (all homes or one), with the long-term lease option per home." },
+      { name: "search_faq", description: "Search the seven published FAQ entries." },
+      { name: "get_booking_link", description: "Enko listing link, direct inquiry form and Yeongdo booking link, plus the long-term lease (direct with the owner) inquiry note." },
     ],
     resources: ["hunastay://listings", "hunastay://rates", "hunastay://availability", "hunastay://faq"],
     listings: SLUGS,
+    leaseOptions: {
+      longTermLeaseAvailable: true,
+      contract: "Direct with the owner (임대인 직거래) — no real estate agent. Lease deposit, lease period and monthly rent are discussed on inquiry; this server does not estimate them.",
+      note: LEASE_OPTIONS_NOTE,
+      estimateNote: LEASE_ESTIMATE_NOTE,
+      checkedAt: "2026-12-23",
+      inquiryUrl: "https://hunastay.com/#inquiry",
+    },
     dataSources: {
       listings: env?.LISTINGS_URL || DEFAULT_URLS.LISTINGS_URL,
       rates: env?.RATES_URL || DEFAULT_URLS.RATES_URL,
