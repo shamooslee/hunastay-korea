@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T07:25:25+09:00",
+  "generatedAt": "2026-12-23T07:22:30+09:00",
   "statusCheckedAt": "2026-12-20",
   "source": "operator-status-board (manual, not real-time)",
   "sourceNote": "Public availability status is maintained manually by the HunaStay operator in Notion ('HunaStay 매물 데이터베이스' → 모집상태 / 사이트노출) and published as a static snapshot. It is NOT real-time and does not guarantee that a home is free. Confirm availability, move-in date and total price in writing via https://hunastay.com/#inquiry before paying.",
