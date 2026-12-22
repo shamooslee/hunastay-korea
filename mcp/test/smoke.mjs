@@ -234,9 +234,10 @@ let tools = [];
       daegu.payload?.leaseOptions?.jeonse?.depositKRW === 90000000
   );
   check(
-    "get_property Daegu Jeonse note has Korean wording and exposes no room numbers",
+    "get_property Daegu Jeonse note has Korean wording, exposes Unit A / Unit B and no room numbers",
     /9,000만 원/.test(dj?.noteKo || "") && /투룸 2실/.test(dj?.noteKo || "") && /보증금 조절 가능/.test(dj?.noteKo || "") &&
-      !/301호|302호|Room 301|Room 302/.test(JSON.stringify(daegu.payload))
+      /"Unit A"/.test(JSON.stringify(daegu.payload)) && /"Unit B"/.test(JSON.stringify(daegu.payload)) &&
+      !/\d+\s*호|Room\s*\d+/i.test(JSON.stringify(daegu.payload))
   );
   const seorae = await callTool("get_property", { slug: "seoul-seorae-share-house" });
   check("get_property for other homes has no invented Jeonse amount (jeonse = null)", seorae.payload?.property?.leaseOptions?.jeonse === null && seorae.payload?.leaseOptions?.jeonse === undefined);
@@ -263,8 +264,8 @@ const cases = [
   { args: { slug: "haeundae-oceanfront-studio", nights: 7 }, expect: { rent: 466667, utilities: 46667, cleaning: 50000, totalBeforeDeposit: 563334 } },
   { args: { slug: "haeundae-oceanfront-studio", nights: 30 }, expect: { rent: 2000000, utilities: 200000, cleaning: 50000, totalBeforeDeposit: 2250000 } },
   { args: { slug: "songdo-beach-studio", nights: 7 }, expect: { rent: 140000, utilities: 35000, cleaning: 50000, totalBeforeDeposit: 225000 } },
-  { args: { slug: "manchon-sunset-house", nights: 30, room: "Room 305" }, expect: { rent: 350000, utilities: 100000, cleaning: 30000, totalBeforeDeposit: 480000 } },
-  { args: { slug: "manchon-sunset-house", nights: 30, room: "Room 303" }, expect: { rent: 500000, utilities: 100000, cleaning: 30000, totalBeforeDeposit: 630000 } },
+  { args: { slug: "manchon-sunset-house", nights: 30, room: "Unit A" }, expect: { rent: 350000, utilities: 100000, cleaning: 30000, totalBeforeDeposit: 480000 } },
+  { args: { slug: "manchon-sunset-house", nights: 30, room: "Unit B" }, expect: { rent: 500000, utilities: 100000, cleaning: 30000, totalBeforeDeposit: 630000 } },
   { args: { slug: "seoul-seorae-share-house", nights: 30 }, expect: { rent: 800000, utilities: 100000, cleaning: 50000, totalBeforeDeposit: 950000 } },
   { args: { slug: "seoul-seorae-share-house", nights: 7 }, expect: { rent: 186667, utilities: 23334, cleaning: 50000, totalBeforeDeposit: 260001 } },
 ];
@@ -290,8 +291,8 @@ for (const c of cases) {
   );
   const lo = await callTool("estimate_rental_rate", { slug: "haeundae-oceanfront-studio", nights: 3 });
   check("estimate <7 nights rejected (minimum term)", lo.isError || lo.status === 400, `status=${lo.status}`);
-  const badRoom = await callTool("estimate_rental_rate", { slug: "manchon-sunset-house", nights: 30, room: "Room 999" });
-  check("estimate invalid room → isError with valid rooms", badRoom.isError && Array.isArray(badRoom.payload?.rooms), `isError=${badRoom.isError}`);
+  const badRoom = await callTool("estimate_rental_rate", { slug: "manchon-sunset-house", nights: 30, room: "Unit 999" });
+  check("estimate invalid unit → isError with valid rooms (Unit A / Unit B)", badRoom.isError && Array.isArray(badRoom.payload?.rooms) && !/\d+\s*호|Room\s*\d+/i.test(JSON.stringify(badRoom.payload)), `isError=${badRoom.isError}`);
 }
 
 // 9. tools/call get_rates
@@ -423,7 +424,7 @@ for (const c of cases) {
 {
   const all = await callTool("list_properties", {});
   const dump = JSON.stringify(all.payload);
-  const banned = ["tenant", "세입자", "계약서", "대출", "동우", "010-4", "효정", "이효정", "호수", "unit number"];
+  const banned = ["tenant", "세입자", "계약서", "대출", "동우", "010-4", "효정", "이효정", "호수", "호실", "unit number"];
   const hit = banned.filter((b) => dump.toLowerCase().includes(b.toLowerCase()));
   check("list_properties output contains no private fields", hit.length === 0, hit.join(","));
 
@@ -433,7 +434,8 @@ for (const c of cases) {
   const card = await (await fetch(`${base}/`)).text();
   const allOut = JSON.stringify([all.payload, gp.payload, gr.payload, sf.payload, tools, card]);
   check("no 'no real estate agent' exclusion wording anywhere in responses", !/no real estate agent|not through a real estate agent/i.test(allOut));
-  check("no 301호 / 302호 room numbers anywhere in responses", !/301호|302호|Room 301|Room 302/.test(allOut));
+  check("no room numbers anywhere in responses (Unit A / Unit B only)", !/\d+\s*호|Room\s*\d+/i.test(allOut));
+  check("Unit A / Unit B naming present in Daegu responses", /Unit A/.test(JSON.stringify(gp.payload)) && /Unit B/.test(JSON.stringify(gp.payload)) && /Unit A/.test(JSON.stringify(gr.payload)) && /Unit B/.test(JSON.stringify(gr.payload)));
   check("no stale 8,000만 / 80,000,000 Jeonse amount in responses", !/8,000만|80,000,000/.test(allOut));
   check("licensed real estate agent wording present in lease block and service card", /licensed real estate agent/i.test(all.payload?.leaseOptions?.contract || "") && /licensed real estate agent/i.test(card));
   check("no invented or estimated sale price anywhere in responses", !/sale price[^.]*?(?:KRW|₩)\s*[\d,]+/i.test(allOut) && !/매매가\s*[₩\d]/.test(allOut));

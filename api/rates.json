@@ -155,24 +155,24 @@
       "location": "Daegu - Manchon",
       "weekly": [
         {
-          "room": "Room 305",
+          "room": "Unit A",
           "rent": 81667,
           "utilities": 23334
         },
         {
-          "room": "Room 303",
+          "room": "Unit B",
           "rent": 116667,
           "utilities": 23334
         }
       ],
       "monthly": [
         {
-          "room": "Room 305",
+          "room": "Unit A",
           "rent": 350000,
           "utilities": 100000
         },
         {
-          "room": "Room 303",
+          "room": "Unit B",
           "rent": 500000,
           "utilities": 100000
         }

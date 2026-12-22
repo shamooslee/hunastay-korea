@@ -144,14 +144,14 @@ export function estimateRentalRate(listing, nights, requestedRoom) {
       if (!found) {
         return {
           error: "invalid_room",
-          message: `Room "${requestedRoom}" not found. Valid rooms: ${rooms.map((r) => r.name).join(", ")}.`,
+          message: `Unit "${requestedRoom}" not found. Valid units: ${rooms.map((r) => r.name).join(", ")}.`,
           rooms: rooms.map((r) => r.name),
         };
       }
       room = found;
     } else {
       notes.push(
-        `Room not specified — ${rooms[0].name} (the lower-priced room) is shown. ${rooms
+        `Unit not specified — ${rooms[0].name} (the lower-priced unit) is shown. ${rooms
           .slice(1)
           .map((r) => `${r.name}: KRW ${r.monthly.rent.toLocaleString()} rent + KRW ${r.monthly.utilities.toLocaleString()} utilities per 30 nights (KRW ${r.weekly.rent.toLocaleString()} + ${r.weekly.utilities.toLocaleString()} per 7 nights)`)
           .join("; ")}.`
@@ -162,7 +162,7 @@ export function estimateRentalRate(listing, nights, requestedRoom) {
     rent = roundWon(m.rent * (nights / 30));
     utilities = ceilWon(m.utilities * (nights / 30));
     basis = `Monthly rate for ${room.name}: KRW ${m.rent.toLocaleString()} rent + KRW ${m.utilities.toLocaleString()} utilities per 30 nights, pro-rated at ÷30 per night × ${nights} nights.`;
-    if (nights === 7) notes.push("Matches the published 7-night quote for this room.");
+    if (nights === 7) notes.push("Matches the published 7-night quote for this unit.");
     if (rates.weekly && rates.weekly.note) notes.push(`7-night figures are date-based quotes (${rates.weekly.note}); the price changes with dates.`);
     if (nights % 30 !== 0) {
       confidence = "estimate (pro-rated)";

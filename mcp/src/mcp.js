@@ -8,7 +8,7 @@ import { searchFaq } from "./lib/faq.js";
 import { getListing, summarizeListing } from "./data.js";
 
 export const SERVER_NAME = "hunastay-korea-mcp";
-export const SERVER_VERSION = "1.3.0";
+export const SERVER_VERSION = "1.3.1";
 
 export const SLUGS = [
   "yeongdo-oceanview-2br",
@@ -374,7 +374,7 @@ export function createMcpServer({ getData }) {
         room: z
           .string()
           .optional()
-          .describe("Daegu Manchon Sunset House only: 'Room 305' (lower price) or 'Room 303'. Defaults to Room 305 when omitted."),
+          .describe("Daegu Manchon Sunset House only: 'Unit A' (lower price) or 'Unit B' — the two private rooms (room numbers are not exposed). Defaults to Unit A when omitted."),
       }),
     },
     async ({ slug, nights, room }) => {
