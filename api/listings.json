@@ -557,7 +557,7 @@
       },
       "rooms": [
         {
-          "name": "Room 305",
+          "name": "Unit A",
           "monthly": {
             "rent": 350000,
             "utilities": 100000
@@ -568,7 +568,7 @@
           }
         },
         {
-          "name": "Room 303",
+          "name": "Unit B",
           "monthly": {
             "rent": 500000,
             "utilities": 100000
@@ -580,7 +580,7 @@
         }
       ],
       "rates": {
-        "summary": "Room 305 KRW 450,000/month total; Room 303 KRW 600,000/month total",
+        "summary": "Unit A KRW 450,000/month total; Unit B KRW 600,000/month total",
         "deposit": "None on Enko; long terms: ask us",
         "cleaningFee": 30000,
         "cleaningTiming": "once, at move-out"
