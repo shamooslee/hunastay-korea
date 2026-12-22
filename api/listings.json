@@ -7,6 +7,13 @@
   "leaseOptionsNote": "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Lease deposit and terms are discussed on inquiry.",
   "jeonseOptionsCheckedAt": "2026-12-23",
   "jeonseOptionsNote": "Jeonse (lump-sum deposit lease) terms are published for Daegu Manchon Sunset House only: ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee · 2 two-room units — direct with owner or via licensed real estate agent. For the other four homes, lease deposit and terms are discussed on inquiry.",
+  "saleAvailableNote": "All five homes are also available for sale. Sale price and detailed terms are discussed on inquiry — direct with the owner or via a licensed real estate agent.",
+  "transactionTypes": [
+    "short-term",
+    "jeonse",
+    "monthly",
+    "sale"
+  ],
   "business": {
     "name": "HunaStay",
     "type": "furnished short-term and monthly rental operator (not a hotel or tourist lodging)",
@@ -46,6 +53,13 @@
       "area": "Dongsam-dong",
       "locationNote": "17F ocean view",
       "longTermLeaseAvailable": true,
+      "transactionTypes": [
+        "short-term",
+        "jeonse",
+        "monthly",
+        "sale"
+      ],
+      "saleAvailable": true,
       "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#yeongdo",
       "booking": {
@@ -164,6 +178,13 @@
       "area": "Haeundae",
       "locationNote": "Directly in front of Haeundae beach",
       "longTermLeaseAvailable": true,
+      "transactionTypes": [
+        "short-term",
+        "jeonse",
+        "monthly",
+        "sale"
+      ],
+      "saleAvailable": true,
       "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#haeundae",
       "booking": {
@@ -258,6 +279,13 @@
       "area": "Songdo Beach",
       "locationNote": "Facing Songdo Beach; beach in front of the building",
       "longTermLeaseAvailable": true,
+      "transactionTypes": [
+        "short-term",
+        "jeonse",
+        "monthly",
+        "sale"
+      ],
+      "saleAvailable": true,
       "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#songdo",
       "booking": {
@@ -337,6 +365,13 @@
       "area": "Manchon-dong",
       "locationNote": "Near Manchon Station",
       "longTermLeaseAvailable": true,
+      "transactionTypes": [
+        "short-term",
+        "jeonse",
+        "monthly",
+        "sale"
+      ],
+      "saleAvailable": true,
       "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit and terms are discussed on inquiry.",
       "jeonse": {
         "available": true,
@@ -416,6 +451,13 @@
       "area": "Seorae Village, Banpo-dong",
       "locationNote": "About 15 minutes from the Han River in Banpo and 10 minutes from the subway",
       "longTermLeaseAvailable": true,
+      "transactionTypes": [
+        "short-term",
+        "jeonse",
+        "monthly",
+        "sale"
+      ],
+      "saleAvailable": true,
       "leaseOptionsNote": "Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Deposit and terms are discussed on inquiry.",
       "url": "https://hunastay.com/#seorae",
       "booking": {
