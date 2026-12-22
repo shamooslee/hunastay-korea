@@ -2,194 +2,852 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>대구 만촌 선셋하우스 입주 안내 · Manchon Sunset House Guest Guide</title>
-<meta name="description" content="예약 확정 손님께 보내는 대구 만촌 선셋하우스 입주 안내 (비공개 페이지)" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>대구 만촌 선셋하우스 입주 안내 · Manchon Sunset House Guide</title>
+<meta name="description" content="계약 확정 입주자께 보내는 대구 만촌 선셋하우스 입주 안내 (비공개 페이지)" />
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <meta name="theme-color" content="#0d4f63" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
 <style>
-  :root{--ink:#10222b;--ink-soft:#4d6069;--sand:#f6f1ea;--sea:#0d4f63;--sea-2:#e6f0f3;--line:#ded6ca;--white:#fffdfa}
+  :root{
+    --ink:#10222b;--ink-soft:#4d6069;--sand:#f6f1ea;--sea:#0d4f63;--sea-dark:#093a49;
+    --sea-2:#e6f0f3;--line:#ded6ca;--white:#fffdfa;--warn:#8a5a18;--warn-bg:#fdf4e3;
+    --red:#a62b2b;--red-bg:#fdeeee;--shadow:0 6px 24px rgba(16,34,43,.05);
+    --radius-lg:20px;--radius-md:16px;--radius-sm:12px;
+  }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--sand);color:var(--ink);font-family:"Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased}
+  body{
+    margin:0;background:var(--sand);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+    line-height:1.58;-webkit-font-smoothing:antialiased;padding-bottom:84px;
+  }
   a{color:var(--sea)}
-  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
-  .topnav{max-width:980px;margin:0 auto;padding:18px 22px 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;font-weight:600}
-  .topnav a{color:var(--sea);text-decoration:none}
-  .topnav a:hover{text-decoration:underline}
-  .hero{padding:22px 0 0}
-  .hero-card{display:grid;grid-template-columns:1.2fr .8fr;background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-  .hero-copy{padding:34px 36px 26px}
-  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--sea);font-weight:700;margin:0}
-  h1{font-size:40px;line-height:1.15;margin:10px 0;letter-spacing:-.02em}
-  h1 span{color:var(--ink-soft);font-weight:500;font-size:.72em}
-  .lede{font-size:16.5px;color:var(--ink-soft);margin:0 0 16px}
-  .pill{display:inline-block;background:var(--sea-2);color:var(--sea);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;margin:0 6px 6px 0}
-  .hero-img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
-  .legend{font-size:12.5px;color:var(--ink-soft);margin:12px 4px 0}
+  button{font:inherit;cursor:pointer}
+
+  /* Unified monochrome line icons */
+  .i{
+    width:18px;height:18px;display:inline-block;flex:0 0 auto;
+    stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .i-sm{width:15px;height:15px}
+  .i-lg{width:20px;height:20px}
+
+  /* Top sticky header */
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(255,253,250,.95);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:960px;margin:0 auto;padding:11px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.01em}
+  .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--sea)}
+  .brand small{color:var(--ink-soft);font-weight:500;font-size:13px}
+  .top-actions{display:flex;align-items:center;gap:6px}
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
+    background:var(--white);color:var(--ink);border-radius:999px;padding:6px 12px;
+    font-size:12.5px;font-weight:600;transition:border-color .15s,color .15s;
+  }
+  .icon-btn:hover{border-color:var(--sea);color:var(--sea)}
+  .lang-toggle{background:var(--sea);color:#fff;border-color:var(--sea);font-weight:700}
+  .lang-toggle:hover{background:var(--sea-dark);color:#fff}
+
+  /* Search drawer */
+  .search-wrap{max-width:960px;margin:0 auto;padding:0 18px 12px;display:none}
+  .search-wrap.open{display:block}
+  .search-in{
+    width:100%;border:1px solid var(--sea);border-radius:var(--radius-sm);padding:10px 14px;
+    font-size:14px;background:var(--white);color:var(--ink);outline:none;font-family:inherit;
+  }
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+
+  /* Hero */
+  .hero{padding:18px 0 0}
+  .hero-card{
+    display:grid;grid-template-columns:1.15fr .85fr;background:var(--white);
+    border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);
+  }
+  .hero-copy{padding:26px 28px 22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--sea);font-weight:700;margin:0}
+  h1{font-size:30px;font-weight:700;line-height:1.2;margin:2px 0 4px;letter-spacing:-.025em;color:var(--ink)}
+  h1 span.sub{color:var(--ink-soft);font-weight:400;font-size:.72em;margin-left:4px}
+  .lede{font-size:14.5px;color:var(--ink-soft);margin:0;line-height:1.55}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .pill{display:inline-flex;align-items:center;background:var(--sea-2);color:var(--sea);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600}
+  .hero-img{width:100%;height:100%;min-height:225px;object-fit:cover;display:block}
+
+  /* Quick action bar */
+  .quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .qa{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);padding:13px 8px;
+    color:var(--sea);text-decoration:none;font-size:12.5px;font-weight:600;text-align:center;
+    box-shadow:0 2px 8px rgba(16,34,43,.025);transition:border-color .15s,background .15s;
+  }
+  .qa span.lbl{color:var(--ink)}
+  .qa:hover{border-color:var(--sea);background:#f9fcfd}
+
+  .legend{font-size:12px;color:var(--ink-soft);margin:10px 4px 0}
   .dv{color:#6b7c85;border-bottom:1px dotted #b9c4ca}
-  .quick{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
-  .quick a{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;text-decoration:none;color:var(--sea)}
-  .quick a:hover{background:var(--sea-2)}
-  main{padding-top:4px;padding-bottom:40px}
-  .card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px 28px 22px;margin-top:16px}
-  .sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-  .sec-num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--sea);color:#fff;font-size:13px;font-weight:700;align-items:center;justify-content:center}
-  h2{font-size:22px;margin:0;letter-spacing:-.01em}
-  .en{color:var(--ink-soft);font-weight:500;font-size:13.5px}
-  h3{font-size:14px;margin:20px 0 6px;color:var(--sea);letter-spacing:.02em}
-  .addr-line{font-size:17px;font-weight:700;margin:0}
-  .addr-sub{margin:2px 0 8px;color:var(--ink-soft);font-size:14.5px}
-  .btnrow{margin:6px 0 0}
-  .btn{display:inline-block;background:var(--sea);color:#fff;text-decoration:none;border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px;margin:4px 6px 0 0}
+
+  /* Tabs + Expand/Collapse */
+  .tabs-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:20px;flex-wrap:wrap;
+  }
+  .tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab-btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    background:var(--white);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink-soft);
+    transition:all .15s;
+  }
+  .tab-btn:hover{border-color:var(--sea);color:var(--sea)}
+  .tab-btn.active{background:var(--sea);border-color:var(--sea);color:#fff}
+  .expand-btn{
+    display:inline-flex;align-items:center;gap:4px;
+    border:0;background:transparent;color:var(--sea);font-size:12.5px;font-weight:600;padding:4px 6px;
+  }
+
+  .content-grid{margin-top:12px}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
+  /* Accordion cards */
+  .acc-list{display:grid;gap:10px}
+  .acc{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);
+    overflow:hidden;box-shadow:0 2px 8px rgba(16,34,43,.025);
+  }
+  .acc summary{
+    list-style:none;display:flex;align-items:center;gap:13px;padding:15px 18px;
+    cursor:pointer;user-select:none;
+  }
+  .acc summary::-webkit-details-marker{display:none}
+  .acc-ico{
+    flex:0 0 auto;width:36px;height:36px;border-radius:11px;
+    background:var(--sea-2);color:var(--sea);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .acc-ico.warn{background:var(--warn-bg);color:var(--warn)}
+  .acc-ico.red{background:var(--red-bg);color:var(--red)}
+  .acc-meta{flex:1;min-width:0}
+  .acc-title{display:block;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .acc-sub{display:block;font-size:13px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .acc-chev{flex:0 0 auto;color:var(--ink-soft);transition:transform .2s;display:flex;align-items:center}
+  .acc[open] .acc-chev{transform:rotate(180deg);color:var(--sea)}
+  .acc-body{padding:0 18px 18px 67px;font-size:14px;color:var(--ink);line-height:1.62}
+  .acc-body p{margin:6px 0}
+  .acc-body ul,.acc-body ol{margin:6px 0;padding-left:18px}
+  .acc-body li{margin:4px 0}
+
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;background:var(--sea);color:#fff;
+    text-decoration:none;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;
+  }
+  .btn:hover{background:var(--sea-dark)}
   .btn.ghost{background:var(--white);color:var(--sea);border:1px solid var(--line)}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
-  .tile{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbf8f4}
-  .tile-k{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);font-weight:700}
-  .tile-v{display:block;font-size:16px;font-weight:700}
-  .tile-s{display:block;font-size:13px;color:var(--ink-soft)}
-  .route-row{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .btn.ghost:hover{border-color:var(--sea);background:#f9fcfd}
+
+  .bus{display:inline-block;background:var(--sea-2);color:var(--sea);font-weight:700;border-radius:6px;padding:1px 7px;margin-left:3px;font-size:12px}
+  .route-row{padding:8px 0;border-bottom:1px dashed var(--line)}
   .route-row:last-child{border-bottom:0}
-  .bus{display:inline-block;background:var(--sea-2);color:var(--sea);font-weight:700;border-radius:6px;padding:0 7px;margin-left:3px;font-size:13px}
-  .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:6px}
-  .place{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fbf8f4}
-  .place:hover{border-color:var(--sea)}
-  .place b{display:block;font-size:15px}
-  .place span{display:block;font-size:13px;color:var(--ink-soft)}
-  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-  .rule{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbf8f4;font-size:14.5px}
-  .rule b{display:block;font-size:15px}
-  .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .steps li{display:flex;gap:12px;align-items:flex-start}
-  .step-n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--sea-2);color:var(--sea);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:3px}
-  .links{display:flex;flex-wrap:wrap;gap:8px}
-  .links a{display:inline-block;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:14px;font-weight:600}
-  .note{background:#fbf8f4;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--ink-soft);margin:0}
-  footer{padding:26px 0 60px;color:var(--ink-soft);font-size:13px;border-top:1px solid var(--line);margin-top:22px}
+
+  .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin-top:8px}
+  .mini-card{
+    border:1px solid var(--line);border-radius:var(--radius-sm);padding:11px 13px;background:#fbf8f4;
+    text-decoration:none;color:var(--ink);display:block;transition:border-color .15s;
+  }
+  a.mini-card:hover{border-color:var(--sea)}
+  .mini-card b{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .mini-card b .i{color:var(--sea);width:15px;height:15px}
+  .mini-card span{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:3px}
+
+  .callout{
+    border-radius:var(--radius-sm);padding:11px 13px;font-size:13.5px;margin:8px 0 0;
+    background:var(--warn-bg);color:#5c3c0e;border:1px solid #f0d7aa;line-height:1.55;
+  }
+  .callout.safe{background:var(--sea-2);color:var(--sea-dark);border-color:#c6dce3}
+  .callout.danger{background:var(--red-bg);color:var(--red);border-color:#f2c6c6}
+
+  .checklist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+  .checklist li{display:flex;align-items:flex-start;gap:9px}
+  .checklist input{margin-top:3px;accent-color:var(--sea);width:16px;height:16px;flex:0 0 auto}
+
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .links a{
+    display:inline-flex;align-items:center;gap:5px;
+    background:#fbf8f4;border:1px solid var(--line);border-radius:999px;
+    padding:7px 13px;text-decoration:none;font-size:13px;font-weight:600;color:var(--sea);
+  }
+  .links a:hover{border-color:var(--sea)}
+
+  /* Bottom fixed tab bar */
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:45;
+    background:var(--sea);color:#fff;border-top:1px solid rgba(255,255,255,.14);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .bottom-in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+  .bnav{
+    border:0;background:transparent;color:rgba(255,255,255,.68);padding:9px 4px 8px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;
+    transition:background .15s,color .15s;
+  }
+  .bnav.active{color:#fff;background:rgba(255,255,255,.12)}
+
+  /* Taxi Card modal */
+  .modal{
+    position:fixed;inset:0;z-index:80;background:rgba(16,34,43,.74);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal.open{display:flex}
+  .taxi-card{
+    width:100%;max-width:440px;background:#fff;border-radius:22px;padding:28px 24px 22px;
+    text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);
+  }
+  .taxi-k{font-size:12px;font-weight:700;color:var(--sea);letter-spacing:.1em;text-transform:uppercase}
+  .taxi-note{font-size:15px;color:var(--ink-soft);margin:8px 0 18px;line-height:1.5}
+  .taxi-addr{font-size:30px;font-weight:800;line-height:1.25;letter-spacing:-.02em;margin:0 0 8px;color:#0b1920}
+  .taxi-apt{font-size:18px;font-weight:600;color:var(--ink);margin:0 0 22px}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:90;
+    background:#10222b;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .2s;
+  }
+  .toast.show{opacity:1}
+
+  footer{padding:24px 0 14px;color:var(--ink-soft);font-size:12px;text-align:center}
+
+  body[data-lang="ko"] .en{display:none}
+  body[data-lang="en"] .ko{display:none}
+
+  .search-hit-hide{display:none !important}
+  .empty-search{display:none;text-align:center;padding:30px;color:var(--ink-soft);font-size:14px}
+  .empty-search.show{display:block}
+
   @media(max-width:720px){
     .hero-card{grid-template-columns:1fr}
-    .hero-img{min-height:200px;order:-1}
-    .hero-copy{padding:24px 22px 18px}
-    h1{font-size:30px}
-    .card{padding:20px 18px 16px}
+    .hero-img{min-height:180px;max-height:220px;order:-1}
+    .hero-copy{padding:18px 18px 16px}
+    h1{font-size:24px}
+    .quick-actions{grid-template-columns:repeat(4,1fr);gap:6px}
+    .qa{padding:11px 4px;font-size:11.5px}
+    .acc-body{padding:0 16px 16px 16px}
   }
 </style>
 </head>
-<body>
+<body data-lang="ko">
 
-<nav class="topnav" aria-label="Site">
-  <a href="https://hunastay.com/">HunaStay</a>
-  <a href="https://hunastay.com/daegu/">Manchon Sunset House</a>
-  <a href="https://hunastay.com/#inquiry">문의</a>
-</nav>
+<!-- Unified SVG icon sprite (Lucide-style 24x24, stroke 1.8) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.3-4.6A2 2 0 0 0 13.9 4H10a2 2 0 0 0-1.8 1.1L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M16 6v6"/><path d="M2 12h20"/><path d="M7 18h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v7a4 4 0 0 0 4 4Z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-parking" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="i-washer" viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M7 6h.01"/><path d="M11 6h.01"/><path d="M12 10a3 3 0 0 1 3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+</svg>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-card">
-      <div class="hero-copy">
-        <p class="eyebrow">HunaStay · Guest guide</p>
-        <h1>대구 만촌 선셋하우스 <span>입주 안내</span></h1>
-        <p class="lede">대구 만촌역 인근의 독립형 단독룸. 각 호실마다 방·주방·화장실·다용도실이 별도 제공되며 TV, 전자레인지, 무료 와이파이와 주차까지 갖춘 풀옵션 공간입니다.</p>
-        <div><span class="pill">10㎡</span><span class="pill">3층</span><span class="pill">원룸텔</span><span class="pill">최대 1명</span><span class="pill">슈퍼싱글 1</span></div>
-      </div>
-      <img class="hero-img" src="/img/daegu-1.jpg" alt="대구 만촌 선셋하우스 외관" />
+<!-- Top sticky bar -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://hunastay.com/guide/">
+      <span class="brand-dot"></span>
+      <span>HunaStay</span>
+      <small><span class="ko">· 대구 만촌 선셋하우스</span><span class="en">· Manchon Sunset</span></small>
+    </a>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="btnSearch" aria-label="Search"><svg class="i i-sm"><use href="#i-search"/></svg><span class="ko">검색</span><span class="en">Search</span></button>
+      <button type="button" class="icon-btn" id="btnShare" aria-label="Share"><svg class="i i-sm"><use href="#i-share"/></svg><span class="ko">링크 복사</span><span class="en">Share</span></button>
+      <button type="button" class="icon-btn lang-toggle" id="btnLang" aria-label="Language">EN</button>
     </div>
-    <p class="legend">예약을 확정해 주신 분께 보내는 안내예요. <span class="dv">회색 글씨</span>는 일반적인 숙소 안내를 기준으로 채운 기본값이라, 실제와 다르면 알려 주세요.</p>
+  </div>
+  <div class="search-wrap" id="searchWrap">
+    <input type="search" class="search-in" id="searchInput" placeholder="와이파이, 보일러, 쓰레기, 버스, 주차, Wi-Fi..." />
   </div>
 </header>
 
-<nav class="quick wrap" aria-label="Sections">
-  <a href="#arrival">🚌 오시는 길</a>
-  <a href="#entry">🔑 출입</a>
-  <a href="#inside">🏠 집 안</a>
-  <a href="#rules">🤫 지켜 주실 것</a>
-  <a href="#trash">🗑️ 쓰레기</a>
-  <a href="#moveout">🧳 퇴실</a>
-  <a href="#links">🔗 참고 링크</a>
-  <a href="#contact">💬 연락</a>
+<div class="wrap">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">HunaStay · Residence Guide</p>
+        <h1>
+          <span class="ko">대구 만촌 선셋하우스<span class="sub">입주 안내</span></span>
+          <span class="en">Manchon Sunset House<span class="sub">Guide</span></span>
+        </h1>
+        <p class="lede">
+          <span class="ko">대구 만촌역 인근의 독립형 단독룸이에요. 각 호실마다 방·주방·화장실·다용도실이 별도로 제공되고 TV, 전자레인지, 무료 와이파이와 주차까지 갖춘 풀옵션 공간이에요. 도착부터 입주·퇴실까지 필요한 안내를 한곳에 모았어요.</span>
+          <span class="en">A private single room near Manchon Station, Daegu. Each room has its own kitchen, bathroom and utility room, with TV, microwave, free Wi-Fi and parking. Everything you need from arrival to move-out is right here.</span>
+        </p>
+        <div class="pills">
+          <span class="pill">10㎡</span>
+          <span class="pill"><span class="ko">3층</span><span class="en">3F</span></span>
+          <span class="pill"><span class="ko">최대 1명</span><span class="en">Max 1</span></span>
+          <span class="pill"><span class="ko">슈퍼싱글 1</span><span class="en">Super Single 1</span></span>
+          <span class="pill"><span class="ko"><span class="dv">입실 15:00</span> · 퇴실 11:00</span><span class="en"><span class="dv">In 15:00</span> · Out 11:00</span></span>
+        </div>
+      </div>
+      <img class="hero-img" src="/img/daegu-1.jpg" alt="대구 만촌 선셋하우스 외관" />
+    </div>
+
+    <!-- 4 Quick actions -->
+    <div class="quick-actions">
+      <button type="button" class="qa" id="btnCopyAddr">
+        <svg class="i i-lg"><use href="#i-copy"/></svg>
+        <span class="lbl"><span class="ko">주소 복사</span><span class="en">Copy Address</span></span>
+      </button>
+      <button type="button" class="qa" id="btnTaxi">
+        <svg class="i i-lg"><use href="#i-car"/></svg>
+        <span class="lbl"><span class="ko">택시 카드</span><span class="en">Taxi Card</span></span>
+      </button>
+      <a class="qa" href="https://www.google.com/maps/search/?api=1&query=%EB%A7%8C%EC%B4%8C%EC%97%AD" target="_blank" rel="noopener">
+        <svg class="i i-lg"><use href="#i-map"/></svg>
+        <span class="lbl"><span class="ko">Google 지도</span><span class="en">Google Maps</span></span>
+      </a>
+      <a class="qa" href="https://wa.me/821042224442" target="_blank" rel="noopener">
+        <svg class="i i-lg"><use href="#i-msg"/></svg>
+        <span class="lbl">WhatsApp</span>
+      </a>
+    </div>
+
+    <p class="legend">
+      <span class="ko">계약 확정 입주자 전용(검색 비노출) · <span class="dv">점선 회색</span>은 일반 단기임대 기준 기본값이라 실제와 다르면 알려 주세요.</span>
+      <span class="en">Private link for confirmed residents (noindex) · <span class="dv">Dotted gray</span> notes are standard short-term rental defaults to be verified per unit.</span>
+    </p>
+  </section>
+
+  <!-- Tabs + Expand/Collapse -->
+  <div class="tabs-bar" id="tabsBar">
+    <nav class="tabs" role="tablist" aria-label="Guide sections">
+      <button type="button" class="tab-btn active" data-tab="arrival" role="tab" aria-selected="true"><svg class="i i-sm"><use href="#i-key"/></svg><span class="ko">도착</span><span class="en">Arrival</span></button>
+      <button type="button" class="tab-btn" data-tab="home" role="tab" aria-selected="false"><svg class="i i-sm"><use href="#i-home"/></svg><span class="ko">집 안</span><span class="en">House Manual</span></button>
+      <button type="button" class="tab-btn" data-tab="nearby" role="tab" aria-selected="false"><svg class="i i-sm"><use href="#i-pin"/></svg><span class="ko">주변</span><span class="en">Nearby</span></button>
+      <button type="button" class="tab-btn" data-tab="moveout" role="tab" aria-selected="false"><svg class="i i-sm"><use href="#i-logout"/></svg><span class="ko">퇴실</span><span class="en">Move-out</span></button>
+      <button type="button" class="tab-btn" data-tab="contact" role="tab" aria-selected="false"><svg class="i i-sm"><use href="#i-phone"/></svg><span class="ko">연락·비상</span><span class="en">Contact</span></button>
+    </nav>
+    <button type="button" class="expand-btn" id="btnExpandAll"><span class="ko">모두 펼치기</span><span class="en">Expand all</span></button>
+  </div>
+
+  <main class="content-grid">
+    <p class="empty-search" id="emptySearch">
+      <span class="ko">일치하는 안내가 없어요. 다른 키워드로 검색하거나 WhatsApp으로 물어봐 주세요.</span>
+      <span class="en">No matching section found. Try another keyword or message us on WhatsApp.</span>
+    </p>
+
+    <!-- TAB 1: ARRIVAL -->
+    <section class="tab-panel active" data-panel="arrival">
+      <div class="acc-list">
+        <details class="acc" open>
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-pin"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">주소·단지 정보</span><span class="en">Address &amp; Building</span></span>
+              <span class="acc-sub"><span class="ko">대구 수성구 만촌동 (만촌역 인근) · <span class="dv">상세 주소는 예약 확정 후 안내</span></span><span class="en">Manchon-dong, Suseong-gu, Daegu (near Manchon Stn) · <span class="dv">exact address after confirmation</span></span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <p><b><span class="ko">대구 수성구 만촌동 (만촌역 인근)</span><span class="en">Manchon-dong, Suseong-gu, Daegu (near Manchon Stn)</span></b></p>
+            <p><span class="ko">대구 만촌역 인근의 독립형 단독룸이에요. <span class="dv">건물명·호실 등 정확한 주소는 계약 확정 후 따로 안내드려요.</span></span><span class="en">A private single room near Manchon Station in Suseong-gu, Daegu. <span class="dv">The exact address (building &amp; room number) is sent privately after confirmation.</span></span></p>
+            <div class="btnrow">
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EB%A7%8C%EC%B4%8C%EC%97%AD" target="_blank" rel="noopener"><span class="ko">Google 지도</span><span class="en">Google Maps</span></a>
+              <a class="btn ghost" href="https://map.naver.com/p/search/%EB%A7%8C%EC%B4%8C%EC%97%AD" target="_blank" rel="noopener"><span class="ko">네이버 지도</span><span class="en">Naver Map</span></a>
+              <button type="button" class="btn ghost js-copy-addr"><svg class="i i-sm"><use href="#i-copy"/></svg><span class="ko">주소 복사</span><span class="en">Copy</span></button>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-lock"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">출입·도어락</span><span class="en">Self Entry &amp; Door Lock</span></span>
+              <span class="acc-sub"><span class="ko">비대면 입실 · 비밀번호는 입실 당일 개별 전송</span><span class="en">Self move-in · code sent privately on arrival day</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <p><span class="ko">디지털 도어락(자동 잠금)으로 비대면 입실해요. <span class="dv">기기 종류·사용법은 입실 안내를 참고해 주세요.</span></span><span class="en">Self move-in via a digital door lock with auto-lock. <span class="dv">Lock model and usage tips are in your arrival message.</span></span></p>
+            <div class="callout safe">
+              <span class="ko"><b>보안 안내</b> 출입 비밀번호는 링크 유출을 막기 위해 이 페이지에 적지 않고, <b>입실 전날~당일 오전 문자·WhatsApp</b>으로 따로 보내드려요.</span>
+              <span class="en"><b>Security</b> For your safety, door codes are never posted on this page. We send them privately via SMS or WhatsApp on arrival morning.</span>
+            </div>
+            <p style="margin-top:8px"><span class="ko"><span class="dv">번호가 잘 안 눌리면 여러 번 재입력하지 마시고(잠김 방지) 바로 연락해 주세요.</span></span><span class="en"><span class="dv">If the code doesn't work, please don't retry repeatedly (it may temporarily lock) — message us right away.</span></span></p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-bus"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">대중교통</span><span class="en">Public Transit</span></span>
+              <span class="acc-sub"><span class="ko">만촌역 인근 · <span class="dv">정류장·소요시간은 입실 안내 참고</span></span><span class="en">Near Manchon Stn · <span class="dv">stops &amp; times in arrival message</span></span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <div class="route-row"><span class="dv"><span class="ko">지도 앱에서 '만촌역'을 검색해 주세요 — 도보권이에요.</span><span class="en">Search "Manchon Station" in your map app — it is within walking distance.</span></span></div>
+            <div class="route-row"><span class="dv"><span class="ko">가까운 버스 정류장·지하철역과 이동 시간은 입실 안내에 함께 보내드려요.</span><span class="en">Nearest bus stops, subway station and travel times are sent with your arrival message.</span></span></div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-parking"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">주차</span><span class="en">Parking</span></span>
+              <span class="acc-sub"><span class="ko">무료 주차 · <span class="dv">차량 번호 사전 안내</span></span><span class="en">Free parking · <span class="dv">license plate in advance</span></span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <p><span class="ko">무료 주차를 이용하실 수 있어요.</span><span class="en">Free parking is available.</span></p>
+            <p><span class="ko"><span class="dv">차량 번호를 알려 주시면 주차 위치·입차 방법을 안내드려요.</span></span><span class="en"><span class="dv">Please share your license plate before arrival so we can confirm parking access.</span></span></p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico warn"><svg class="i"><use href="#i-camera"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">입실 직후 체크리스트</span><span class="en">First-10-Minutes Checklist</span></span>
+              <span class="acc-sub"><span class="ko">보증금 보호를 위한 상태 사진 기록 &amp; 작동 확인</span><span class="en">Photo record for deposit protection &amp; quick tests</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <p><span class="ko">단기임대 계약이라 입실 직후 아래 항목을 확인해 두시면 나중에 보증금 반환 시 서로 편해요.</span><span class="en">For smooth deposit return on a short-term lease, we recommend checking these right after arrival:</span></p>
+            <ul class="checklist">
+              <li><input type="checkbox" /><span><span class="ko">벽지·바닥·가구·침구·욕실·주방 기존 상태를 사진/영상으로 남겨 두기</span><span class="en">Take quick photos/video of walls, floor, furniture, bathroom &amp; kitchen condition</span></span></li>
+              <li><input type="checkbox" /><span><span class="ko">온수·보일러·에어컨·세탁기·Wi-Fi·조명 작동 확인</span><span class="en">Test hot water, heating, AC, washer, Wi-Fi &amp; lights</span></span></li>
+              <li><input type="checkbox" /><span><span class="ko">불편하거나 이상한 부분은 입실 당일 사진과 함께 알려 주기</span><span class="en">Send a photo right away if anything looks damaged or missing</span></span></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 2: HOUSE MANUAL -->
+    <section class="tab-panel" data-panel="home">
+      <div class="acc-list">
+        <details class="acc" open>
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-wifi"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">Wi-Fi · 인터넷</span><span class="en">Wi-Fi &amp; Internet</span></span>
+              <span class="acc-sub"><span class="ko">네트워크 이름·비밀번호는 입실 안내 메시지로 전달</span><span class="en">Network &amp; password sent privately on arrival</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <p><span class="ko"><span class="dv">와이파이 이름과 비밀번호는 보안상 입실 당일 문자·WhatsApp 메시지로 함께 보내드려요.</span></span><span class="en"><span class="dv">For security, the Wi-Fi network name and password are sent privately with your arrival message.</span></span></p>
+            <p><span class="ko"><span class="dv">연결이 느리거나 끊기면 공유기 전원을 10초간 껐다 다시 켜 보시고, 안 되면 연락해 주세요.</span></span><span class="en"><span class="dv">If the connection drops, unplug the router for 10 seconds and plug it back in.</span></span></p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-home"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">공간 구성·어메니티</span><span class="en">Layout &amp; Amenities</span></span>
+              <span class="acc-sub"><span class="ko">단독룸 · 개인 욕실 1 · 개인 주방 · 다용도실 · TV·전자레인지</span><span class="en">Private room · Bath · Kitchen · Utility · TV &amp; microwave</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <p><span class="ko">10㎡ · 3층 · 원룸텔형 단독룸 · 개인 욕실 1 · 개인 주방 · 다용도실 · 침구: 슈퍼싱글 1 · TV · 전자레인지</span><span class="en">10 m² · 3F · studio-type private single room · 1 private bathroom · private kitchen · utility room · 1 Super Single bed · TV · microwave</span></p>
+            <div class="pills">
+              <span class="pill">주차</span><span class="pill">Wi-Fi</span><span class="pill">풀옵션</span><span class="pill">TV</span><span class="pill">전자레인지</span><span class="pill">다용도실</span><span class="pill">개인 주방</span><span class="pill">개인 욕실</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-thermo"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">보일러·온수·냉난방</span><span class="en">Heating, Hot Water &amp; AC</span></span>
+              <span class="acc-sub"><span class="ko"><span class="dv">냉난방 리모컨 조절 · 온수·차단기는 입실 안내 참고</span></span><span class="en"><span class="dv">AC &amp; heating by remote · hot water &amp; breaker in arrival message</span></span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li><span class="ko"><b>냉난방</b> <span class="dv">리모컨으로 조절해요.</span></span><span class="en"><b>Heating &amp; AC</b> <span class="dv">Controlled by remote.</span></span></li>
+              <li><span class="ko"><b>온수</b> <span class="dv">벽면 조절기에서 '온수'를 켜고 1~2분 기다리면 따뜻한 물이 나와요.</span></span><span class="en"><b>Hot water</b> <span class="dv">Turn on "온수" on the wall controller and wait 1–2 minutes.</span></span></li>
+              <li><span class="ko"><b>난방 모드</b> <span class="dv">원하는 온도를 맞추고, 외출할 때는 '외출' 모드로 두면 좋아요.</span></span><span class="en"><b>Heating mode</b> <span class="dv">Set your desired temperature; switch to "외출 (Away)" when going out.</span></span></li>
+              <li><span class="ko"><b>차단기(두꺼비집)</b> <span class="dv">정전 시 현관/신발장 주변 분전함을 확인하시고, 해결 안 되면 연락해 주세요.</span></span><span class="en"><b>Breaker box</b> <span class="dv">Usually near the entrance/shoe cabinet. Contact us if power trips repeatedly.</span></span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-washer"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">세탁기·주방·가전</span><span class="en">Washer &amp; Appliances</span></span>
+              <span class="acc-sub"><span class="ko">TV·전자레인지 <span class="dv">· 주방·가전 사용법은 입실 안내 참고</span></span><span class="en">TV &amp; microwave <span class="dv">· kitchen &amp; appliance tips in arrival message</span></span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li><span class="ko"><b>세탁기</b> <span class="dv">전원(Power) → 표준(Standard) → 시작(Start) 순서로 누르면 가장 무난해요.</span></span><span class="en"><b>Washer</b> <span class="dv">Press 전원 (Power) → 표준 (Standard) → 시작 (Start).</span></span></li>
+              <li><span class="ko"><b>주방</b> <span class="dv">조리 후 전원·가스 중간밸브를 꼭 잠가 주세요.</span></span><span class="en"><b>Kitchen</b> <span class="dv">Always turn off power and close the gas valve after cooking.</span></span></li>
+              <li><span class="ko"><b>TV·전자레인지</b> <span class="dv">사용법은 입실 당일 안내를 참고해 주세요.</span></span><span class="en"><b>TV &amp; microwave</b> <span class="dv">How-to is shared in your arrival message.</span></span></li>
+              <li><span class="ko"><b>그 밖에</b> <span class="dv">리모컨·앱 사용법은 입실 당일 안내를 참고해 주세요.</span></span><span class="en"><b>Other devices</b> <span class="dv">Remote &amp; app tips are shared in your arrival message.</span></span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-trash"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">쓰레기·분리수거</span><span class="en">Trash &amp; Recycling</span></span>
+              <span class="acc-sub"><span class="ko">종량제(일반) · 음식물 · 재활용 분리 배출</span><span class="en">General (official bag) · Food waste · Recycling</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <p><span class="ko"><span class="dv">일반·재활용·음식물 쓰레기를 분리수거해 건물 지정 장소에 배출해 주세요. 배출 장소와 요일은 입실 안내에 함께 알려 드려요.</span></span><span class="en"><span class="dv">Please separate general waste, recycling and food waste and dispose of them at the building's designated area. The exact spot and collection days are sent with your arrival message.</span></span></p>
+            <ul>
+              <li><span class="ko"><b>일반 쓰레기</b> <span class="dv">거주 지역 종량제 봉투를 구입해 담아 주세요. (봉투 판매점은 입실 안내 참고)</span></span><span class="en"><b>General waste</b> <span class="dv">Use the official district trash bags (sold at nearby stores — see arrival message).</span></span></li>
+              <li><span class="ko"><b>음식물 쓰레기</b> <span class="dv">물기를 최대한 빼서 지정된 음식물 수거함/전용 봉투에 버려 주세요.</span></span><span class="en"><b>Food waste</b> <span class="dv">Drain liquid and dispose in the designated food waste bin/bag.</span></span></li>
+              <li><span class="ko"><b>재활용</b> <span class="dv">플라스틱·캔·유리·종이는 비워서 분리수거장에 배출해 주세요.</span></span><span class="en"><b>Recycling</b> <span class="dv">Rinse and separate plastic, cans, glass &amp; paper at the recycling area.</span></span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-droplet"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">소모품 제공 안내 (단기임대)</span><span class="en">Consumables (Short-Term Rental)</span></span>
+              <span class="acc-sub"><span class="ko">생활용품·소모품 제공 범위 확인</span><span class="en">What's provided vs. personal items</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <p><span class="ko"><span class="dv">HunaStay는 부동산 단기임대 계약이라 호텔 같은 일일 어메니티 교체는 없어요. 기본 가구·가전은 갖춰져 있고, 휴지·세제·세면도구 등 소모품 초기 제공 범위는 예약 확정 시 안내해 드린 내용을 기준으로 해요.</span></span><span class="en"><span class="dv">HunaStay is a furnished short-term rental (no daily housekeeping or hotel amenity refills). Extra toiletries, detergents and paper goods are replenished by residents unless agreed otherwise.</span></span></p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico warn"><svg class="i"><use href="#i-shield"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">지켜 주실 것 (하우스 룰)</span><span class="en">House Rules</span></span>
+              <span class="acc-sub"><span class="ko">정숙 22:00~08:00 · 금연 · 반려동물 불가</span><span class="en">Quiet 10 PM–8 AM · No smoking · No pets</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <div class="mini-grid">
+              <div class="mini-card"><b><svg class="i"><use href="#i-clock"/></svg><span class="ko">조용한 시간</span><span class="en">Quiet Hours</span></b><span><span class="dv"><span class="ko">밤 10시 ~ 아침 8시 (복도·실내 소음 주의)</span><span class="en">10 PM – 8 AM</span></span></span></div>
+              <div class="mini-card"><b><svg class="i"><use href="#i-ban"/></svg><span class="ko">실내 금연</span><span class="en">No Smoking</span></b><span><span class="dv"><span class="ko">전자담배 포함 실내 전 구역 금연</span><span class="en">Strictly no smoking indoors (incl. e-cigarettes)</span></span></span></div>
+              <div class="mini-card"><b><svg class="i"><use href="#i-shield"/></svg><span class="ko">반려동물 불가</span><span class="en">No Pets</span></b><span><span class="dv"><span class="ko">반려동물 동반 불가</span><span class="en">Pets are not allowed</span></span></span></div>
+              <div class="mini-card"><b><svg class="i"><use href="#i-wrench"/></svg><span class="ko">파손·오염 시</span><span class="en">Damages</span></b><span><span class="dv"><span class="ko">시설·비품 파손 시 바로 알려 주세요</span><span class="en">Please notify us right away if anything breaks</span></span></span></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 3: NEARBY -->
+    <section class="tab-panel" data-panel="nearby">
+      <div class="acc-list">
+        <details class="acc" open>
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-bag"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">편의점·마트</span><span class="en">Convenience &amp; Marts</span></span>
+              <span class="acc-sub"><span class="ko"><span class="dv">가까운 편의점·마트는 입실 안내에서 확인</span></span><span class="en"><span class="dv">Nearest stores are listed in your arrival message</span></span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <p><span class="ko"><span class="dv">가까운 편의점·마트 위치는 입실 안내 메시지에 함께 보내드려요. 지도 앱에서 '만촌역' 주변을 검색해 보셔도 좋아요.</span></span><span class="en"><span class="dv">Nearby convenience stores and marts are shared in your arrival message. You can also search "around Manchon Station" in your map app.</span></span></p>
+          </div>
+        </details>
+
+        <details class="acc" open>
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-compass"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">주요 기관·명소</span><span class="en">Nearby Landmarks</span></span>
+              <span class="acc-sub"><span class="ko">만촌역 · 도보권</span><span class="en">Manchon Station · walkable</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <div class="mini-grid">
+              <a class="mini-card" href="https://www.google.com/maps/search/?api=1&query=%EB%A7%8C%EC%B4%8C%EC%97%AD" target="_blank" rel="noopener"><b><span class="ko">만촌역</span><span class="en">Manchon Station</span></b><span><span class="ko">도보권</span><span class="en">Within walking distance</span></span></a>
+            </div>
+            <p style="margin-top:8px"><span class="ko"><span class="dv">그 밖의 주요 기관·명소 위치는 입실 안내에 함께 보내드려요.</span></span><span class="en"><span class="dv">Other landmarks and institutions nearby are listed in your arrival message.</span></span></p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-link"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">HunaStay 참고 링크</span><span class="en">HunaStay Links</span></span>
+              <span class="acc-sub"><span class="ko">소개 페이지 · 요금·조건 · FAQ · 문의</span><span class="en">Listing · Rates · FAQ · Inquiry</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <div class="links">
+              <a href="https://hunastay.com/daegu/" target="_blank" rel="noopener"><span class="ko">대구 만촌 선셋하우스 소개</span><span class="en">Property Page</span><svg class="i i-sm"><use href="#i-ext"/></svg></a>
+              <a href="https://hunastay.com/#rates" target="_blank" rel="noopener"><span class="ko">요금·조건</span><span class="en">Rates &amp; Terms</span><svg class="i i-sm"><use href="#i-ext"/></svg></a>
+              <a href="https://hunastay.com/#faq" target="_blank" rel="noopener">FAQ<svg class="i i-sm"><use href="#i-ext"/></svg></a>
+              <a href="https://hunastay.com/#inquiry" target="_blank" rel="noopener"><span class="ko">문의하기</span><span class="en">Inquiry</span><svg class="i i-sm"><use href="#i-ext"/></svg></a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 4: MOVE-OUT -->
+    <section class="tab-panel" data-panel="moveout">
+      <div class="acc-list">
+        <details class="acc" open>
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-logout"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">퇴실 체크리스트</span><span class="en">Move-out Checklist</span></span>
+              <span class="acc-sub"><span class="ko">오전 11시까지 · 설거지·쓰레기·창문·조명 확인</span><span class="en">By 11:00 AM · Dishes, trash, windows &amp; power off</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <ul class="checklist">
+              <li><input type="checkbox" /><span><b><span class="ko">오전 11시까지</span><span class="en">By 11:00 AM</span></b> <span class="ko"><span class="dv">퇴실</span></span><span class="en"><span class="dv">move-out</span></span></span></li>
+              <li><input type="checkbox" /><span><span class="dv"><span class="ko">사용한 식기 설거지 및 냉장고 음식물 정리</span><span class="en">Wash used dishes and clear food from fridge</span></span></span></li>
+              <li><input type="checkbox" /><span><span class="dv"><span class="ko">쓰레기 분리수거 배출</span><span class="en">Dispose of sorted trash &amp; recycling</span></span></span></li>
+              <li><input type="checkbox" /><span><span class="dv"><span class="ko">창문 닫기 · 조명·에어컨·가스밸브 끄기</span><span class="en">Close windows, turn off lights, AC &amp; gas valve</span></span></span></li>
+              <li><input type="checkbox" /><span><span class="dv"><span class="ko">도어락 자동 잠금 확인 (별도 키 반납 없음)</span><span class="en">Confirm door auto-locks (no key drop-off)</span></span></span></li>
+              <li><input type="checkbox" /><span><span class="ko">퇴실 후 WhatsApp·문자로 "퇴실 완료" 한 줄 알려 주기</span><span class="en">Send a quick "Moved out" message on WhatsApp/SMS</span></span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span class="acc-ico"><svg class="i"><use href="#i-card"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">퇴실 점검 &amp; 보증금 반환</span><span class="en">Inspection &amp; Deposit Return</span></span>
+              <span class="acc-sub"><span class="ko">점검 후 약정 계좌로 보증금 반환 안내</span><span class="en">Deposit returned after unit inspection</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <p><span class="ko"><span class="dv">퇴실 알림을 주시면 시설·비품 이상 여부를 점검한 뒤, 계약서에 정한 절차에 따라 보증금을 반환해 드려요. 분실물이나 연장 문의는 편하게 연락해 주세요.</span></span><span class="en"><span class="dv">After your move-out message, we inspect the unit and return your deposit per the lease terms. Let us know if you left anything behind or want to extend!</span></span></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 5: CONTACT & EMERGENCY -->
+    <section class="tab-panel" data-panel="contact">
+      <div class="acc-list">
+        <details class="acc" open>
+          <summary>
+            <span class="acc-ico red"><svg class="i"><use href="#i-alert"/></svg></span>
+            <span class="acc-meta">
+              <span class="acc-title"><span class="ko">긴급·고장 연락 순서</span><span class="en">Emergency &amp; Support Order</span></span>
+              <span class="acc-sub"><span class="ko">119/112 → 누수·정전(전화) → 일반 문의(WhatsApp)</span><span class="en">119/112 → Urgent leak/power → General WhatsApp</span></span>
+            </span>
+            <span class="acc-chev"><svg class="i i-sm"><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="acc-body">
+            <div class="callout danger">
+              <span class="ko"><b>1. 화재·구급·위급 상황</b> 먼저 <b>119</b>(화재·구급) 또는 <b>112</b>(경찰)로 신고한 뒤 호스트에게 알려 주세요.</span>
+              <span class="en"><b>1. Fire / Medical / Crime</b> Call <b>119</b> (Fire/EMS) or <b>112</b> (Police) first, then notify us.</span>
+            </div>
+            <p style="margin-top:10px"><b><span class="ko">2. 누수·정전·출입 불가</span><span class="en">2. Leak / Power outage / Lockout</span></b><br><span class="ko">전화 또는 WhatsApp으로 바로 연락해 주세요.</span><span class="en">Call or message us immediately on WhatsApp.</span></p>
+            <p><b><span class="ko">3. 일반 문의·가전 오작동</span><span class="en">3. General questions</span></b><br><span class="ko">사진·영상과 함께 메시지를 보내 주시면 가장 빨리 도와드릴 수 있어요.</span><span class="en">Please include a photo or short video so we can help faster.</span></p>
+            <div class="btnrow">
+              <a class="btn" href="https://wa.me/821042224442" target="_blank" rel="noopener"><svg class="i i-sm"><use href="#i-msg"/></svg>WhatsApp +82 10-4222-4442</a>
+              <a class="btn ghost" href="tel:+821042224442"><svg class="i i-sm"><use href="#i-phone"/></svg><span class="ko">전화 걸기</span><span class="en">Call Host</span></a>
+              <a class="btn ghost" href="mailto:shamoos.lee@gmail.com">shamoos.lee@gmail.com</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="ko">HunaStay · 대구 만촌 선셋하우스 (대구 수성구 만촌동) · 공개 게시판 공유 금지</span>
+    <span class="en">HunaStay · Manchon Sunset House (Manchon-dong, Suseong-gu, Daegu) · Please do not post publicly</span>
+  </footer>
+</div>
+
+<!-- Bottom sticky tab bar -->
+<nav class="bottom-nav" aria-label="Bottom navigation">
+  <div class="bottom-in">
+    <button type="button" class="bnav active" data-tab="arrival"><svg class="i"><use href="#i-key"/></svg><span class="ko">도착</span><span class="en">Arrival</span></button>
+    <button type="button" class="bnav" data-tab="home"><svg class="i"><use href="#i-home"/></svg><span class="ko">집 안</span><span class="en">House</span></button>
+    <button type="button" class="bnav" data-tab="nearby"><svg class="i"><use href="#i-pin"/></svg><span class="ko">주변</span><span class="en">Nearby</span></button>
+    <button type="button" class="bnav" data-tab="moveout"><svg class="i"><use href="#i-logout"/></svg><span class="ko">퇴실</span><span class="en">Move-out</span></button>
+    <button type="button" class="bnav" data-tab="contact"><svg class="i"><use href="#i-phone"/></svg><span class="ko">연락</span><span class="en">Contact</span></button>
+  </div>
 </nav>
 
-<main class="wrap">
-<section id="arrival" class="card">
-  <div class="sec-head"><span class="sec-num">1</span><h2>오시는 길</h2><span class="en">Getting here</span></div>
-  <p class="addr-line">대구 수성구 만촌동 (만촌역 인근)</p>
-  <p class="addr-sub"><span class="dv">정확한 주소는 예약 확정 후 안내드려요.</span></p>
-  <p class="btnrow"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EB%A7%8C%EC%B4%8C%EC%97%AD" target="_blank" rel="noopener">Google 지도</a><a class="btn ghost" href="https://map.naver.com/p/search/%EB%A7%8C%EC%B4%8C%EC%97%AD" target="_blank" rel="noopener">네이버 지도</a></p>
-  <div class="tiles"><div class="tile"><span class="tile-k">주차</span><span class="tile-v">무료 주차</span><span class="tile-s"><span class="dv">차량 번호를 알려 주시면 주차 위치·입차 방법을 안내드려요.</span></span></div></div>
-  <h3>🚌 대중교통</h3><p style="margin:0"><span class="dv">지도 앱에서 '만촌역'을 검색해 주세요 — 도보권이에요.</span></p>
-</section>
-
-<section id="entry" class="card">
-  <div class="sec-head"><span class="sec-num">2</span><h2>출입</h2><span class="en">Entry</span></div>
-  <p class="addr-line">🔐 도어락</p>
-  <p class="addr-sub"><span class="dv">출입 비밀번호는 입실 당일 문자·WhatsApp으로 안내드려요.</span></p>
-</section>
-
-<section id="inside" class="card">
-  <div class="sec-head"><span class="sec-num">3</span><h2>집 안</h2><span class="en">Inside the home</span></div>
-  <div class="tiles">
-    <div class="tile"><span class="tile-k">공간</span><span class="tile-v">단독룸 · 개인 욕실 1 · 개인 주방 · 다용도실</span></div>
-    <div class="tile"><span class="tile-k">침구</span><span class="tile-v">슈퍼싱글 1</span></div>
-    <div class="tile"><span class="tile-k">냉난방</span><span class="tile-v"><span class="dv">리모컨으로 조절</span></span><span class="tile-s"></span></div>
-    <div class="tile"><span class="tile-k">Wi-Fi</span><span class="tile-s"><span class="dv">입실 안내 메시지에 네트워크 이름·비밀번호를 함께 보내드려요.</span></span></div>
-    <div class="tile"><span class="tile-k">그 밖에</span><span class="tile-v" style="font-size:14.5px">TV · 전자레인지</span></div>
+<!-- Taxi Card Modal -->
+<div class="modal" id="taxiModal" role="dialog" aria-modal="true" aria-label="Taxi Address Card">
+  <div class="taxi-card">
+    <div class="taxi-k">Taxi Card · 택시 기사님께 보여 주세요</div>
+    <p class="taxi-note">기사님, 아래 주소로 가 주세요.<br><small>Please take me to this address.</small></p>
+    <p class="taxi-addr">대구 수성구<br>만촌동 (만촌역 인근)</p>
+    <p class="taxi-apt">만촌역 인근 · 정확한 주소는 예약 확정 후 안내</p>
+    <div class="btnrow" style="justify-content:center">
+      <button type="button" class="btn js-copy-addr"><svg class="i i-sm"><use href="#i-copy"/></svg>주소 복사</button>
+      <button type="button" class="btn ghost" id="btnCloseTaxi">닫기 / Close</button>
+    </div>
   </div>
-  <h3>어메니티</h3>
-  <div><span class="pill">주차</span><span class="pill">Wi-Fi</span><span class="pill">풀옵션</span></div>
-</section>
+</div>
 
-<section id="rules" class="card">
-  <div class="sec-head"><span class="sec-num">4</span><h2>지켜 주실 것</h2><span class="en">House rules</span></div>
+<div class="toast" id="toast"></div>
 
-      <div class="rules">
-        <div class="rule"><b>🕙 조용한 시간</b><span class="dv">밤 10시 ~ 아침 8시</span></div>
-        <div class="rule"><b>🚭 금연</b><span class="dv">실내 금연</span></div>
-        <div class="rule"><b>🐾 반려동물</b><span class="dv">반려동물 동반 불가</span></div>
-        <div class="rule"><b>🔧 파손 시</b><span class="dv">시설·비품이 파손되면 바로 알려 주세요</span></div>
-      </div>
-</section>
+<script>
+(function(){
+  const ADDR_KO = "대구 수성구 만촌동 (만촌역 인근)";
+  const body = document.body;
+  const toastEl = document.getElementById("toast");
+  let toastTimer;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 1800);
+  }
+  function copyText(text, okKo, okEn){
+    const msg = body.dataset.lang === "en" ? okEn : okKo;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(()=>showToast(msg)).catch(()=>fallbackCopy(text, msg));
+    } else { fallbackCopy(text, msg); }
+  }
+  function fallbackCopy(text, msg){
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast(msg); } catch(e){}
+    document.body.removeChild(ta);
+  }
 
-<section id="trash" class="card">
-  <div class="sec-head"><span class="sec-num">5</span><h2>쓰레기·분리수거</h2><span class="en">Trash &amp; recycling</span></div>
+  function switchTab(name){
+    document.querySelectorAll(".tab-btn, .bnav").forEach(b=>{
+      const active = b.dataset.tab === name;
+      b.classList.toggle("active", active);
+      if (b.getAttribute("role") === "tab") b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach(p=>{
+      p.classList.toggle("active", p.dataset.panel === name);
+    });
+    const top = document.getElementById("tabsBar").offsetTop - 64;
+    if (window.scrollY > top + 80) window.scrollTo({top, behavior:"smooth"});
+  }
+  document.querySelectorAll(".tab-btn, .bnav").forEach(b=>{
+    b.addEventListener("click", ()=>{ clearSearch(); switchTab(b.dataset.tab); });
+  });
 
-      <p class="note"><span class="dv">일반·재활용·음식물 쓰레기를 분리수거해 건물 지정 장소에 배출해 주세요. 배출 장소와 요일은 입실 안내에 함께 알려 드려요.</span></p>
-</section>
+  const btnExpand = document.getElementById("btnExpandAll");
+  let allOpen = false;
+  btnExpand.addEventListener("click", ()=>{
+    allOpen = !allOpen;
+    const panel = document.querySelector(".tab-panel.active");
+    if (panel) panel.querySelectorAll("details.acc").forEach(d=>d.open = allOpen);
+    btnExpand.querySelector(".ko").textContent = allOpen ? "모두 접기" : "모두 펼치기";
+    btnExpand.querySelector(".en").textContent = allOpen ? "Collapse all" : "Expand all";
+  });
 
-<section id="moveout" class="card">
-  <div class="sec-head"><span class="sec-num">6</span><h2>퇴실</h2><span class="en">Move-out</span></div>
+  const btnLang = document.getElementById("btnLang");
+  btnLang.addEventListener("click", ()=>{
+    const next = body.dataset.lang === "ko" ? "en" : "ko";
+    body.dataset.lang = next;
+    document.documentElement.lang = next;
+    btnLang.textContent = next === "ko" ? "EN" : "KO";
+  });
 
-      <ol class="steps">
-        <li><span class="step-n">1</span><div><b>오전 11시까지</b> <span class="dv">퇴실</span></div></li>
-        <li><span class="step-n">2</span><div><b>정리</b> — <span class="dv">사용한 식기는 설거지하고, 쓰레기는 버리고, 창문은 닫아 주세요.</span></div></li>
-        <li><span class="step-n">3</span><div><b>문 잠금</b> — <span class="dv">도어락을 잠그고 나가시면 돼요. 별도 키 반납은 없어요.</span></div></li>
-      </ol>
-</section>
+  document.getElementById("btnCopyAddr").addEventListener("click", ()=>copyText(ADDR_KO, "주소를 복사했어요", "Address copied"));
+  document.querySelectorAll(".js-copy-addr").forEach(el=>el.addEventListener("click", ()=>copyText(ADDR_KO, "주소를 복사했어요", "Address copied")));
+  document.getElementById("btnShare").addEventListener("click", ()=>copyText(location.href, "가이드 링크를 복사했어요", "Guide link copied"));
 
-<section id="links" class="card">
-  <div class="sec-head"><span class="sec-num">7</span><h2>참고 링크</h2><span class="en">Links</span></div>
+  const taxiModal = document.getElementById("taxiModal");
+  document.getElementById("btnTaxi").addEventListener("click", ()=>taxiModal.classList.add("open"));
+  document.getElementById("btnCloseTaxi").addEventListener("click", ()=>taxiModal.classList.remove("open"));
+  taxiModal.addEventListener("click", e=>{ if (e.target === taxiModal) taxiModal.classList.remove("open"); });
 
-      <div class="links">
-        <a href="https://hunastay.com/daegu/" target="_blank" rel="noopener">대구 만촌 선셋하우스 소개 페이지</a>
-        <a href="https://hunastay.com/#rates" target="_blank" rel="noopener">요금·조건</a>
-        <a href="https://hunastay.com/#faq" target="_blank" rel="noopener">자주 묻는 질문</a>
-        <a href="https://hunastay.com/#inquiry" target="_blank" rel="noopener">문의하기</a>
-      </div>
-</section>
-
-<section id="contact" class="card">
-  <div class="sec-head"><span class="sec-num">8</span><h2>연락</h2><span class="en">Contact</span></div>
-
-      <p class="btnrow">
-        <a class="btn" href="https://wa.me/821042224442">WhatsApp +82 10-4222-4442</a>
-        <a class="btn ghost" href="mailto:shamoos.lee@gmail.com">shamoos.lee@gmail.com</a>
-      </p>
-      <p class="legend">이 페이지는 검색에 노출되지 않아요. 링크를 공개 게시판에 올리지는 말아 주세요.</p>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">HunaStay · 대구 만촌 선셋하우스 (Manchon Sunset House) · 대구 수성구 만촌동</div>
-</footer>
-
+  const btnSearch = document.getElementById("btnSearch");
+  const searchWrap = document.getElementById("searchWrap");
+  const searchInput = document.getElementById("searchInput");
+  const emptySearch = document.getElementById("emptySearch");
+  btnSearch.addEventListener("click", ()=>{
+    const opening = !searchWrap.classList.contains("open");
+    searchWrap.classList.toggle("open", opening);
+    if (opening) searchInput.focus(); else clearSearch();
+  });
+  function clearSearch(){
+    searchInput.value = "";
+    emptySearch.classList.remove("show");
+    document.querySelectorAll("details.acc").forEach(d=>d.classList.remove("search-hit-hide"));
+    document.querySelectorAll(".tab-panel").forEach(p=>p.style.display = "");
+  }
+  searchInput.addEventListener("input", ()=>{
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q){ clearSearch(); return; }
+    let hits = 0;
+    document.querySelectorAll(".tab-panel").forEach(p=>{
+      let pHits = 0;
+      p.querySelectorAll("details.acc").forEach(d=>{
+        const ok = d.textContent.toLowerCase().includes(q);
+        d.classList.toggle("search-hit-hide", !ok);
+        if (ok){ d.open = true; pHits++; hits++; }
+      });
+      p.style.display = pHits ? "block" : "none";
+    });
+    emptySearch.classList.toggle("show", hits === 0);
+  });
+})();
+</script>
 </body>
 </html>

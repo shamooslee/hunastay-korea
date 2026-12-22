@@ -2,42 +2,190 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>HunaStay 입주 안내 · Guest Guides</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>HunaStay 입주 안내 모음 · Residence Guides</title>
+<meta name="description" content="계약 확정 입주자께 보내는 HunaStay 5곳 입주 안내 모음 (비공개 페이지)" />
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <meta name="theme-color" content="#0d4f63" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
 <style>
-  :root{--ink:#10222b;--ink-soft:#4d6069;--sand:#f6f1ea;--sea:#0d4f63;--sea-2:#e6f0f3;--line:#ded6ca;--white:#fffdfa}
+  :root{
+    --ink:#10222b;--ink-soft:#4d6069;--sand:#f6f1ea;--sea:#0d4f63;--sea-dark:#093a49;
+    --sea-2:#e6f0f3;--line:#ded6ca;--white:#fffdfa;--warn:#8a5a18;--warn-bg:#fdf4e3;
+    --red:#a62b2b;--red-bg:#fdeeee;--shadow:0 6px 24px rgba(16,34,43,.05);
+    --radius-lg:20px;--radius-md:16px;--radius-sm:12px;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--sand);color:var(--ink);font-family:"Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif;line-height:1.62}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--sand);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+    line-height:1.58;-webkit-font-smoothing:antialiased;
+  }
   a{color:var(--sea)}
-  .wrap{max-width:980px;margin:0 auto;padding:44px 22px 60px}
-  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--sea);font-weight:700;margin:0}
-  h1{font-size:34px;line-height:1.2;margin:10px 0 6px;letter-spacing:-.02em}
-  .lede{font-size:16.5px;color:var(--ink-soft);margin:0 0 24px}
-  .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-  .gcard{display:block;background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink)}
-  .gcard:hover{border-color:var(--sea)}
-  .gcard img{width:100%;height:150px;object-fit:cover;display:block}
-  .gcard div{padding:12px 16px 14px}
-  .gcard b{display:block;font-size:17px}
-  .gcard span{display:block;font-size:13px;color:var(--ink-soft)}
-  .note{margin-top:24px;font-size:13px;color:var(--ink-soft)}
+  button{font:inherit;cursor:pointer}
+
+  /* Unified monochrome line icons (same 1.8px sprite as the house guides) */
+  .i{
+    width:18px;height:18px;display:inline-block;flex:0 0 auto;
+    stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .i-sm{width:15px;height:15px}
+  .i-lg{width:20px;height:20px}
+
+  /* Top sticky header */
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(255,253,250,.95);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:960px;margin:0 auto;padding:11px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.01em}
+  .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--sea)}
+  .brand small{color:var(--ink-soft);font-weight:500;font-size:13px}
+  .top-note{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--sea-2);background:var(--sea);border-radius:999px;padding:5px 11px}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+
+  /* Hero */
+  .hero{padding:26px 0 0}
+  .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--sea);font-weight:700;margin:0}
+  h1{font-size:30px;font-weight:700;line-height:1.2;margin:4px 0 6px;letter-spacing:-.025em;color:var(--ink)}
+  .lede{font-size:14.5px;color:var(--ink-soft);margin:0;line-height:1.55;max-width:52em}
+  .legend{font-size:12px;color:var(--ink-soft);margin:10px 4px 0}
+  .dv{color:#6b7c85;border-bottom:1px dotted #b9c4ca}
+
+  /* Guide cards */
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;margin-top:20px}
+  .gcard{
+    display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius-md);overflow:hidden;text-decoration:none;color:var(--ink);
+    box-shadow:0 2px 8px rgba(16,34,43,.025);transition:border-color .15s,box-shadow .15s,transform .15s;
+  }
+  .gcard:hover{border-color:var(--sea);box-shadow:var(--shadow);transform:translateY(-1px)}
+  .gthumb{position:relative;background:var(--sea-2)}
+  .gcard img{width:100%;height:158px;object-fit:cover;display:block}
+  .gbody{padding:13px 16px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+  .gbody .eyebrow{font-size:10.5px;letter-spacing:.12em}
+  .gname{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+  .gname span.sub{color:var(--ink-soft);font-weight:400;font-size:.76em;margin-left:4px}
+  .gmeta{font-size:12.5px;color:var(--ink-soft)}
+  .gpills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .pill{display:inline-flex;align-items:center;background:var(--sea-2);color:var(--sea);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600}
+  .gmore{
+    display:inline-flex;align-items:center;gap:5px;margin-top:11px;padding-top:10px;
+    border-top:1px dashed var(--line);color:var(--sea);font-size:12.5px;font-weight:700;
+  }
+
+  .note{
+    margin-top:22px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:12px 14px;font-size:12.5px;color:var(--ink-soft);display:flex;align-items:flex-start;gap:9px;
+  }
+  .note .i{color:var(--sea);margin-top:1px}
+
+  footer{padding:22px 0 40px;color:var(--ink-soft);font-size:12px;text-align:center}
+
+  @media(max-width:720px){
+    .top-note{display:none}
+    h1{font-size:24px}
+    .wrap{padding:0 16px}
+    .ggrid{grid-template-columns:1fr;gap:12px;margin-top:16px}
+    .gcard img{height:170px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <p class="eyebrow">HunaStay · Guest guides</p>
-  <h1>입주 안내 모음</h1>
-  <p class="lede">예약을 확정해 주신 분께 보내는 집별 입주 안내예요.</p>
-  <div class="ggrid">
-    <a class="gcard" href="/guide/yeongdo/"><img src="/img/yeongdo-2.jpg" alt="" /><div><b>영도적인집</b><span>Yeongdo Oceanview 2BR · 부산 영도구</span></div></a>
-    <a class="gcard" href="/guide/haeundae/"><img src="/img/haeundae-1.jpg" alt="" /><div><b>해운대 오션프론트</b><span>Haeundae Oceanfront Studio · 부산 해운대구</span></div></a>
-    <a class="gcard" href="/guide/songdo/"><img src="/img/songdo-1.jpg" alt="" /><div><b>송도 비치</b><span>Songdo Beach Studio · 부산 서구</span></div></a>
-    <a class="gcard" href="/guide/daegu/"><img src="/img/daegu-1.jpg" alt="" /><div><b>대구 만촌 선셋하우스</b><span>Manchon Sunset House · 대구 수성구</span></div></a>
-    <a class="gcard" href="/guide/seorae/"><img src="/img/seorae-1.jpg" alt="" /><div><b>서래마을 셰어하우스</b><span>Seoul Seorae Share House · 서울 서초구</span></div></a>
+
+<!-- Unified SVG icon sprite (Lucide-style 24x24, stroke 1.8) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://hunastay.com/">
+      <span class="brand-dot"></span>
+      <span>HunaStay</span>
+      <small>· 입주 안내 모음</small>
+    </a>
+    <span class="top-note"><svg class="i i-sm"><use href="#i-shield"/></svg>계약 확정 입주자 전용</span>
   </div>
-  <p class="note">이 페이지는 검색에 노출되지 않아요. 링크를 공개 게시판에 올리지는 말아 주세요.</p>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">HunaStay · Residence Guides</p>
+    <h1>입주 안내 모음</h1>
+    <p class="lede">예약을 확정해 주신 분께 보내는 집별 입주 안내예요. 다섯 곳 모두 같은 기준으로 정리되어 있어요 — 도착, 집 안, 주변, 퇴실, 연락·비상.</p>
+    <p class="legend">계약 확정 입주자 전용(검색 비노출) · <span class="dv">점선 회색</span>은 일반 단기임대 기준 기본값이라 실제와 다르면 알려 주세요.</p>
+  </section>
+
+  <div class="ggrid">
+    <a class="gcard" href="/guide/yeongdo/">
+      <div class="gthumb"><img src="/img/yeongdo-2.jpg" alt="영도적인집 거실 바다 전망" /></div>
+      <div class="gbody">
+        <p class="eyebrow">부산 영도구</p>
+        <b class="gname">영도적인집 <span class="sub">Yeongdo Oceanview 2BR</span></b>
+        <span class="gmeta">해변 앞 17층 · 바다 전망 · 방 2</span>
+        <div class="gpills"><span class="pill">59㎡</span><span class="pill">17층</span><span class="pill">최대 4명</span><span class="pill">퀸 1 · 킹 1</span></div>
+        <span class="gmore">입주 안내 보기 <svg class="i i-sm"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+    <a class="gcard" href="/guide/haeundae/">
+      <div class="gthumb"><img src="/img/haeundae-1.jpg" alt="해운대 오션프론트 테라스 — 해운대 해변 전망" /></div>
+      <div class="gbody">
+        <p class="eyebrow">부산 해운대구</p>
+        <b class="gname">해운대 오션프론트 <span class="sub">Haeundae Oceanfront Studio</span></b>
+        <span class="gmeta">해운대 해변 앞 콘도 스튜디오 · 무료 주차</span>
+        <div class="gpills"><span class="pill">50㎡</span><span class="pill">13층</span><span class="pill">최대 4명</span><span class="pill">킹 1</span></div>
+        <span class="gmore">입주 안내 보기 <svg class="i i-sm"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+    <a class="gcard" href="/guide/songdo/">
+      <div class="gthumb"><img src="/img/songdo-1.jpg" alt="송도 비치 스튜디오 — 송도해수욕장 전망" /></div>
+      <div class="gbody">
+        <p class="eyebrow">부산 서구</p>
+        <b class="gname">송도 비치 <span class="sub">Songdo Beach Studio</span></b>
+        <span class="gmeta">송도해수욕장 바로 앞 풀옵션 오피스텔</span>
+        <div class="gpills"><span class="pill">45㎡</span><span class="pill">4층</span><span class="pill">최대 2명</span><span class="pill">킹 1</span></div>
+        <span class="gmore">입주 안내 보기 <svg class="i i-sm"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+    <a class="gcard" href="/guide/daegu/">
+      <div class="gthumb"><img src="/img/daegu-1.jpg" alt="대구 만촌 선셋하우스 외관" /></div>
+      <div class="gbody">
+        <p class="eyebrow">대구 수성구</p>
+        <b class="gname">대구 만촌 선셋하우스 <span class="sub">Manchon Sunset House</span></b>
+        <span class="gmeta">만촌역 인근 독립형 단독룸 · 무료 주차</span>
+        <div class="gpills"><span class="pill">10㎡</span><span class="pill">3층</span><span class="pill">최대 1명</span><span class="pill">슈퍼싱글 1</span></div>
+        <span class="gmore">입주 안내 보기 <svg class="i i-sm"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+    <a class="gcard" href="/guide/seorae/">
+      <div class="gthumb"><img src="/img/seorae-1.jpg" alt="서래마을 셰어하우스 침실" /></div>
+      <div class="gbody">
+        <p class="eyebrow">서울 서초구</p>
+        <b class="gname">서래마을 셰어하우스 <span class="sub">Seoul Seorae Share House</span></b>
+        <span class="gmeta">서래마을 여성 전용 셰어하우스 · 지하철역 도보 10분</span>
+        <div class="gpills"><span class="pill">30㎡</span><span class="pill">2층</span><span class="pill">최대 2명</span><span class="pill">퀸 1</span></div>
+        <span class="gmore">입주 안내 보기 <svg class="i i-sm"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+  </div>
+
+  <div class="note">
+    <svg class="i i-sm"><use href="#i-pin"/></svg>
+    <span>집별 상세 주소·동·호수는 계약 확정 후 개별 안내드려요. 이 페이지와 각 안내는 검색에 노출되지 않아요 — 링크를 공개 게시판에 올리지는 말아 주세요.</span>
+  </div>
 </div>
+
+<footer>
+  HunaStay · 단기임대 입주 안내 5곳 · 공개 게시판 공유 금지
+</footer>
+
 </body>
 </html>
