@@ -3,12 +3,10 @@
   "info": {
     "title": "HunaStay public data API (static)",
     "version": "1.1.0",
-    "description": "Read-only static JSON files published from hunastay.com (GitHub Pages, Access-Control-Allow-Origin: *). Furnished short-term and monthly rental homes in Busan, Daegu and Seoul, Korea — all five homes are offered for four deal types: short-term rental (단기임대), Jeonse (전세, lump-sum deposit lease), monthly lease (월세) and sale (매매), direct with the owner (임대인 직거래) or through a licensed real estate agent. Sale price and lease deposit terms are discussed on inquiry (no sale price is published). Inquiries: WhatsApp / phone +82 10-4222-4442 (010-4222-4442) or shamoos.lee@gmail.com. Not real-time availability: availability is confirmed through Enko or the inquiry form.",
+    "description": "Read-only static JSON files published from hunastay.com (GitHub Pages, Access-Control-Allow-Origin: *). Furnished short-term and monthly rental homes in Busan, Daegu and Seoul, Korea — all five homes are offered for four deal types: short-term rental (단기임대), Jeonse (전세, lump-sum deposit lease), monthly lease (월세) and sale (매매), direct with the owner (임대인 직거래) or through a licensed real estate agent. Sale price and lease deposit terms are discussed on inquiry (no sale price is published). Inquiries: the inquiry form https://hunastay.com/#inquiry or thewidekorea@gmail.com. Not real-time availability: availability is confirmed through Enko or the inquiry form.",
     "contact": {
-      "email": "shamoos.lee@gmail.com",
-      "phone": "+82-10-4222-4442",
-      "url": "https://hunastay.com/",
-      "whatsapp": "+82-10-4222-4442"
+      "email": "thewidekorea@gmail.com",
+      "url": "https://hunastay.com/#inquiry"
     }
   },
   "servers": [
@@ -185,7 +183,7 @@
           },
           "inquiryNote": {
             "type": "string",
-            "description": "WhatsApp +82-10-4222-4442 or shamoos.lee@gmail.com — no Korean phone number needed to inquire."
+            "description": "Inquiry form https://hunastay.com/#inquiry or email thewidekorea@gmail.com — no Korean phone number needed to inquire."
           }
         }
       },
@@ -208,9 +206,6 @@
             "items": {
               "type": "string"
             }
-          },
-          "phone": {
-            "type": "string"
           },
           "email": {
             "type": "string",
@@ -244,9 +239,6 @@
               "type": "string",
               "format": "uri"
             }
-          },
-          "whatsapp": {
-            "type": "string"
           },
           "longTermLeaseAvailable": {
             "type": "boolean"
