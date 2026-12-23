@@ -121,7 +121,7 @@ function serviceInfo(env) {
       { name: "estimate_rental_rate", description: "Estimate rent for a rental length in nights (rent, utilities, cleaning, deposit, total). Covers published short-term and monthly rates only — a long-term monthly lease or Jeonse is discussed on inquiry." },
       { name: "get_rates", description: "Published rate table (all homes or one), with the long-term lease option per home." },
       { name: "search_faq", description: "Search the eleven published FAQ entries, including Jeonse / long-term lease, sale (매매) and the four deal types, K-culture / Korean language school (어학당) / working holiday stays, ARC address registration, and the homestay program. Responses carry transactionTypes, saleAvailable, filterDeepLinks and K-culture keywords." },
-      { name: "get_booking_link", description: "Enko listing link, direct inquiry form and Yeongdo booking link, plus the deal types (short-term / Jeonse / monthly / sale — saleAvailable: true, 매매 가능, 매매가·조건 문의 시 별도 협의), transactionTypes, filterDeepLinks, K-culture keywords and the long-term lease (direct with the owner or through a licensed real estate agent) inquiry note." },
+      { name: "get_booking_link", description: "Enko listing link and direct inquiry form (Yeongdo: inquiry form or Enko), plus the deal types (short-term / Jeonse / monthly / sale — saleAvailable: true, 매매 가능, 매매가·조건 문의 시 별도 협의), transactionTypes, filterDeepLinks, K-culture keywords and the long-term lease (direct with the owner or through a licensed real estate agent) inquiry note." },
     ],
     resources: ["hunastay://listings", "hunastay://rates", "hunastay://availability", "hunastay://faq"],
     listings: SLUGS,

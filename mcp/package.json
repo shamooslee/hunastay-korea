@@ -1,6 +1,6 @@
 {
   "name": "hunastay-korea-mcp",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": true,
   "description": "HunaStay read-only MCP server (Cloudflare Workers, Streamable HTTP) — listings, rates, availability, FAQ, booking links",
   "type": "module",

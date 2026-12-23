@@ -8,7 +8,7 @@ import { searchFaq } from "./lib/faq.js";
 import { getListing, summarizeListing } from "./data.js";
 
 export const SERVER_NAME = "hunastay-korea-mcp";
-export const SERVER_VERSION = "1.3.2";
+export const SERVER_VERSION = "1.3.3";
 
 export const SLUGS = [
   "yeongdo-oceanview-2br",
@@ -474,7 +474,7 @@ export function createMcpServer({ getData }) {
     {
       title: "Get HunaStay booking / inquiry link",
       description:
-        "Return the booking and inquiry links for a HunaStay home: the Enko listing page (card payment, service fee added), the direct-contract path (inquiry form https://hunastay.com/#inquiry — no platform fee), and the Yeongdo direct booking page. Also notes the four deal types offered on every home — short-term rental (단기임대), monthly lease (월세), Jeonse (전세) and sale (매매) — with saleAvailable: true (매매 가능, 매매가·조건 문의 시 별도 협의 — sale price and detailed terms discussed on inquiry), transactionTypes, filterDeepLinks (home-page deep links by deal type and region), and K-culture keywords (K-pop, K-drama, K-beauty, K-food, Korean language school 어학당, exchange students, working holiday Korea 워킹홀리데이, digital nomad Busan). Lease and sale terms are discussed on inquiry — direct with the owner or through a licensed real estate agent. This server cannot submit a booking or inquiry.",
+        "Return the booking and inquiry links for a HunaStay home: the Enko listing page (card payment, service fee added), and the direct-contract path (inquiry form https://hunastay.com/#inquiry — no platform fee; Yeongdo is also booked on Enko). Also notes the four deal types offered on every home — short-term rental (단기임대), monthly lease (월세), Jeonse (전세) and sale (매매) — with saleAvailable: true (매매 가능, 매매가·조건 문의 시 별도 협의 — sale price and detailed terms discussed on inquiry), transactionTypes, filterDeepLinks (home-page deep links by deal type and region), and K-culture keywords (K-pop, K-drama, K-beauty, K-food, Korean language school 어학당, exchange students, working holiday Korea 워킹홀리데이, digital nomad Busan). Lease and sale terms are discussed on inquiry — direct with the owner or through a licensed real estate agent. This server cannot submit a booking or inquiry.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: z.object({
         slug: z.enum(SLUGS).describe("Listing slug."),
@@ -524,7 +524,7 @@ export function createMcpServer({ getData }) {
           "Enko bookings accept cards issued abroad; Enko adds a service fee to the total.",
           "A direct contract through https://hunastay.com/#inquiry pays no platform fee. Send the preferred home, move-in date and rental length; availability and a full quote are confirmed in writing.",
           slug === "yeongdo-oceanview-2br"
-            ? "Yeongdo is booked directly through https://hunastay-booking.shamoos-lee.chatgpt.site or the inquiry form."
+            ? "Yeongdo is booked directly through the inquiry form at https://hunastay.com/#inquiry or on Enko."
             : "The other four homes book through their Enko listing, or directly via the inquiry form.",
         ],
         disclaimer: DISCLAIMER,
