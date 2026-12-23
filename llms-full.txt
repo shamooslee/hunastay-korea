@@ -33,7 +33,7 @@ HunaStay runs two separate programs. Do not confuse them: the rentals are not a 
 1. Furnished Short-Term Rentals — https://hunastay.com/
 Five fully furnished rental homes in Busan (Yeongdo, Haeundae, Songdo), Daegu (Manchon) and Seoul (Seorae Village). 7 nights to 12 months, minimum 7 nights, self move-in, no host family or meals. Also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent. Rates and terms for all five homes are below and at https://hunastay.com/#rates. This covers the Homes, Rates & terms, How renting works and Direct & long-term inquiry sections of this file.
 
-2. International Student Homestay — https://hunastay.com/#homestay · details at https://hunastay-v2.vercel.app/
+2. International Student Homestay — https://hunastay.com/#homestay
 An international exchange student lives with a Korean host family in Daegu or Seoul: meals together, family trips and cultural activities, help settling into school and daily life in Korea, and regular contact between the host family and the student's parents. Hosting exchange students since 2019, with students from Italy, Germany, Japan, the United States and elsewhere. Not a rental. No published rates — fees and terms are confirmed individually. Enquiries: Email thewidekorea@gmail.com · or the inquiry form at https://hunastay.com/#inquiry (mention "homestay" in the message).
 
 ## Homes
@@ -47,7 +47,7 @@ Rates: KRW 700,000 per week + maintenance KRW 50,000 (KRW 70,000 Jun–Sep, Dec�
 Long-term lease: also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — direct with the owner or through a licensed real estate agent; deposit and terms discussed on inquiry. Sale: also available for sale (매매) — price and terms on inquiry.
 K-culture & long-term: a furnished apartment Korea base for a Busan month-long stay (한달살기), digital nomad Busan living and K-food and K-culture living.
 Enko long-term: 60+ nights 3 free, 90+ 6 free, 120+ 12 free, 180+ 18 free, 365+ 25 free.
-Booking: https://hunastay-booking.shamoos-lee.chatgpt.site (direct) · https://stay.enko.kr/en/house/30671c90-9fea-48a7-9fe3-93012b0d3672 (Enko)
+Booking: https://hunastay.com/#inquiry (direct) · https://stay.enko.kr/en/house/30671c90-9fea-48a7-9fe3-93012b0d3672 (Enko)
 
 ### 2. Haeundae Oceanfront Studio — Busan, Haeundae
 Home page: https://hunastay.com/haeundae/
@@ -149,7 +149,7 @@ Short-term rentals — no two-year lease, no key money, no guarantor. Send your 
 
 ## HunaStay International Homestay Program (separate from the rentals)
 
-Link: https://hunastay.com/#homestay · Program details: https://hunastay-v2.vercel.app/
+Link: https://hunastay.com/#homestay
 
 An international exchange student lives with a Korean host family in Daegu or Seoul — living as part of the family rather than renting a home. This is a family homestay, not a rental: the rental rates and terms above do not apply to it, and no homestay rates are published.
 - Living with a Korean host family: meals together, family trips and cultural activities, birthdays and holidays, and help settling into school and everyday life in Korea.
@@ -201,7 +201,7 @@ Q. Can I see more photos?
 A. Each home has a full photo set on its booking page. Ask us for a video walk-through before you book if you would like one.
 
 Q. Does HunaStay also run a homestay program?
-A. Yes — as a separate program from these rentals. HunaStay International Homestay places an international student with a Korean host family in Daegu or Seoul, hosting exchange students since 2019. It is a family homestay, not a rental, and the rental rates on this page do not apply to it. Details are at https://hunastay-v2.vercel.app/; ask through the inquiry form (write "homestay") or thewidekorea@gmail.com.
+A. Yes — as a separate program from these rentals. HunaStay International Homestay places an international student with a Korean host family in Daegu or Seoul, hosting exchange students since 2019. It is a family homestay, not a rental, and the rental rates on this page do not apply to it. See https://hunastay.com/#homestay; ask through the inquiry form (write "homestay") or thewidekorea@gmail.com.
 
 Q. Are the homes also available for sale (매매), or on a long-term monthly lease (월세)?
 A. Yes. All five homes are offered for short-term rental (단기임대), monthly lease (월세 · wolse), Jeonse (전세 · jeonse) and sale (매매). Lease deposit, monthly rent and sale price are discussed on inquiry — direct with the owner or through a licensed real estate agent. Filter the home page by deal type and region, or use a deep link such as https://hunastay.com/?type=jeonse&region=daegu.
@@ -214,4 +214,4 @@ A. It depends on the home. RC residence verification can be prepared at Seoul Se
 
 ## Notes
 
-Prices in KRW, subject to availability and confirmed in writing before payment. Photographs are of the actual homes. Exact addresses are shared after a booking is confirmed. Rates and availability verified 19 December 2026; long-term lease option (Jeonse or long-term monthly, direct with the owner or through a licensed real estate agent) added 23 December 2026; Daegu Manchon Sunset House Jeonse terms (₩90,000,000 deposit, negotiable / ₩50,000 monthly maintenance fee, 2 two-room units) added 23 December 2026; deal types (short-term / Jeonse / monthly / sale), search filter deep links and K-culture keywords added 23 December 2026; HunaStay Blog launched 23 December 2026 (https://hunastay.com/blog/ — post 1: https://hunastay.com/blog/short-term-rental-korea-guide/); Japanese summary page launched 23 December 2026 (https://hunastay.com/ja/); check https://hunastay.com/ for the latest. Machine-readable: https://hunastay.com/api/listings.json, https://hunastay.com/api/rates.json, https://hunastay.com/api/availability.json (manual status snapshot, not real-time). Read-only MCP server: https://mcp.hunastay.com/mcp (service card https://mcp.hunastay.com/). HunaStay also runs a separate International Student Homestay program (not a rental) — see https://hunastay.com/#homestay and https://hunastay-v2.vercel.app/.
+Prices in KRW, subject to availability and confirmed in writing before payment. Photographs are of the actual homes. Exact addresses are shared after a booking is confirmed. Rates and availability verified 19 December 2026; long-term lease option (Jeonse or long-term monthly, direct with the owner or through a licensed real estate agent) added 23 December 2026; Daegu Manchon Sunset House Jeonse terms (₩90,000,000 deposit, negotiable / ₩50,000 monthly maintenance fee, 2 two-room units) added 23 December 2026; deal types (short-term / Jeonse / monthly / sale), search filter deep links and K-culture keywords added 23 December 2026; HunaStay Blog launched 23 December 2026 (https://hunastay.com/blog/ — post 1: https://hunastay.com/blog/short-term-rental-korea-guide/); Japanese summary page launched 23 December 2026 (https://hunastay.com/ja/); check https://hunastay.com/ for the latest. Machine-readable: https://hunastay.com/api/listings.json, https://hunastay.com/api/rates.json, https://hunastay.com/api/availability.json (manual status snapshot, not real-time). Read-only MCP server: https://mcp.hunastay.com/mcp (service card https://mcp.hunastay.com/). HunaStay also runs a separate International Student Homestay program (not a rental) — see https://hunastay.com/#homestay.

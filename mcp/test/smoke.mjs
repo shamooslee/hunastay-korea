@@ -382,7 +382,7 @@ for (const c of cases) {
 // 11. tools/call get_booking_link
 {
   const r = await callTool("get_booking_link", { slug: "yeongdo-oceanview-2br", channel: "direct" });
-  check("get_booking_link yeongdo direct → chatgpt.site page", r.payload?.links?.direct === "https://hunastay-booking.shamoos-lee.chatgpt.site");
+  check("get_booking_link yeongdo direct → inquiry form", r.payload?.links?.direct === "https://hunastay.com/#inquiry");
   check("get_booking_link always includes inquiry form link", r.payload?.links?.inquiryForm === "https://hunastay.com/#inquiry");
   const e = await callTool("get_booking_link", { slug: "songdo-beach-studio", channel: "enko" });
   check("get_booking_link songdo enko → stay.enko.kr URL", /stay\.enko\.kr\/en\/house\//.test(e.payload?.links?.enko || "") && e.payload?.recommended === e.payload?.links?.enko);
@@ -436,6 +436,9 @@ for (const c of cases) {
   const contactBanned = ["4222", "4442", "9261", "7170", "wa.me", "tel:+82", "shamoos.lee@gmail", "WhatsApp"];
   const contactHit = contactBanned.filter((b) => allOut.toLowerCase().includes(b.toLowerCase()));
   check("no personal phone / WhatsApp link / personal email anywhere in responses", contactHit.length === 0, contactHit.join(","));
+  const externalBanned = [/chatgpt\.site/i, /hunastay-v2\.vercel\.app/i];
+  const externalHit = externalBanned.filter((r) => r.test(allOut)).map(String);
+  check("no old external booking / homestay contact pages in responses", externalHit.length === 0, externalHit.join(","));
   check("no 'no real estate agent' exclusion wording anywhere in responses", !/no real estate agent|not through a real estate agent/i.test(allOut));
   check("no room numbers anywhere in responses (Unit A / Unit B only)", !/\d+\s*호|Room\s*\d+/i.test(allOut));
   check("Unit A / Unit B naming present in Daegu responses", /Unit A/.test(JSON.stringify(gp.payload)) && /Unit B/.test(JSON.stringify(gp.payload)) && /Unit A/.test(JSON.stringify(gr.payload)) && /Unit B/.test(JSON.stringify(gr.payload)));
