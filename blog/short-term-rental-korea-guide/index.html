@@ -109,6 +109,7 @@
     background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);
     padding:20px 22px 22px;margin-top:14px;box-shadow:0 2px 8px rgba(16,34,43,.025);
   }
+  .section.plain{background:transparent;border:0;box-shadow:none;padding:24px 2px 0}
   .sec-head{display:flex;align-items:center;gap:11px;margin:0 0 10px}
   .sec-ico{
     flex:0 0 auto;width:36px;height:36px;border-radius:11px;background:var(--sea-2);color:var(--sea);
@@ -157,6 +158,8 @@
   }
   .city-head{display:flex;align-items:center;gap:11px;margin-bottom:6px}
   .city-imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0 4px}
+  .city-imgs.single{grid-template-columns:repeat(auto-fit,minmax(0,460px))}
+  .city-imgs.single img{height:270px}
   .city-imgs figure{margin:0;background:var(--sea-2);border-radius:var(--radius-sm);overflow:hidden}
   .city-imgs img{width:100%;height:170px;object-fit:cover;display:block}
   .city-imgs figcaption{font-size:11.5px;color:var(--ink-soft);padding:6px 10px 8px;background:var(--white);line-height:1.4}
@@ -434,7 +437,7 @@
     </section>
 
     <!-- 4. City tips -->
-    <section class="section" id="cities">
+    <section class="section plain" id="cities">
       <div class="sec-head">
         <span class="sec-ico"><svg class="i"><use href="#i-pin"/></svg></span>
         <h2>City tips: Seoul, Busan and Daegu</h2>
@@ -447,7 +450,7 @@
         <h3>Seoul — Seorae Village, Banpo-dong (Seocho-gu)</h3>
       </div>
       <p>An international neighbourhood 10 minutes on foot from the subway, 15 from the Han River in Banpo and 15 from Express Bus Terminal, with Gangnam a short ride away. A K-culture base for K-pop, K-beauty, K-drama and K-food fans, Korean language school (어학당) students, exchange students and working holiday Korea (워킹홀리데이) makers. RC residence verification can be prepared for foreign residents — ask before booking.</p>
-      <div class="city-imgs" style="grid-template-columns:1fr">
+      <div class="city-imgs single">
         <figure>
           <img src="/img/seorae-1.jpg" alt="Private bedroom at Seoul Seorae Share House, Seorae Village, Banpo-dong" width="1200" height="675" loading="lazy" />
           <figcaption>Seoul Seorae Share House · Seorae Village, Banpo-dong</figcaption>
@@ -489,9 +492,9 @@
         <h3>Daegu — Manchon-dong (Suseong-gu)</h3>
       </div>
       <p>A private room on a quiet residential street, 8 minutes on foot from Manchon Station (Line 2), with Cheonggu Market 9 minutes and a neighbourhood café 3 minutes away — everyday K-culture and Korean food at a local pace. Unit A totals KRW 450,000 a month (rent + utilities), Unit B KRW 600,000; Dongdaegu Station (KTX) is about 31 minutes by bus 402. For a longer stay, two-room Jeonse units:</p>
-      <div class="city-imgs" style="grid-template-columns:1fr">
+      <div class="city-imgs single">
         <figure>
-          <img src="/img/daegu-1.jpg" alt="Bedroom at Manchon Sunset House, Manchon-dong, Daegu" width="649" height="864" loading="lazy" />
+          <img src="/img/daegu-1.jpg" alt="Bedroom at Manchon Sunset House, Manchon-dong, Daegu" width="649" height="864" loading="lazy" style="object-position:center 68%" />
           <figcaption>Manchon Sunset House · Manchon-dong, Daegu</figcaption>
         </figure>
       </div>
