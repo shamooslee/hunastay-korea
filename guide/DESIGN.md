@@ -82,7 +82,7 @@
 
 1. **Sticky Topbar**: 브랜드(`HunaStay · 집 이름`) | `검색` · `링크 복사` · `EN/KO`
 2. **Hero Card**: 대표 사진 + 집 이름 + 1~2줄 소개 + 핵심 스펙 필(면적·층·인원·침구·입퇴실)
-3. **4 Quick Actions**: `주소 복사` · `택시 카드` · `Google 지도` · `WhatsApp`
+3. **4 Quick Actions**: `주소 복사` · `택시 카드` · `Google 지도` · `문의` (Inquiry → `https://hunastay.com/#inquiry`)
 4. **Legend**: 비공개 안내 + `점선 회색`(기본값) 범례
 5. **Icon Tabs + Expand/Collapse**: `도착` · `집 안` · `주변` · `퇴실` · `연락·비상`
 6. **Accordion Cards**: 아이콘 + 제목 + 1줄 요약 + chevron (`▾`). 클릭 시 상세 내용·링크·체크리스트 표시
