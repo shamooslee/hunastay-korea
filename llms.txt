@@ -42,6 +42,17 @@ HunaStay runs two separate programs. Do not confuse them: the rentals are not a 
 
 Each home has its own page with photos, rates and terms, location, FAQ and structured data: https://hunastay.com/yeongdo/ · https://hunastay.com/haeundae/ · https://hunastay.com/songdo/ · https://hunastay.com/daegu/ · https://hunastay.com/seorae/ — the same facts as https://hunastay.com/api/listings.json and https://hunastay.com/api/rates.json.
 
+## Blog & Neighborhood Guides
+
+- [HunaStay Blog](https://hunastay.com/blog/): practical English guides to living in Korea — Seoul (Seorae Village, Banpo-dong), Busan (Yeongdo, Haeundae, Songdo) and Daegu (Manchon-dong). Four series rotate from post to post, each linked back to a neighbourhood and a HunaStay home:
+  - Local Eats & Cafes — cafés, restaurants and markets near each home
+  - Culture & Events — exhibitions, festivals and seasonal events (dates checked against official listings before publishing)
+  - Neighborhood Living — walks, parks, beaches and everyday errands
+  - Housing Guide — short-term rentals, deposits, ARC address registration, language school (어학당) and working holiday housing
+- [How to Find a Furnished Short-Term Rental in Korea Without a Huge Deposit (2027 Guide)](https://hunastay.com/blog/short-term-rental-korea-guide/) — blog post 1 (23 December 2026 · Housing Guide): jeonse (전세), wolse (월세), dangi imdae (단기임대), dalbang (달방) and full option (풀옵션) in plain English; a low-deposit checklist; the five HunaStay homes compared; city tips for Seoul, Busan and Daegu; FAQ.
+- Filter the blog by series: https://hunastay.com/blog/#housing-guide · #local-eats · #culture · #neighborhood
+- Blog posts are in English and published as they are approved; planned titles on the blog index are not yet live.
+
 ## Deal types and search filters (거래 유형·지역)
 
 All five homes are offered for four deal types. Filter on the home page with the chips, or open a deep link:
@@ -90,7 +101,7 @@ HunaStay is a base to live in Korea for one week to twelve months — for K-cult
 - [Availability JSON](https://hunastay.com/api/availability.json): manual public availability status per home (available / occupied / preparing, optional available-from date). Not real-time — confirm in writing.
 - [MCP server](https://mcp.hunastay.com/mcp): read-only Model Context Protocol endpoint (Streamable HTTP, no authentication) — tools: list_properties, get_property, estimate_rental_rate, get_rates, search_faq, get_booking_link. Service card: https://mcp.hunastay.com/
 - [OpenAPI description](https://hunastay.com/openapi.json)
-- [Sitemap](https://hunastay.com/sitemap.xml): the home page and the five home pages (/yeongdo/, /haeundae/, /songdo/, /daegu/, /seorae/).
+- [Sitemap](https://hunastay.com/sitemap.xml): the home page, the five home pages (/yeongdo/, /haeundae/, /songdo/, /daegu/, /seorae/) and the blog (/blog/, /blog/short-term-rental-korea-guide/).
 
 ## Optional
 

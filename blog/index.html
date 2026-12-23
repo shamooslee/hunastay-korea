@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>HunaStay Blog — Furnished Short-Term Rentals, Neighbourhood Guides &amp; Korea Living Notes</title>
+<meta name="description" content="Practical guides to furnished short-term rentals in Korea — Seoul (Seorae Village), Busan (Yeongdo, Haeundae, Songdo) and Daegu (Manchon-dong). Local eats and cafés, culture and events, neighbourhood living, and housing guides from HunaStay." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0d4f63" />
+<link rel="canonical" href="https://hunastay.com/blog/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="HunaStay" />
+<meta property="og:title" content="HunaStay Blog — Furnished Short-Term Rentals, Neighbourhood Guides &amp; Korea Living Notes" />
+<meta property="og:description" content="Practical guides to furnished short-term rentals in Korea — Seoul (Seorae Village), Busan (Yeongdo, Haeundae, Songdo) and Daegu (Manchon-dong). Local eats and cafés, culture and events, neighbourhood living, and housing guides from HunaStay." />
+<meta property="og:url" content="https://hunastay.com/blog/" />
+<meta property="og:image" content="https://hunastay.com/img/yeongdo-2.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HunaStay Blog — Furnished Short-Term Rentals, Neighbourhood Guides &amp; Korea Living Notes" />
+<meta name="twitter:description" content="Practical guides to furnished short-term rentals in Korea — Seoul (Seorae Village), Busan (Yeongdo, Haeundae, Songdo) and Daegu (Manchon-dong)." />
+<meta name="twitter:image" content="https://hunastay.com/img/yeongdo-2.jpg" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+<style>
+  :root{
+    --ink:#10222b;--ink-soft:#4d6069;--sand:#f6f1ea;--sea:#0d4f63;--sea-dark:#093a49;
+    --sea-2:#e6f0f3;--line:#ded6ca;--white:#fffdfa;--warn:#8a5a18;--warn-bg:#fdf4e3;
+    --red:#a62b2b;--red-bg:#fdeeee;--shadow:0 6px 24px rgba(16,34,43,.05);
+    --radius-lg:20px;--radius-md:16px;--radius-sm:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--sand);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+    line-height:1.62;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--sea)}
+  button{font:inherit;cursor:pointer}
+
+  .i{
+    width:18px;height:18px;display:inline-block;flex:0 0 auto;
+    stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .i-sm{width:15px;height:15px}
+  .i-lg{width:20px;height:20px}
+
+  /* Sticky topbar */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,253,250,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:960px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.01em}
+  .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--sea)}
+  .brand small{color:var(--ink-soft);font-weight:500;font-size:13px}
+  .topnav{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+  .topnav a{
+    display:inline-flex;align-items:center;gap:5px;color:var(--sea);text-decoration:none;
+    font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;line-height:1.3;
+  }
+  .topnav a:hover{background:var(--sea-2)}
+  .topnav a[aria-current="page"]{background:var(--sea);color:#fff}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+
+  /* Hero */
+  .hero{padding:26px 0 0}
+  .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--sea);font-weight:700;margin:0}
+  h1{font-size:30px;font-weight:700;line-height:1.2;margin:4px 0 8px;letter-spacing:-.025em;color:var(--ink)}
+  .lede{font-size:14.5px;color:var(--ink-soft);margin:0;line-height:1.6;max-width:46em}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-soft);margin-top:12px}
+  .hero-meta span{display:inline-flex;align-items:center;gap:5px}
+  .hero-meta .i{color:var(--sea)}
+
+  /* Filter panel */
+  .filters{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);
+    padding:14px 16px 12px;margin-top:18px;box-shadow:0 2px 8px rgba(16,34,43,.025);
+  }
+  .filter-label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;
+    color:var(--sea);background:transparent;border:1px solid var(--sea);border-radius:999px;
+    padding:6px 13px;line-height:1.35;cursor:pointer;
+  }
+  .chip:hover{background:var(--sea-2)}
+  .chip:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+  .chip[aria-pressed="true"]{background:var(--sea);color:#fff}
+  .chip .n{font-weight:700;font-size:11px;opacity:.75}
+  .filter-status{
+    display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:11px 0 0;padding-top:10px;
+    border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-soft);
+  }
+  .filter-status b{color:var(--ink)}
+
+  /* Section headings */
+  .sec{padding:22px 0 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}
+  h2{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:0;line-height:1.3}
+  .sec-sub{font-size:12.5px;color:var(--ink-soft);margin:0}
+
+  /* Published post card */
+  .post-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);
+    overflow:hidden;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s,transform .15s;
+  }
+  .post-card:hover{border-color:var(--sea);transform:translateY(-1px)}
+  .post-card[hidden]{display:none}
+  .post-link{display:grid;grid-template-columns:1.05fr 1fr;text-decoration:none;color:var(--ink)}
+  .post-thumb{background:var(--sea-2);min-height:200px}
+  .post-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .post-body{padding:20px 22px 18px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .post-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .axis-tag{
+    display:inline-flex;align-items:center;gap:5px;background:var(--sea-2);color:var(--sea);
+    border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;
+  }
+  .post-meta{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-soft)}
+  .post-title{font-size:20px;font-weight:700;line-height:1.28;letter-spacing:-.015em;margin:0;color:var(--ink)}
+  .post-sum{font-size:13.5px;color:var(--ink-soft);margin:0;line-height:1.6}
+  .post-more{
+    display:inline-flex;align-items:center;gap:5px;margin-top:4px;color:var(--sea);
+    font-size:13px;font-weight:700;
+  }
+  .empty-pub{
+    display:none;background:var(--white);border:1px dashed var(--line);border-radius:var(--radius-md);
+    padding:16px 18px;font-size:13px;color:var(--ink-soft);line-height:1.6;
+  }
+  .empty-pub.show{display:block}
+
+  /* Planned / Coming next cards */
+  .next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}
+  .next-card{
+    background:var(--white);border:1px dashed var(--line);border-radius:var(--radius-md);
+    padding:14px 16px 13px;display:flex;flex-direction:column;gap:6px;
+  }
+  .next-card[hidden]{display:none}
+  .next-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .soon{
+    display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:999px;
+    padding:2px 9px;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.5;
+  }
+  .soon.next-up{background:var(--sea);color:#fff}
+  .next-date{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-soft);font-weight:600}
+  .next-title{font-size:15px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin:0;color:var(--ink)}
+  .next-teaser{font-size:12.5px;color:var(--ink-soft);margin:0;line-height:1.55}
+  .next-place{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--sea);font-weight:600;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+  .next-place .i{width:13px;height:13px}
+
+  /* Bottom contact / return block */
+  .contact{
+    background:var(--sea);color:#fff;border-radius:var(--radius-lg);padding:22px 24px 20px;margin-top:26px;
+    box-shadow:var(--shadow);
+  }
+  .contact .eyebrow{color:rgba(255,255,255,.72)}
+  .contact h2{color:#fff;font-size:20px;margin:2px 0 4px}
+  .contact p{color:rgba(255,255,255,.88);font-size:13.5px;margin:4px 0 0}
+  .contact-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;background:var(--white);color:var(--sea);
+    text-decoration:none;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;line-height:1.3;
+  }
+  .btn:hover{background:var(--sea-2)}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);font-weight:600}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+  footer{padding:22px 0 44px;color:var(--ink-soft);font-size:12px}
+  .foot-note{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;display:flex;gap:9px;align-items:flex-start;line-height:1.55;margin-top:16px}
+  .foot-note .i{color:var(--sea);margin-top:1px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-weight:600}
+  .foot-links a{color:var(--sea);text-decoration:none}
+  .foot-links a:hover{text-decoration:underline}
+  .foot-copy{margin-top:10px;font-size:11.5px;color:var(--ink-soft)}
+
+  @media(max-width:720px){
+    h1{font-size:24px}
+    h2{font-size:18px}
+    .wrap{padding:0 16px}
+    .post-link{grid-template-columns:1fr}
+    .post-thumb{min-height:0;max-height:220px;overflow:hidden}
+    .post-thumb img{height:220px}
+    .post-body{padding:16px 16px 15px}
+    .post-title{font-size:18px}
+    .next-grid{grid-template-columns:1fr}
+    .contact{padding:18px 16px 16px}
+    .topbar-in{padding:9px 14px}
+    .topnav a{font-size:12px;padding:5px 8px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Unified SVG icon sprite (Lucide-style 24x24, stroke 1.8) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="display:none" aria-hidden="true">
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/blog/">
+      <span class="brand-dot"></span>
+      <span>HunaStay</span>
+      <small>· Blog</small>
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/#inquiry">Inquiry</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">HunaStay Blog · Korea living notes</p>
+    <h1>Living in Korea, one neighbourhood at a time</h1>
+    <p class="lede">Practical notes from HunaStay's five furnished homes — what to eat, what&rsquo;s on, how the neighbourhood lives, and how renting actually works in Seoul, Busan and Daegu. Written in English for exchange students, language school (어학당) students, working holiday makers and anyone staying a month or more.</p>
+    <div class="hero-meta">
+      <span><svg class="i i-sm"><use href="#i-book"/></svg>4 series · one post at a time</span>
+      <span><svg class="i i-sm"><use href="#i-calendar"/></svg>New posts on Tuesdays and Fridays</span>
+      <span><svg class="i i-sm"><use href="#i-pin"/></svg>Seoul · Busan · Daegu</span>
+    </div>
+  </section>
+
+  <div class="filters" role="search" aria-label="Filter blog posts by series">
+    <span class="filter-label" id="filter-label">Series · 콘텐츠 축</span>
+    <div class="chips" role="group" aria-labelledby="filter-label">
+      <button type="button" class="chip" data-axis="all" aria-pressed="true"><svg class="i i-sm"><use href="#i-grid"/></svg>All<span class="n" data-count="all">7</span></button>
+      <button type="button" class="chip" data-axis="local-eats" aria-pressed="false"><svg class="i i-sm"><use href="#i-utensils"/></svg>Local Eats &amp; Cafes<span class="n" data-count="local-eats">2</span></button>
+      <button type="button" class="chip" data-axis="culture" aria-pressed="false"><svg class="i i-sm"><use href="#i-calendar"/></svg>Culture &amp; Events<span class="n" data-count="culture">2</span></button>
+      <button type="button" class="chip" data-axis="neighborhood" aria-pressed="false"><svg class="i i-sm"><use href="#i-footprints"/></svg>Neighborhood Living<span class="n" data-count="neighborhood">1</span></button>
+      <button type="button" class="chip" data-axis="housing-guide" aria-pressed="false"><svg class="i i-sm"><use href="#i-home"/></svg>Housing Guide<span class="n" data-count="housing-guide">2</span></button>
+    </div>
+    <p class="filter-status" id="filter-status" aria-live="polite">Showing <b>1</b> published guide · <b>6</b> coming next</p>
+  </div>
+
+  <main>
+    <section class="sec" id="published">
+      <div class="sec-head">
+        <h2>Published</h2>
+        <p class="sec-sub">Guides that are live now.</p>
+      </div>
+
+      <article class="post-card" data-axis="housing-guide">
+        <a class="post-link" href="/blog/short-term-rental-korea-guide/">
+          <div class="post-thumb">
+            <img src="/img/yeongdo-2.jpg" alt="Ocean-view bath by the window at Yeongdo Oceanview 2BR, Busan" width="1600" height="1200" loading="eager" />
+          </div>
+          <div class="post-body">
+            <div class="post-tags">
+              <span class="axis-tag"><svg class="i i-sm"><use href="#i-home"/></svg>Housing Guide</span>
+              <span class="post-meta"><svg class="i i-sm"><use href="#i-calendar"/></svg>23 Dec 2026 · about 6 min read</span>
+            </div>
+            <h3 class="post-title">How to Find a Furnished Short-Term Rental in Korea Without a Huge Deposit (2027 Guide)</h3>
+            <p class="post-sum">Jeonse, wolse, dangi imdae and dalbang in plain English, a low-deposit checklist, the five HunaStay homes compared, and what to confirm before you pay.</p>
+            <span class="post-more">Read the guide <svg class="i i-sm"><use href="#i-arrow"/></svg></span>
+          </div>
+        </a>
+      </article>
+
+      <p class="empty-pub" id="empty-pub">No published guides in this series yet. The next posts in this series are listed under Planned · Coming Next below.</p>
+    </section>
+
+    <section class="sec" id="coming-next">
+      <div class="sec-head">
+        <h2>Planned · Coming Next</h2>
+        <p class="sec-sub">Working titles — links appear here when each post is published.</p>
+      </div>
+
+      <div class="next-grid">
+        <article class="next-card" data-axis="local-eats">
+          <div class="next-top">
+            <span class="axis-tag"><svg class="i i-sm"><use href="#i-utensils"/></svg>Local Eats &amp; Cafes</span>
+            <span class="soon next-up">Next up</span>
+          </div>
+          <span class="next-date"><svg class="i i-sm"><use href="#i-calendar"/></svg>Friday 25 December 2026</span>
+          <h3 class="next-title">Where to Eat Around Seorae Village, Banpo-dong — a local short list</h3>
+          <p class="next-teaser">Cafés, bakeries and everyday spots around Seorae Village, a short walk from the Seoul share house.</p>
+          <span class="next-place"><svg class="i"><use href="#i-pin"/></svg>Seoul · Seorae Village, Banpo-dong</span>
+        </article>
+
+        <article class="next-card" data-axis="culture">
+          <div class="next-top">
+            <span class="axis-tag"><svg class="i i-sm"><use href="#i-calendar"/></svg>Culture &amp; Events</span>
+            <span class="soon">Coming soon</span>
+          </div>
+          <span class="next-date"><svg class="i i-sm"><use href="#i-calendar"/></svg>Tuesday 29 December 2026</span>
+          <h3 class="next-title">Korea 2027 Spring Culture Calendar: Festivals and Exhibitions in Seoul, Busan and Daegu</h3>
+          <p class="next-teaser">A season-by-season look at spring festivals and exhibitions. Dates are confirmed against official listings before publishing.</p>
+          <span class="next-place"><svg class="i"><use href="#i-pin"/></svg>Nationwide · Seoul, Busan and Daegu</span>
+        </article>
+
+        <article class="next-card" data-axis="neighborhood">
+          <div class="next-top">
+            <span class="axis-tag"><svg class="i i-sm"><use href="#i-footprints"/></svg>Neighborhood Living</span>
+            <span class="soon">Coming soon</span>
+          </div>
+          <span class="next-date"><svg class="i i-sm"><use href="#i-calendar"/></svg>Friday 1 January 2027</span>
+          <h3 class="next-title">Dongsam-dong to the National Maritime Museum: A 2.3 km Coastal Walk</h3>
+          <p class="next-teaser">A 41-minute walk along the water, starting from Yeongdo Oceanview 2BR.</p>
+          <span class="next-place"><svg class="i"><use href="#i-pin"/></svg>Busan · Yeongdo, Dongsam-dong</span>
+        </article>
+
+        <article class="next-card" data-axis="housing-guide">
+          <div class="next-top">
+            <span class="axis-tag"><svg class="i i-sm"><use href="#i-home"/></svg>Housing Guide</span>
+            <span class="soon">Coming soon</span>
+          </div>
+          <span class="next-date"><svg class="i i-sm"><use href="#i-calendar"/></svg>Tuesday 5 January 2027</span>
+          <h3 class="next-title">ARC Address Registration in Korea: Which Rental Documents Do You Need?</h3>
+          <p class="next-teaser">Residence documents, step by step — and which HunaStay homes can help with RC residence verification or a residence certificate.</p>
+          <span class="next-place"><svg class="i"><use href="#i-pin"/></svg>Korea living guide</span>
+        </article>
+
+        <article class="next-card" data-axis="local-eats">
+          <div class="next-top">
+            <span class="axis-tag"><svg class="i i-sm"><use href="#i-utensils"/></svg>Local Eats &amp; Cafes</span>
+            <span class="soon">Coming soon</span>
+          </div>
+          <span class="next-date"><svg class="i i-sm"><use href="#i-calendar"/></svg>Friday 8 January 2027</span>
+          <h3 class="next-title">Haeundae Traditional Market in 11 Minutes: What to Eat Near the Beach</h3>
+          <p class="next-teaser">What to eat near Haeundae beach — 0.7 km, an 11-minute walk from Haeundae Oceanfront Studio.</p>
+          <span class="next-place"><svg class="i"><use href="#i-pin"/></svg>Busan · Haeundae</span>
+        </article>
+
+        <article class="next-card" data-axis="culture">
+          <div class="next-top">
+            <span class="axis-tag"><svg class="i i-sm"><use href="#i-calendar"/></svg>Culture &amp; Events</span>
+            <span class="soon">Coming soon</span>
+          </div>
+          <span class="next-date"><svg class="i i-sm"><use href="#i-calendar"/></svg>Tuesday 12 January 2027</span>
+          <h3 class="next-title">Busan Culture Calendar: Haeundae, Songdo and the Film City</h3>
+          <p class="next-teaser">What&rsquo;s on in Busan through the year. Dates are checked against official sources before publishing.</p>
+          <span class="next-place"><svg class="i"><use href="#i-pin"/></svg>Busan · Haeundae, Songdo and the Film City</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact" aria-label="Contact HunaStay">
+    <p class="eyebrow">HunaStay · Furnished rentals in Korea</p>
+    <h2>Five furnished homes, one week to twelve months</h2>
+    <p>Seoul Seorae Village · Busan Yeongdo, Haeundae and Songdo · Daegu Manchon-dong. Message us in English — no Korean phone number needed.</p>
+    <div class="contact-btns">
+      <a class="btn" href="https://wa.me/821042224442"><svg class="i i-sm"><use href="#i-msg"/></svg>WhatsApp +82 10-4222-4442</a>
+      <a class="btn ghost" href="https://hunastay.com/"><svg class="i i-sm"><use href="#i-ext"/></svg>hunastay.com — all homes &amp; rates</a>
+      <a class="btn ghost" href="/#inquiry"><svg class="i i-sm"><use href="#i-ext"/></svg>Inquiry form</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-note">
+      <svg class="i i-sm"><use href="#i-check"/></svg>
+      <span>Rates checked 20 December 2026. Subject to availability and confirmed in writing before payment. Exact addresses are shared after a booking is confirmed.</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://hunastay.com/">hunastay.com</a>
+      <a href="/">All homes</a>
+      <a href="/#inquiry">Inquiry</a>
+      <a href="https://wa.me/821042224442">WhatsApp +82 10-4222-4442</a>
+    </div>
+    <p class="foot-copy">HunaStay Blog · furnished short-term rentals in Seoul, Busan and Daegu · 7 nights to 12 months</p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "https://hunastay.com/blog/#blog",
+  "name": "HunaStay Blog",
+  "url": "https://hunastay.com/blog/",
+  "description": "Practical guides to furnished short-term rentals in Korea — Seoul (Seorae Village), Busan (Yeongdo, Haeundae, Songdo) and Daegu (Manchon-dong). Local eats and cafés, culture and events, neighbourhood living, and housing guides from HunaStay.",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://hunastay.com/#org",
+    "name": "HunaStay",
+    "url": "https://hunastay.com/"
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://hunastay.com/blog/short-term-rental-korea-guide/#article",
+      "headline": "How to Find a Furnished Short-Term Rental in Korea Without a Huge Deposit (2027 Guide)",
+      "url": "https://hunastay.com/blog/short-term-rental-korea-guide/",
+      "description": "A furnished short-term rental in Korea without a huge deposit: how dangi imdae, dalbang, wolse and jeonse work, and what to check before you pay.",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "image": "https://hunastay.com/img/yeongdo-2.jpg",
+      "articleSection": "Housing Guide",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://hunastay.com/#org",
+        "name": "HunaStay",
+        "url": "https://hunastay.com/"
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var AXES = ['all', 'local-eats', 'culture', 'neighborhood', 'housing-guide'];
+  var LABELS = {
+    'all': 'All',
+    'local-eats': 'Local Eats & Cafes',
+    'culture': 'Culture & Events',
+    'neighborhood': 'Neighborhood Living',
+    'housing-guide': 'Housing Guide'
+  };
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-axis]'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.post-card[data-axis], .next-card[data-axis]'));
+  var statusEl = document.getElementById('filter-status');
+  var emptyEl = document.getElementById('empty-pub');
+  var state = { axis: 'all' };
+
+  function matches(item) {
+    return state.axis === 'all' || item.getAttribute('data-axis') === state.axis;
+  }
+
+  function render() {
+    var pub = 0, next = 0;
+    items.forEach(function (item) {
+      var ok = matches(item);
+      item.hidden = !ok;
+      if (ok) {
+        if (item.classList.contains('post-card')) pub++;
+        if (item.classList.contains('next-card')) next++;
+      }
+    });
+    chips.forEach(function (chip) {
+      chip.setAttribute('aria-pressed', chip.getAttribute('data-axis') === state.axis ? 'true' : 'false');
+    });
+    var line = 'Showing <b>' + pub + '</b> published ' + (pub === 1 ? 'guide' : 'guides') +
+      ' · <b>' + next + '</b> coming next';
+    if (state.axis !== 'all') line += ' · ' + LABELS[state.axis];
+    statusEl.innerHTML = line;
+    if (emptyEl) emptyEl.classList.toggle('show', pub === 0 && state.axis !== 'all');
+  }
+
+  function syncHash() {
+    try {
+      var hash = state.axis === 'all' ? '' : '#' + state.axis;
+      var url = window.location.pathname + window.location.search + hash;
+      window.history.replaceState(null, '', url);
+    } catch (err) {}
+  }
+
+  function readHash() {
+    var h = (window.location.hash || '').replace('#', '').toLowerCase();
+    if (AXES.indexOf(h) !== -1) state.axis = h;
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var v = chip.getAttribute('data-axis');
+      if (AXES.indexOf(v) === -1) return;
+      state.axis = v;
+      render();
+      syncHash();
+    });
+  });
+
+  window.addEventListener('hashchange', function () {
+    state.axis = 'all';
+    readHash();
+    render();
+  });
+
+  readHash();
+  render();
+})();
+</script>
+
+</body>
+</html>
