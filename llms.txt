@@ -97,6 +97,7 @@ HunaStay is a base to live in Korea for one week to twelve months — for K-cult
 
 - [Direct & long-term inquiry](https://hunastay.com/#inquiry): direct contract with the owner. Send home, move-in date and length; reply within 24 hours by email or the inquiry form. For a long-term monthly lease or Jeonse, write "long-term lease" or "Jeonse" with your preferred home — deposit and terms are discussed on inquiry.
 - Enko listing pages (English): Yeongdo https://stay.enko.kr/en/house/30671c90-9fea-48a7-9fe3-93012b0d3672 · Haeundae https://stay.enko.kr/en/house/61434b2d-bb93-409d-a5eb-a5c2bea3a754 · Songdo https://stay.enko.kr/en/house/5a8127ca-6be9-4a99-8d7f-3cbefe84f5eb · Daegu https://stay.enko.kr/en/house/73d17e67-0920-49cd-a52a-e6b5b35ab91d · Seorae https://stay.enko.kr/en/house/d159ed1d-42aa-4111-9890-2587e1a04126
+- 33m2 (삼삼엠투) listing pages: Yeongdo https://web.33m2.co.kr/en/guest/room/1243 · Haeundae https://web.33m2.co.kr/en/guest/room/1980 · Songdo https://web.33m2.co.kr/en/guest/room/3571 · Daegu https://web.33m2.co.kr/en/guest/room/103389
 
 ## Machine-readable data
 
