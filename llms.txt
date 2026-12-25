@@ -52,6 +52,7 @@ Each home has its own page with photos, rates and terms, location, FAQ and struc
 - [How to Find a Furnished Short-Term Rental in Korea Without a Huge Deposit (2027 Guide)](https://hunastay.com/blog/short-term-rental-korea-guide/) — blog post 1 (23 December 2026 · Housing Guide): jeonse (전세), wolse (월세), dangi imdae (단기임대), dalbang (달방) and full option (풀옵션) in plain English; a low-deposit checklist; the five HunaStay homes compared; city tips for Seoul, Busan and Daegu; FAQ.
 - [A Slow Day in Seorae Village — HunaStay Journal, Issue 02](https://hunastay.com/blog/seorae-village-food-guide/) — blog post 2 (25 December 2026 · Local Eats & Cafes): five quiet stops around Seorae Village, Banpo-dong, in the order of the clock — Artisan Bakers (아티장베이커스, closed Mondays), Maillet (마얘, vanilla tart), Vollare (볼라레, wood-fired pizza, break 15:00–17:00), Odelduseu (오뗄두스, éclairs) and Montmartre Park (몽마르뜨공원) — hours checked 25 December 2026; FAQ. Editorial imagery is illustrative, not photographs of the venues.
 - [Korea First-Week Relocation Kit — 2027 Edition](https://hunastay.gumroad.com/l/korea-first-week-relocation-kit) — digital guide (paid, $12 USD, 16-page A4 English PDF, instant download on Gumroad; sold by Thewidekorea · HunaStay): before you land, phone & banking, ARC, rental words in plain English, Seoul · Busan · Daegu mini-guides, and a printable first-week checklist; fact-checked December 2026. Listed on the blog index under "Digital guide".
+- [Free 1-page checklist — your first week in Korea](https://hunastay.com/blog/free-first-week-checklist/) — free sample (page 16 of the Korea First-Week Relocation Kit, 2027 Edition): a printable first-week checklist PDF, no sign-up; the full 16-page kit is $12 on Gumroad and free for confirmed HunaStay guests.
 - Filter the blog by series: https://hunastay.com/blog/#housing-guide · #local-eats · #culture · #neighborhood
 - Blog posts are in English and published as they are approved; planned titles on the blog index are not yet live.
 
@@ -108,7 +109,7 @@ HunaStay is a base to live in Korea for one week to twelve months — for K-cult
 - [Availability JSON](https://hunastay.com/api/availability.json): manual public availability status per home (available / occupied / preparing, optional available-from date). Not real-time — confirm in writing.
 - [MCP server](https://mcp.hunastay.com/mcp): read-only Model Context Protocol endpoint (Streamable HTTP, no authentication) — tools: list_properties, get_property, estimate_rental_rate, get_rates, search_faq, get_booking_link. Service card: https://mcp.hunastay.com/
 - [OpenAPI description](https://hunastay.com/openapi.json)
-- [Sitemap](https://hunastay.com/sitemap.xml): the home page, the Japanese summary page (/ja/), the five home pages (/yeongdo/, /haeundae/, /songdo/, /daegu/, /seorae/) and the blog (/blog/, /blog/seorae-village-food-guide/, /blog/short-term-rental-korea-guide/).
+- [Sitemap](https://hunastay.com/sitemap.xml): the home page, the Japanese summary page (/ja/), the five home pages (/yeongdo/, /haeundae/, /songdo/, /daegu/, /seorae/) and the blog (/blog/, /blog/seorae-village-food-guide/, /blog/short-term-rental-korea-guide/, /blog/free-first-week-checklist/).
 
 ## Optional
 
