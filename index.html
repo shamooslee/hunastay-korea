@@ -148,15 +148,29 @@
     .filter-label{min-width:0;width:100%}
   }
 </style>
+
+<style>
+.clean-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:26px 0 8px}
+.clean-card{background:#fff;border:1px solid #e6e2d8;border-radius:18px;overflow:hidden}
+.clean-card img{width:100%;height:190px;object-fit:cover;display:block}
+.clean-card .b{padding:16px 18px 18px}
+.clean-card h3{margin:2px 0 4px;font-size:18px}
+.clean-loc{color:var(--sea,#0e6e6e);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.clean-price{font-weight:800;font-size:16.5px;margin-top:8px}
+.clean-note{color:#5a6b73;font-size:14px}
+details.more{margin:18px 0;border:1px solid #e6e2d8;border-radius:14px;background:#fff}
+details.more>summary{cursor:pointer;padding:16px 20px;font-weight:800;font-size:17px;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary:after{content:" +";color:var(--sea,#0e6e6e)}
+details.more[open]>summary:after{content:" –"}
+</style>
 </head>
 <body>
 
 <nav class="topnav" aria-label="On this page">
-  <a href="#rentals">Rental homes</a>
-  <a href="#rates">Rates &amp; terms</a>
-  <a href="#how">How it works</a>
-  <a href="#kculture">K-culture &amp; long-term</a>
-  <a href="#homestay">Homestay program</a>
+  <a href="#homes">Homes</a>
+  <a href="#homestay">Homestay</a>
+  <a href="#kimbap-class">Kimbap class</a>
   <a href="#inquiry">Inquiry</a>
   <a href="#faq">FAQ</a>
   <a href="/blog/">Blog</a>
@@ -165,50 +179,32 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">HunaStay · Furnished homes in Busan, Daegu &amp; Seoul · 단기임대 · 한달살기 · 전세 · 월세 · 매매</p>
-    <h1>Rent a week, a semester or a year.<br>Furnished, sea-facing, ready when you land.<span lang="ko" style="display:block;font-size:19px;font-weight:600;letter-spacing:-.01em;margin-top:14px;color:var(--sea)">한국 단기임대 · 한달살기 · 전세 · 월세 · 매매 — 서울 서래마을 · 부산 영도·해운대·송도 · 대구 만촌동</span></h1>
-    <p class="lede">
-      Four furnished homes in Busan and Daegu, plus a share house in Seorae Village, Seoul —
-      from one week up to twelve months: an ocean-view two-bedroom in Yeongdo, studios in front
-      of Haeundae and Songdo beaches, a private room at Manchon Station in Daegu, and a private
-      room in a three-room share flat in Seoul. Bring a suitcase; everything else is already there.
-    </p>
-    <p class="lede" lang="ko" style="font-size:15.5px;margin:-10px 0 20px">
-      서울 서래마을·반포, 부산 영도·해운대·송도, 대구 만촌동의 가구 완비 임대 5곳 —
-      단기임대·한달살기(달방)부터 전세·월세·매매까지, 임대인 직거래 또는 공인중개사를 통한 계약 모두 가능합니다.
-      K-컬처·한류(K-팝·K-드라마·K-뷰티·K-푸드), 한국어 어학당, 교환학생·워킹홀리데이 장기체류의 거점.
-    </p>
-    <p class="lede" style="font-size:15px;margin:-8px 0 20px">
-      <b>Two separate programs:</b> ① <a href="#rentals">Furnished Short-Term Rentals</a> (five homes, 7 nights to 12 months)
-      and ② an <a href="#homestay">International Student Homestay</a> with a Korean host family in Daegu and Seoul —
-      a family homestay, not a rental.
-    </p>
-    <div class="hero-facts">
-      <span><b>Term</b> · 7 nights to 12 months, renewable by agreement</span>
-      <span><b>Long-term</b> · monthly lease &amp; Jeonse, direct with the owner or via a licensed real estate agent</span>
-      <span><b>No nightly rentals</b></span>
-      <span><b>Rent from</b> · ₩450,000 / month (rent + utilities)</span>
-      <span><b>Cleaning</b> · from ₩30,000</span>
-      <span><b>Deposit</b> · from ₩300,000</span>
-      <span><b>Move-in</b> · self move-in</span>
-      <span><b>Deal types</b> · 단기임대 · 한달살기 · 전세 · 월세 · 매매</span>
-      <span><b>Languages</b> · English, Korean</span>
-      <span><b>Inquiry</b> · inquiry form or email — no Korean phone number needed</span>
-    </div>
-    <p class="hero-cta"><a class="btn" href="#inquiry">Direct &amp; long-term inquiry</a><a class="btn ghost" href="#rates">Rates &amp; terms at a glance</a></p>
-    <p class="note" style="margin:18px 0 0">
-      <b>단기임대 · 한달살기 · 전세 · 월세 · 매매 — all five homes, direct with the owner or through a licensed real estate agent.</b>
-      All five homes rent from 7 nights up to 12 months, and are also offered on a long-term monthly
-      lease (월세), Jeonse (전세, lump-sum deposit lease) or for sale (매매). Both direct lease with the owner (임대인 직거래) and
-      lease through a licensed real estate agent are available. Lease deposit and terms — and sale prices — are discussed on inquiry.
-      Fully furnished (풀옵션); low deposit from ₩300,000 at Yeongdo and none on Enko for the other four homes.<br>
-      <span lang="ko">다섯 곳 모두 단기임대(7박~12개월)·한달살기뿐만 아니라 전세·월세·매매도 가능합니다. 임대인 직거래 또는 공인중개사를 통한 계약 모두 가능합니다. 보증금·계약 조건은 문의 시 별도 협의합니다.</span>
-    </p>
+    <p class="eyebrow">HunaStay · Seoul · Busan · Daegu</p>
+    <h1>Live in Korea,<br>from a week to a year.</h1>
+    <p class="lede">Five furnished homes. No two-year lease, no key money, English support — bring a suitcase, everything else is already there.</p>
+    <p class="lede" lang="ko" style="font-size:15.5px">서울 서래마을 · 부산 영도·해운대·송도 · 대구 만촌동 — 가구 완비 단기임대·한달살기, 전세·월세·매매 문의 가능</p>
+    <p class="hero-cta"><a class="btn" href="#homes">See the homes</a><a class="btn ghost" href="#inquiry">Ask a question</a></p>
   </div>
 </header>
 
 <main>
 
+<section id="homes">
+  <div class="wrap">
+    <h2>Our homes</h2>
+    <p class="sub">7 nights to 12 months · fully furnished · self move-in · no Korean phone number needed to ask</p>
+    <div class="clean-grid">
+      <div class="clean-card"><img src="/img/yeongdo-2.jpg" alt="Yeongdo ocean-view home"><div class="b"><div class="clean-loc">Busan · Yeongdo</div><h3>Ocean-view 2BR, 17F</h3><div class="clean-price">₩2,000,000 / month</div><div class="clean-note">or ₩700,000 / week · up to 4 people</div></div></div>
+      <div class="clean-card"><img src="/img/haeundae-1.jpg" alt="Haeundae oceanfront studio"><div class="b"><div class="clean-loc">Busan · Haeundae</div><h3>Oceanfront studio</h3><div class="clean-price">₩2,000,000 / month</div><div class="clean-note">Year-end: 30 nights ₩1,980,000 · 7 nights ₩512,000</div></div></div>
+      <div class="clean-card"><img src="/img/songdo-1.jpg" alt="Songdo beach studio"><div class="b"><div class="clean-loc">Busan · Songdo</div><h3>Beach studio</h3><div class="clean-price">₩600,000 / month</div><div class="clean-note">+ ₩150,000 utilities</div></div></div>
+      <div class="clean-card"><img src="/img/seorae-1.jpg" alt="Seorae Village share house room"><div class="b"><div class="clean-loc">Seoul · Seorae Village</div><h3>Private room, share house</h3><div class="clean-price">₩800,000 / month</div><div class="clean-note">+ ₩100,000 utilities · RC documents possible</div></div></div>
+      <div class="clean-card"><img src="/img/daegu-1.jpg" alt="Daegu Manchon private room"><div class="b"><div class="clean-loc">Daegu · Manchon</div><h3>Private room, own kitchen &amp; bath</h3><div class="clean-price">from ₩350,000 / month</div><div class="clean-note">+ ₩100,000 utilities</div></div></div>
+      <div class="clean-card"><div class="b" style="padding-top:30px"><div class="clean-loc">Good to know</div><h3>Long-term too</h3><p class="clean-note">Monthly lease (월세), Jeonse (전세) and sale (매매) on inquiry — direct with the owner or through a licensed agent.</p><p><a class="btn" href="#inquiry">Inquire</a></p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><details class="more"><summary>All homes in detail — photos, terms, deal types</summary>
 <section id="rentals">
   <div class="wrap">
     <h2>Our homes</h2>
@@ -491,7 +487,9 @@
     </p>
   </div>
 </section>
+</details></div>
 
+<div class="wrap"><details class="more"><summary>Rates &amp; terms at a glance</summary>
 <section id="rates">
   <div class="wrap">
     <h2>Rates &amp; terms at a glance</h2>
@@ -580,7 +578,9 @@
     </p>
   </div>
 </section>
+</details></div>
 
+<div class="wrap"><details class="more"><summary>How renting with us works</summary>
 <section id="how">
   <div class="wrap">
     <h2>How renting with us works</h2>
@@ -613,7 +613,9 @@
     </div>
   </div>
 </section>
+</details></div>
 
+<div class="wrap"><details class="more"><summary>K-culture and long-term living in Korea</summary>
 <section id="kculture">
   <div class="wrap">
     <p class="eyebrow">K-culture &amp; long-term living · K-컬처·장기체류</p>
@@ -657,7 +659,9 @@
     </p>
   </div>
 </section>
+</details></div>
 
+<div class="wrap"><details class="more"><summary>International Homestay Program — live with a Korean host family</summary>
 <section id="homestay">
   <div class="wrap">
     <p class="eyebrow">Program 2 · Separate from the rental homes</p>
@@ -705,6 +709,7 @@
     </div>
   </div>
 </section>
+</details></div>
 
 <section id="kimbap-class">
   <div class="wrap">
