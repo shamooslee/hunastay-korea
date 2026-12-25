@@ -50,6 +50,7 @@ Each home has its own page with photos, rates and terms, location, FAQ and struc
   - Neighborhood Living — walks, parks, beaches and everyday errands
   - Housing Guide — short-term rentals, deposits, ARC address registration, language school (어학당) and working holiday housing
 - [How to Find a Furnished Short-Term Rental in Korea Without a Huge Deposit (2027 Guide)](https://hunastay.com/blog/short-term-rental-korea-guide/) — blog post 1 (23 December 2026 · Housing Guide): jeonse (전세), wolse (월세), dangi imdae (단기임대), dalbang (달방) and full option (풀옵션) in plain English; a low-deposit checklist; the five HunaStay homes compared; city tips for Seoul, Busan and Daegu; FAQ.
+- [A Slow Day in Seorae Village — HunaStay Journal, Issue 02](https://hunastay.com/blog/seorae-village-food-guide/) — blog post 2 (25 December 2026 · Local Eats & Cafes): five quiet stops around Seorae Village, Banpo-dong, in the order of the clock — Artisan Bakers (아티장베이커스, closed Mondays), Maillet (마얘, vanilla tart), Vollare (볼라레, wood-fired pizza, break 15:00–17:00), Odelduseu (오뗄두스, éclairs) and Montmartre Park (몽마르뜨공원) — hours checked 25 December 2026; FAQ. Editorial imagery is illustrative, not photographs of the venues.
 - Filter the blog by series: https://hunastay.com/blog/#housing-guide · #local-eats · #culture · #neighborhood
 - Blog posts are in English and published as they are approved; planned titles on the blog index are not yet live.
 
@@ -106,7 +107,7 @@ HunaStay is a base to live in Korea for one week to twelve months — for K-cult
 - [Availability JSON](https://hunastay.com/api/availability.json): manual public availability status per home (available / occupied / preparing, optional available-from date). Not real-time — confirm in writing.
 - [MCP server](https://mcp.hunastay.com/mcp): read-only Model Context Protocol endpoint (Streamable HTTP, no authentication) — tools: list_properties, get_property, estimate_rental_rate, get_rates, search_faq, get_booking_link. Service card: https://mcp.hunastay.com/
 - [OpenAPI description](https://hunastay.com/openapi.json)
-- [Sitemap](https://hunastay.com/sitemap.xml): the home page, the Japanese summary page (/ja/), the five home pages (/yeongdo/, /haeundae/, /songdo/, /daegu/, /seorae/) and the blog (/blog/, /blog/short-term-rental-korea-guide/).
+- [Sitemap](https://hunastay.com/sitemap.xml): the home page, the Japanese summary page (/ja/), the five home pages (/yeongdo/, /haeundae/, /songdo/, /daegu/, /seorae/) and the blog (/blog/, /blog/seorae-village-food-guide/, /blog/short-term-rental-korea-guide/).
 
 ## Optional
 
