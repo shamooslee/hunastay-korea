@@ -148,6 +148,18 @@
     .filter-label{min-width:0;width:100%}
   }
 </style>
+<style id="ux-floor">
+/* SHAMOOS 디자인 원칙 v1.1 사용성 하한: 터치 44px, 글자 14px (2026-12-27) */
+nav.topnav a{display:inline-flex;align-items:center;min-height:44px;padding-left:6px;padding-right:6px;font-size:14px}
+.chip{min-height:44px}
+select,input[type=text],input[type=email],textarea{min-height:48px;font-size:16px}
+small,.where,.eyebrow,.rate-note,.rate-note a,.crumbs,.crumbs a,.filter-label,.chip .ko,.hostname,.alt-mail,.alt small,.price small,td small,th .where{font-size:14px !important}
+nav.topnav a{min-width:44px;justify-content:center;flex-shrink:0}
+.desc a,.lede a,th a,dd a,.note a{padding-top:12px;padding-bottom:12px}
+@media (max-width:639px){nav.topnav{flex-wrap:nowrap !important;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav.topnav::-webkit-scrollbar{display:none}}
+.eyebrow{letter-spacing:.08em !important}
+footer p,footer a,.wrap > p,p a{font-size:max(14px,1em) !important}
+</style>
 </head>
 <body>
 
