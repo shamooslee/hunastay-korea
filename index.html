@@ -780,6 +780,15 @@ details.more[open]>summary:after{content:" –"}
           </div>
         </div>
         <div class="field">
+          <label for="inq-lease">Rental type / 계약 형태</label>
+          <select id="inq-lease" name="lease">
+            <option value="Short-term (7 nights to 12 months)" selected>Short-term — 7 nights to 12 months (단기임대)</option>
+            <option value="Long-term monthly lease (월세)">Long-term monthly lease (장기 월세)</option>
+            <option value="Jeonse (전세)">Jeonse — lump-sum deposit lease (전세)</option>
+            <option value="Not sure yet">Not sure yet (미정)</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="inq-message">Message / Questions</label>
           <textarea id="inq-message" name="message" placeholder="Visa, ARC, number of residents, parking, or anything else you would like to ask."></textarea>
         </div>
@@ -1287,6 +1296,8 @@ details.more[open]>summary:after{content:" –"}
     data.append(ENTRY.home, form.elements['home'].value);
     data.append(ENTRY.dates, form.elements['dates'].value.trim());
     var msg = form.elements['message'].value.trim();
+    var lease = form.elements['lease'] ? form.elements['lease'].value : '';
+    if (lease) msg = '[Rental type: ' + lease + ']' + (msg ? ' ' + msg : '');
     if (msg) data.append(ENTRY.message, msg);
     data.append(ENTRY.consent, form.elements['consent'].value);
 
@@ -1420,5 +1431,23 @@ details.more[open]>summary:after{content:" –"}
 })();
 </script>
 
+<script>
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var home = params.get('home');
+    var lease = (params.get('lease') || '').toLowerCase();
+    var homeSel = document.getElementById('inq-home');
+    var leaseSel = document.getElementById('inq-lease');
+    if (home && homeSel) {
+      for (var i = 0; i < homeSel.options.length; i++) {
+        if (homeSel.options[i].value === home) { homeSel.selectedIndex = i; break; }
+      }
+    }
+    var MAP = { 'jeonse': 'Jeonse (전세)', 'monthly': 'Long-term monthly lease (월세)', 'short': 'Short-term (7 nights to 12 months)' };
+    if (leaseSel && MAP[lease]) leaseSel.value = MAP[lease];
+  } catch (err) {}
+})();
+</script>
 </body>
 </html>
