@@ -325,7 +325,9 @@
           {
             "stayMonths": "1",
             "rent": 1500000,
-            "utilities": 200000
+            "utilities": 200000,
+            "utilitiesPeakSeason": 280000,
+            "peakSeason": "Jun-Sep, Dec-Feb"
           }
         ],
         "deposit": "None on Enko; long terms: ask us",
