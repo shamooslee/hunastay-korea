@@ -316,62 +316,22 @@
       },
       "rates": {
         "weekly": {
-          "rent": 466667,
+          "rent": 350000,
           "utilities": 46667,
-          "note": "7 nights, date-based quote (4-11 Jan 2027)",
+          "note": "7 nights, pro-rated from the 30-night rent (rent ÷ 30 × 7)",
           "currency": "KRW"
         },
         "monthly": [
           {
             "stayMonths": "1",
-            "rent": 2000000,
+            "rent": 1500000,
             "utilities": 200000
           }
         ],
         "deposit": "None on Enko; long terms: ask us",
         "cleaningFee": 50000,
         "cleaningTiming": "once, at move-out",
-        "promotion": {
-          "name": "Year-end move-in offer",
-          "moveInFrom": "2026-12-21",
-          "moveInTo": "2027-01-11",
-          "discount": "10% off the monthly rent",
-          "thirtyNightsDirect": {
-            "rent": 1780000,
-            "utilities": 200000,
-            "rentPlusUtilities": 1980000,
-            "cleaningFee": 50000,
-            "total": 2030000,
-            "limitedTo": "one booking"
-          },
-          "sevenTo29NightsDirect": {
-            "discount": "10% off, pro-rated from the 30-night rent",
-            "sevenNightsRentPlusUtilities": 462000,
-            "sevenNightsCleaningFee": 50000,
-            "sevenNightsTotal": 512000
-          },
-          "enko": {
-            "note": "Reduced rent (KRW 1,780,000) applied on the Enko listing on 2026-12-20; regular rent KRW 2,000,000 resumes after the offer period.",
-            "thirtyNights": {
-              "period": "2026-12-21..2027-01-20",
-              "rent": 1780000,
-              "utilities": 200000,
-              "enkoServiceFee": 203000,
-              "cleaningFee": 50000,
-              "total": 2233000,
-              "checkedOn": "2026-12-20"
-            },
-            "sevenNights": {
-              "period": "2026-12-21..2026-12-28",
-              "rent": 415334,
-              "utilities": 46667,
-              "enkoServiceFee": 51200,
-              "cleaningFee": 50000,
-              "total": 563201,
-              "checkedOn": "2026-12-20"
-            }
-          }
-        }
+        "rateEffectiveFrom": "2026-12-27"
       },
       "description": "A furnished 45 m² studio in a premium condominium directly in front of Haeundae beach. The building has a swimming pool, a golf practice range and a terrace, with free parking. Bed, kitchen, washing machine and air conditioning are ready; the beach, cafés and Haeundae Station are a walk away.",
       "image": "https://hunastay.com/img/haeundae-1.jpg",
