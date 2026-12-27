@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T07:22:30+09:00",
-  "statusCheckedAt": "2026-12-20",
+  "generatedAt": "2026-12-28T00:19:42+09:00",
+  "statusCheckedAt": "2026-12-27",
   "source": "operator-status-board (manual, not real-time)",
   "sourceNote": "Public availability status is maintained manually by the HunaStay operator in Notion ('HunaStay 매물 데이터베이스' → 모집상태 / 사이트노출) and published as a static snapshot. It is NOT real-time and does not guarantee that a home is free. Confirm availability, move-in date and total price in writing via https://hunastay.com/#inquiry before paying.",
   "availableFromNote": "Move-in date (availableFrom) is null where no date is published; ask the operator.",
@@ -13,31 +13,57 @@
     "unlisted": "Not shown on the website (Notion 사이트노출 unchecked).",
     "unknown": "Status not set in Notion."
   },
+  "occupancyNote": "Occupancy is a second, separate axis from status (the operator's 모집상태). It is read from the operator's Notion 'HunaStay 매물 데이터베이스' → 운영상태 and published only as one of the public labels below. '입주 중' (occupied_long_term) means a long-term tenant is in residence — not open for new rentals. '공실' (vacant) means no tenant in residence; a long-term tenant is wanted and short-term rental is also possible. '단기 운영' (short_term) means the home is operated for short-term rentals. This is a manual snapshot, not real-time. No unit numbers, tenant details, contract dates, deposits or rents are exported here.",
+  "occupancyCheckedAt": "2026-12-27",
+  "occupancyLegend": {
+    "vacant": "공실 — no tenant in residence; long-term tenant wanted, short-term rental also possible (Notion 운영상태 = 공실-장기 구하는 중(단기 병행)).",
+    "occupied_long_term": "입주 중 — a long-term tenant is in residence; not open for new rentals (Notion 운영상태 = 장기 임대 중).",
+    "lease_signed_awaiting_move_in": "입주 대기 — long-term lease signed, move-in pending (Notion 운영상태 = 장기 계약 완료-입주 대기).",
+    "short_term": "단기 운영 — operated for short-term rentals (Notion 운영상태 = 단기 운영).",
+    "preparing": "준비중 — being prepared (Notion 운영상태 = 준비중).",
+    "not_operating": "운영 안 함 — not operated (Notion 운영상태 = 운영 안 함).",
+    "unknown": "확인 필요 — occupancy not set in Notion."
+  },
   "homes": {
     "yeongdo-oceanview-2br": {
       "status": "available",
+      "occupancy": "vacant",
+      "occupancyKo": "공실",
       "availableFrom": null,
-      "lastUpdated": "2026-07-11"
+      "lastUpdated": "2026-12-27",
+      "lastOccupancyUpdated": "2026-12-27"
     },
     "haeundae-oceanfront-studio": {
       "status": "available",
+      "occupancy": "vacant",
+      "occupancyKo": "공실",
       "availableFrom": null,
-      "lastUpdated": "2026-12-20"
+      "lastUpdated": "2026-12-27",
+      "lastOccupancyUpdated": "2026-12-27"
     },
     "songdo-beach-studio": {
       "status": "available",
+      "occupancy": "vacant",
+      "occupancyKo": "공실",
       "availableFrom": null,
-      "lastUpdated": "2026-07-11"
+      "lastUpdated": "2026-12-27",
+      "lastOccupancyUpdated": "2026-12-27"
     },
     "manchon-sunset-house": {
       "status": "available",
+      "occupancy": "vacant",
+      "occupancyKo": "공실",
       "availableFrom": null,
-      "lastUpdated": "2026-07-11"
+      "lastUpdated": "2026-12-27",
+      "lastOccupancyUpdated": "2026-12-27"
     },
     "seoul-seorae-share-house": {
       "status": "available",
+      "occupancy": "short_term",
+      "occupancyKo": "단기 운영",
       "availableFrom": null,
-      "lastUpdated": "2026-07-11"
+      "lastUpdated": "2026-12-27",
+      "lastOccupancyUpdated": "2026-12-27"
     }
   }
 }

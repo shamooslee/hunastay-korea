@@ -70,6 +70,37 @@ STATUS_LEGEND = {
 
 STATUS_KO = {"available": "모집중", "occupied": "마감", "preparing": "준비중", "unlisted": "비노출", "unknown": "미설정"}
 
+# Occupancy (운영상태) — a second, separate public axis from 모집상태.
+# Maps the Notion 운영상태 option to a code + Korean label that is shown to visitors.
+# '입주 중' (occupied_long_term) means a long-term tenant is in residence.
+OCCUPANCY_MAP = {
+    "공실-장기 구하는 중(단기 병행)": ("vacant", "공실"),
+    "장기 임대 중": ("occupied_long_term", "입주 중"),
+    "장기 계약 완료-입주 대기": ("lease_signed_awaiting_move_in", "입주 대기"),
+    "단기 운영": ("short_term", "단기 운영"),
+    "준비중": ("preparing", "준비중"),
+    "운영 안 함": ("not_operating", "운영 안 함"),
+}
+
+OCCUPANCY_LEGEND = {
+    "vacant": "공실 — no tenant in residence; long-term tenant wanted, short-term rental also possible (Notion 운영상태 = 공실-장기 구하는 중(단기 병행)).",
+    "occupied_long_term": "입주 중 — a long-term tenant is in residence; not open for new rentals (Notion 운영상태 = 장기 임대 중).",
+    "lease_signed_awaiting_move_in": "입주 대기 — long-term lease signed, move-in pending (Notion 운영상태 = 장기 계약 완료-입주 대기).",
+    "short_term": "단기 운영 — operated for short-term rentals (Notion 운영상태 = 단기 운영).",
+    "preparing": "준비중 — being prepared (Notion 운영상태 = 준비중).",
+    "not_operating": "운영 안 함 — not operated (Notion 운영상태 = 운영 안 함).",
+    "unknown": "확인 필요 — occupancy not set in Notion.",
+}
+
+OCCUPANCY_NOTE = (
+    "Occupancy is a second, separate axis from status (the operator's 모집상태). It is read from the operator's "
+    "Notion 'HunaStay 매물 데이터베이스' → 운영상태 and published only as one of the public labels below. "
+    "'입주 중' (occupied_long_term) means a long-term tenant is in residence — not open for new rentals. "
+    "'공실' (vacant) means no tenant in residence; a long-term tenant is wanted and short-term rental is also possible. "
+    "'단기 운영' (short_term) means the home is operated for short-term rentals. This is a manual snapshot, "
+    "not real-time. No unit numbers, tenant details, contract dates, deposits or rents are exported here."
+)
+
 
 def run_notion_query() -> dict:
     """Run the Pickle notion CLI and parse its JSON envelope."""
@@ -97,6 +128,7 @@ def extract_public_row(row: dict) -> dict:
         "notion_slug": (p.get("슬러그") or "").strip(),
         "enko_url": (p.get("엔코스테이 링크") or "").strip(),
         "recruit_status": p.get("모집상태") or "",
+        "operating_status": (p.get("운영상태") or "").strip(),
         "site_exposed": p.get("사이트노출") is True,
         "last_edited_time": row.get("last_edited_time") or "",
         "available_from_raw": None,
@@ -141,9 +173,14 @@ def map_status(row: dict) -> str:
     return "unknown"
 
 
+def map_occupancy(row: dict) -> tuple[str, str]:
+    """Notion 운영상태 -> (occupancy code, Korean label). Unset/unknown -> ('unknown', '확인 필요')."""
+    return OCCUPANCY_MAP.get((row.get("operating_status") or "").strip(), ("unknown", "확인 필요"))
+
+
 def build_snapshot(rows: list[dict], now: dt.datetime | None = None) -> dict:
     now = now or dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
-    homes: dict[str, dict] = {s: {"status": "unknown", "availableFrom": None, "lastUpdated": None} for s in SLUGS}
+    homes: dict[str, dict] = {s: {"status": "unknown", "occupancy": "unknown", "occupancyKo": "확인 필요", "availableFrom": None, "lastUpdated": None, "lastOccupancyUpdated": None} for s in SLUGS}
     max_edit = ""
     seen = set()
     for raw in rows:
@@ -156,10 +193,14 @@ def build_snapshot(rows: list[dict], now: dt.datetime | None = None) -> dict:
             print(f"  ! duplicate Notion row for {slug} skipped", file=sys.stderr)
             continue
         seen.add(slug)
+        occ_code, occ_ko = map_occupancy(row)
         homes[slug] = {
             "status": map_status(row),
+            "occupancy": occ_code,
+            "occupancyKo": occ_ko,
             "availableFrom": normalize_date(row.get("available_from_raw")),
             "lastUpdated": (row.get("last_edited_time") or "")[:10] or None,
+            "lastOccupancyUpdated": (row.get("last_edited_time") or "")[:10] or None,
         }
         if row.get("last_edited_time", "") > max_edit:
             max_edit = row["last_edited_time"]
@@ -181,6 +222,9 @@ def build_snapshot(rows: list[dict], now: dt.datetime | None = None) -> dict:
             "Deposits, rents, tenants, contracts, debt, unit numbers and every other field are never exported."
         ),
         "statusLegend": STATUS_LEGEND,
+        "occupancyNote": OCCUPANCY_NOTE,
+        "occupancyCheckedAt": max_edit[:10] if max_edit else None,
+        "occupancyLegend": OCCUPANCY_LEGEND,
         "homes": homes,
     }
 
@@ -252,7 +296,7 @@ def main() -> int:
     if not args.quiet:
         print(f"Notion board: {NOTION_DB_NAME} ({len(rows)} rows) | statusCheckedAt={snapshot['statusCheckedAt']} | generatedAt={snapshot['generatedAt']}")
         for slug, h in snapshot["homes"].items():
-            print(f"  {slug:28s} {h['status']:9s} ({STATUS_KO.get(h['status'], '?')})  availableFrom={h['availableFrom']}  lastUpdated={h['lastUpdated']}")
+            print(f"  {slug:28s} {h['status']:9s} ({STATUS_KO.get(h['status'], '?')})  occupancy={h['occupancy']} ({h['occupancyKo']})  availableFrom={h['availableFrom']}  lastUpdated={h['lastUpdated']}")
 
     if args.out:
         write_local(args.out, snapshot)
