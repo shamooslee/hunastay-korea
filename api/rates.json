@@ -11,6 +11,10 @@
   "leaseOptionsNote": "Short-term rental (7 nights–12 months), long-term monthly lease, and Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Lease deposit and terms are discussed on inquiry.",
   "jeonseOptionsCheckedAt": "2026-12-23",
   "jeonseOptionsNote": "Jeonse (lump-sum deposit lease) terms are published for Daegu Manchon Sunset House only: ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee · 2 two-room units — direct with owner or via licensed real estate agent. For the other four homes, lease deposit and terms are discussed on inquiry.",
+  "occupancyCheckedAt": "2026-12-27",
+  "occupancyNote": "Per-home occupancy (운영상태) from the operator's Notion 'HunaStay 매물 데이터베이스' (recorded 2026-12-27) is in api/listings.json → occupancy / longTermLease. '공실' (vacant) = no tenant in residence; '입주 중' (occupied_long_term) = a long-term tenant is in residence; '단기 운영' (short_term) = operated for short-term rentals.",
+  "longTermLeasePricesCheckedAt": "2026-12-27",
+  "longTermLeasePricesNote": "Long-term (장기) Jeonse / monthly-lease prices from Notion are blank for all five homes → published as null ('확인 필요') in api/listings.json → longTermLease. The published Jeonse term for Daegu Manchon Sunset House (₩90,000,000 deposit, negotiable / ₩50,000 monthly maintenance fee · 2 two-room units) is unchanged (checked 2026-12-23).",
   "notes": [
     "All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease). Both direct lease with the owner and lease through a licensed real estate agent are available. Lease deposit and terms are discussed on inquiry. Daegu Manchon Sunset House: Jeonse ₩90,000,000 deposit (deposit negotiable) / ₩50,000 monthly maintenance fee, 2 two-room units.",
     "Yeongdo has a set weekly rate. For the other four homes, terms shorter than 30 nights are pro-rated from the 30-night rent (rent / 30 * 7); the 7-night figures are quotes for 4-11 January 2027 (Songdo: 1-8 February 2027) and change with the dates.",
@@ -59,6 +63,8 @@
       "cleaningFee": 100000,
       "minimumTermNights": 7,
       "longTermLeaseAvailable": true,
+      "occupancy": "vacant",
+      "occupancyKo": "공실",
       "longStayDiscount": "6-12 months at KRW 1,700,000/month; Enko long-term 60+ nights 3 free, 90+ 6, 120+ 12, 180+ 18, 365+ 25"
     },
     {
@@ -83,6 +89,8 @@
       "cleaningFee": 50000,
       "minimumTermNights": 7,
       "longTermLeaseAvailable": true,
+      "occupancy": "vacant",
+      "occupancyKo": "공실",
       "longStayDiscount": null,
       "rateEffectiveFrom": "2026-12-27"
     },
@@ -107,6 +115,8 @@
       "cleaningFee": 50000,
       "minimumTermNights": 7,
       "longTermLeaseAvailable": true,
+      "occupancy": "vacant",
+      "occupancyKo": "공실",
       "longStayDiscount": "Enko long-term 60+ nights 3 free, 90+ 6, 120+ 12, 180+ 15, 365+ 25"
     },
     {
@@ -141,6 +151,8 @@
       "cleaningFee": 30000,
       "minimumTermNights": 7,
       "longTermLeaseAvailable": true,
+      "occupancy": "vacant",
+      "occupancyKo": "공실",
       "jeonse": {
         "available": true,
         "units": 2,
@@ -175,6 +187,8 @@
       "cleaningFee": 50000,
       "minimumTermNights": 7,
       "longTermLeaseAvailable": true,
+      "occupancy": "short_term",
+      "occupancyKo": "단기 운영",
       "longStayDiscount": "Enko long-term 60+ nights 6 free, 90+ 9, 120+ 15, 180+ 24, 365+ 60"
     }
   ]
