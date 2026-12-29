@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T09:32:23+09:00",
+  "generatedAt": "2026-12-29T13:00:00+09:00",
   "ratesCheckedAt": "2026-12-20",
   "leaseOptionsCheckedAt": "2026-12-23",
   "source": "https://hunastay.com/",
@@ -718,5 +718,128 @@
       "residenceDocumentsNote": "RC residence verification can be prepared for foreign residents — ask before booking. For ARC address registration, confirm in writing on inquiry."
     }
   ],
-  "disclaimer": "Prices are in KRW, per the owner's published rates checked 2026-12-19, subject to availability and confirmed in writing before payment. Weekly figures for homes other than Yeongdo are date-based quotes. Direct-contract terms (deposit, availability) are confirmed by inquiry. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; lease deposit and terms are discussed on inquiry (Daegu Manchon Sunset House: Jeonse ₩90,000,000 deposit, deposit negotiable / ₩50,000 monthly maintenance fee, 2 two-room units). Availability is not real-time in this file — check the Enko page or send an inquiry."
+  "disclaimer": "Prices are in KRW, per the owner's published rates checked 2026-12-19, subject to availability and confirmed in writing before payment. Weekly figures for homes other than Yeongdo are date-based quotes. Direct-contract terms (deposit, availability) are confirmed by inquiry. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; lease deposit and terms are discussed on inquiry (Daegu Manchon Sunset House: Jeonse ₩90,000,000 deposit, deposit negotiable / ₩50,000 monthly maintenance fee, 2 two-room units). Availability is not real-time in this file — check the Enko page or send an inquiry.",
+  "currentlyLeasedNote": "Six more HunaStay homes are currently leased long-term and cannot be booked (fully booked). Weekly prices are shown for reference. Ask through the inquiry form to hear when one opens.",
+  "currentlyLeased": [
+    {
+      "slug": "yeouido-morning",
+      "name": "Yeouido Morning Studio",
+      "nameKo": "여의도의아침",
+      "city": "Seoul",
+      "area": "Singil, Yeongdeungpo",
+      "status": "leased",
+      "bookable": false,
+      "url": "https://hunastay.com/#yeouido-morning",
+      "image": "https://hunastay.com/img/leased-yeouido-morning.jpg",
+      "rates": {
+        "weekly": {
+          "rent": 216000,
+          "currency": "KRW",
+          "note": "reference price; not bookable while leased"
+        }
+      },
+      "description": "A quiet studio apartment right by Singil Station (Line 5), a 10-minute walk to Yeouido. A coin laundry and restaurants on the ground floor make daily life easy.",
+      "descriptionKo": "신길역(5호선) 바로 앞, 여의도까지 걸어서 10분 거리의 조용한 원룸형 아파트. 건물 1층에 코인세탁소와 음식점이 있어 생활이 편합니다."
+    },
+    {
+      "slug": "daegu-manchon-205",
+      "name": "Manchon Sunrise 205",
+      "nameKo": "만촌 해뜨는집 205호",
+      "city": "Daegu",
+      "area": "Manchon",
+      "status": "leased",
+      "bookable": false,
+      "url": "https://hunastay.com/#daegu-manchon-205",
+      "image": "https://hunastay.com/img/leased-manchon-205.jpg",
+      "rates": {
+        "weekly": {
+          "rent": 240000,
+          "currency": "KRW",
+          "note": "reference price; not bookable while leased"
+        }
+      },
+      "description": "A spacious, fully-furnished studio a 5-minute walk from Manchon Station, Daegu. Two large convenience stores, a laundromat and restaurants are a minute away, and check-in is fully self-service.",
+      "descriptionKo": "대구 만촌역에서 걸어서 5분, 풀옵션을 갖춘 넓은 원룸입니다. 1분 거리에 큰 편의점 두 곳과 빨래방·음식점이 있고, 비대면 셀프 입실이 가능합니다."
+    },
+    {
+      "slug": "daegu-manchon-206",
+      "name": "Manchon Sunrise 206",
+      "nameKo": "만촌 해뜨는집 206호",
+      "city": "Daegu",
+      "area": "Manchon",
+      "status": "leased",
+      "bookable": false,
+      "url": "https://hunastay.com/#daegu-manchon-206",
+      "image": "https://hunastay.com/img/leased-manchon-206.jpg",
+      "rates": {
+        "weekly": {
+          "rent": 180000,
+          "currency": "KRW",
+          "note": "reference price; not bookable while leased"
+        }
+      },
+      "description": "A mini two-room unit in a quiet building 5 minutes from Manchon Station, with a separate balcony, kitchen and bathroom. Bed, smart TV, induction stove and Wi-Fi are included, and parking is available on site.",
+      "descriptionKo": "만촌역 5분 거리 상가주택의 미니투룸으로, 방과 별도 베란다·주방·화장실을 따로 씁니다. 침대·스마트TV·인덕션·와이파이가 있고, 건물 여유 공간에 주차할 수 있습니다."
+    },
+    {
+      "slug": "daegu-manchon-203",
+      "name": "Manchon Sunrise 203",
+      "nameKo": "만촌 해뜨는집 203호",
+      "city": "Daegu",
+      "area": "Manchon",
+      "status": "leased",
+      "bookable": false,
+      "url": "https://hunastay.com/#daegu-manchon-203",
+      "image": "https://hunastay.com/img/leased-manchon-203.jpg",
+      "rates": {
+        "weekly": {
+          "rent": 300000,
+          "currency": "KRW",
+          "note": "reference price; not bookable while leased"
+        }
+      },
+      "description": "A mini two-room unit finished in French European plaster and natural paint, 5 minutes from Manchon Station. Ideal for up to two, with a bed, smart TV, induction stove and standing lamp, plus on-site parking.",
+      "descriptionKo": "프랑스 유럽미장과 천연 페인트로 꾸민 만촌역 5분 거리의 미니투룸. 최대 2인이 지내기 좋고, 침대·스마트TV·인덕션·스탠드까지 갖춰져 있으며 주차도 가능합니다."
+    },
+    {
+      "slug": "jeonpo-samjeong",
+      "name": "Jeonpo Samjeong Core",
+      "nameKo": "전포동 삼정코아",
+      "city": "Busan",
+      "area": "Jeonpo, Busanjin-gu",
+      "status": "leased",
+      "bookable": false,
+      "url": "https://hunastay.com/#jeonpo-samjeong",
+      "image": "https://hunastay.com/img/leased-jeonpo-samjeong.jpg",
+      "rates": {
+        "weekly": {
+          "rent": 180000,
+          "currency": "KRW",
+          "note": "reference price; not bookable while leased"
+        }
+      },
+      "description": "A fully-furnished studio apartment on the 12th floor, a minute's walk from Bujeon Station. Washer, air conditioner, microwave and rice cooker are ready, and the building has a management office and CCTV.",
+      "descriptionKo": "부전역에서 걸어서 1분, 12층의 풀옵션 원룸형 아파트입니다. 세탁기·에어컨·전자레인지·전기밥솥이 갖춰져 있고 관리실과 CCTV가 있습니다."
+    },
+    {
+      "slug": "songdo-beachtel",
+      "name": "Songdo Beachtel Studio",
+      "nameKo": "송도비치텔",
+      "city": "Busan",
+      "area": "Songdo Beach, Seo-gu",
+      "status": "leased",
+      "bookable": false,
+      "url": "https://hunastay.com/#songdo-beachtel",
+      "image": "https://hunastay.com/img/leased-songdo-beachtel.jpg",
+      "rates": {
+        "weekly": {
+          "rent": 240000,
+          "currency": "KRW",
+          "note": "reference price; not bookable while leased"
+        }
+      },
+      "description": "An open-plan 12th-floor studio facing the sand at Songdo Beach, Busan. Newly renovated with a queen bed, dryer, smart TV and keyless door lock, with a supermarket and convenience store a minute away.",
+      "descriptionKo": "송도해수욕장 백사장 정면, 12층 고층의 오픈형 원룸. 최신 인테리어에 퀸 침대·건조기·스마트TV·무선 도어락까지 갖춰졌고, 1분 거리에 대형마트와 편의점이 있습니다."
+    }
+  ]
 }
