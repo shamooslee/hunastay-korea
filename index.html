@@ -238,6 +238,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
           <label for="inq-lease">Rental type / 계약 형태</label>
           <select id="inq-lease" name="lease">
             <option value="Short-term (7 nights to 12 months)" selected>Short-term — 7 nights to 12 months (단기임대)</option>
+            <option value="Shorter stay request (under 7 nights)">Shorter stay request — under 7 nights (단기 문의)</option>
             <option value="Long-term monthly lease (월세)">Long-term monthly lease (장기 월세)</option>
             <option value="Jeonse (전세)">Jeonse — lump-sum deposit lease (전세)</option>
             <option value="Not sure yet">Not sure yet (미정)</option>
@@ -753,7 +754,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
         if (homeSel.options[i].value === home) { homeSel.selectedIndex = i; break; }
       }
     }
-    var MAP = { 'jeonse': 'Jeonse (전세)', 'monthly': 'Long-term monthly lease (월세)', 'short': 'Short-term (7 nights to 12 months)' };
+    var MAP = { 'jeonse': 'Jeonse (전세)', 'monthly': 'Long-term monthly lease (월세)', 'short': 'Short-term (7 nights to 12 months)', 'shortstay': 'Shorter stay request (under 7 nights)' };
     if (leaseSel && MAP[lease]) leaseSel.value = MAP[lease];
     var mi = params.get('movein'), mo = params.get('moveout'), datesIn = document.getElementById('inq-dates');
     var RX = /^\d{4}-\d{2}-\d{2}$/;
@@ -761,7 +762,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
       var W = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
       var f = function (x) { var d = new Date(x + 'T00:00:00Z'); return W[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + M[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
       var n = Math.round((new Date(mo + 'T00:00:00Z') - new Date(mi + 'T00:00:00Z')) / 86400000);
-      datesIn.value = 'Move-in ' + f(mi) + ' \u2192 move-out ' + f(mo) + ' (' + n + ' nights)';
+      datesIn.value = (lease === 'shortstay' ? 'Shorter stay request: ' : '') + 'Move-in ' + f(mi) + ' \u2192 move-out ' + f(mo) + ' (' + n + ' nights)';
     }
   } catch (err) {}
 })();

@@ -16,7 +16,8 @@
 .hs-cal-days button:hover:not(:disabled){outline:1px solid var(--hc-sea);outline-offset:-1px}
 .hs-cal-days button:focus-visible{outline:2px solid var(--hc-sea);outline-offset:-2px}
 .hs-cal-days button:disabled{cursor:default}
-.hs-cal-days .is-past,.hs-cal-days .is-short,.hs-cal-days .is-beyond{color:#a3abaf}
+.hs-cal-days .is-past,.hs-cal-days .is-beyond{color:#a3abaf}
+.hs-cal-days .is-short{color:#8a5a18;background:#fdf4e3}
 .hs-cal-days .is-blocked{color:#7f878b;text-decoration:line-through;background:repeating-linear-gradient(135deg,#e7e0d5 0 2px,transparent 2px 7px)}
 .hs-cal-days .is-in{background:var(--hc-sea2);color:#093a49}
 .hs-cal-days .is-edge{background:var(--hc-sea);color:#fff;font-weight:700;text-decoration:none}
@@ -24,6 +25,7 @@
 .hs-cal-legend i{display:inline-block;width:20px;height:12px;margin-right:7px;vertical-align:-1px;border-bottom:1px solid var(--hc-hair)}
 .hs-cal-legend .lg-blk{background:repeating-linear-gradient(135deg,#e7e0d5 0 2px,transparent 2px 7px);border:0}
 .hs-cal-legend .lg-sel{background:var(--hc-sea);border:0}
+.hs-cal-legend .lg-short{background:#fdf4e3;border:0}
 .hs-cal-side{border-left:1px solid var(--hc-line);padding-left:28px}
 .hs-cal-side .k{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--hc-sea);text-transform:uppercase}
 .hs-cal-side dl{margin:0 0 18px;display:grid;grid-template-columns:96px minmax(0,1fr);row-gap:10px;font-size:15px}

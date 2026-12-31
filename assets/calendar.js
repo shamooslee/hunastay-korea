@@ -45,14 +45,11 @@
     return best;
   };
   Calendar.prototype.canMoveIn = function (d) {
-    if (d < this.today || d >= this.end || this.blockedNight(d)) return false;
-    var nb = this.nextBlock(d);
-    var room = nb ? nights(d, nb) : nights(d, this.end);
-    return room >= this.min;
+    // any free night can start a stay; stays shorter than minNights go to an enquiry
+    return !(d < this.today || d >= this.end || this.blockedNight(d));
   };
   Calendar.prototype.canMoveOut = function (d) {
     if (!this.start || d <= this.start || d > this.end) return false;
-    if (nights(this.start, d) < this.min) return false;
     var nb = this.nextBlock(this.start);
     return !nb || d <= nb;
   };
@@ -71,8 +68,10 @@
     if (d < this.today) return { cls: 'is-past', label: 'past', ok: false };
     if (d >= this.end) return { cls: 'is-beyond', label: 'not open yet', ok: false };
     if (s && !o) {
-      if (this.canMoveOut(d)) return { cls: '', label: 'choose as move-out', ok: true };
-      if (d > s && nights(s, d) < this.min && !this.blockedNight(d)) return { cls: 'is-short', label: 'under ' + this.min + ' nights', ok: false };
+      if (this.canMoveOut(d)) {
+        if (nights(s, d) < this.min) return { cls: 'is-short', label: 'shorter than ' + this.min + ' nights, ask us', ok: true };
+        return { cls: '', label: 'choose as move-out', ok: true };
+      }
       var nb = this.nextBlock(s);
       if (nb && d > nb && !this.blockedNight(d)) return { cls: 'is-beyond', label: 'after an unavailable date, clear dates to start again', ok: false };
     }
@@ -109,7 +108,7 @@
     var g = el('div', { 'class': 'hs-cal-grid' });
     var left = el('div');
     var head = el('div', { 'class': 'hs-cal-head' });
-    head.appendChild(el('p', null, 'Minimum stay ' + this.min + ' nights. Tap a move-in day, then a move-out day.'));
+    head.appendChild(el('p', null, 'Usual minimum stay ' + this.min + ' nights. Shorter dates can still be picked and sent as an enquiry.'));
     var nav = el('div', { 'class': 'hs-cal-nav' });
     var prev = el('button', { type: 'button', 'aria-label': 'Previous month' }, '\u2039');
     var next = el('button', { type: 'button', 'aria-label': 'Next month' }, '\u203A');
@@ -124,7 +123,7 @@
     months.appendChild(this.monthEl(new Date(Date.UTC(this.view.getUTCFullYear(), this.view.getUTCMonth() + 1, 1))));
     left.appendChild(months);
     var lg = el('div', { 'class': 'hs-cal-legend' });
-    [['', 'Open'], ['lg-blk', 'Unavailable'], ['lg-sel', 'Your dates']].forEach(function (x) {
+    [['', 'Open'], ['lg-blk', 'Unavailable'], ['lg-sel', 'Your dates'], ['lg-short', 'Shorter than usual: ask us']].forEach(function (x) {
       var s = el('span'); s.appendChild(el('i', { 'class': x[0] || null, 'aria-hidden': 'true' })); s.appendChild(document.createTextNode(x[1])); lg.appendChild(s);
     });
     lg.appendChild(el('span', null, 'A move-out day can be the next move-in day.'));
@@ -138,15 +137,17 @@
     row('Move-out', this.out ? pretty(this.out) : (this.start ? pretty(add(this.start, this.min)) + ' or later' : '—'));
     row('Length', this.start && this.out ? nights(this.start, this.out) + ' nights' : '—');
     side.appendChild(dl);
-    var href = '/?home=' + encodeURIComponent(this.inquiryHome) + '&lease=short';
+    var shortStay = !!(this.start && this.out && nights(this.start, this.out) < this.min);
+    var href = '/?home=' + encodeURIComponent(this.inquiryHome) + '&lease=' + (shortStay ? 'shortstay' : 'short');
     if (this.start && this.out) href += '&movein=' + iso(this.start) + '&moveout=' + iso(this.out);
     var cta = el('a', { 'class': 'btn', href: href + '#inquiry', 'aria-disabled': this.start && this.out ? 'false' : 'true' },
-      this.start && this.out ? 'Send an enquiry with these dates' : 'Pick your dates to enquire');
+      !(this.start && this.out) ? 'Pick your dates to enquire' : (shortStay ? 'Ask about a shorter stay' : 'Send an enquiry with these dates'));
     side.appendChild(cta);
     var clear = el('button', { type: 'button', 'class': 'hs-cal-clear' }, 'Clear dates');
     clear.addEventListener('click', function () { self.start = null; self.out = null; self.render(); });
     side.appendChild(clear);
-    side.appendChild(el('p', { 'class': 'hs-cal-hint' }, this.start && !this.out ? 'Now pick a move-out day.' : ''));
+    side.appendChild(el('p', { 'class': 'hs-cal-hint' }, this.start && !this.out ? 'Now pick a move-out day.' :
+      (shortStay ? 'This is shorter than our usual ' + this.min + ' nights. Send the dates and we will check whether a short stay works.' : '')));
     side.appendChild(el('p', { 'class': 'hs-cal-note' }, 'Updated about every 30 minutes from our booking records. Not a real-time guarantee: we confirm availability and the full price in writing before you pay.'));
     g.appendChild(left); g.appendChild(side);
     mt.appendChild(g);
