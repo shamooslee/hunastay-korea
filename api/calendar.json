@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-31T11:00:56+09:00",
+  "windowStart": "2026-12-31",
+  "windowEnd": "2027-12-31",
+  "defaultMinNights": 7,
+  "dateConvention": "Each block covers the nights from `from` up to but not including `to`. `to` is the move-out day; a new move-in that day is fine.",
+  "sourceNote": "Built automatically from the HunaStay booking records. Not a real-time guarantee: availability and the full price are confirmed in writing before payment via https://hunastay.com/#inquiry.",
+  "privacyNote": "Only blocked date ranges and a minimum stay per home are published.",
+  "homes": {
+    "daegu-manchon-203": {
+      "minNights": 7,
+      "blocked": [
+        {
+          "from": "2026-12-31",
+          "to": "2027-12-31"
+        }
+      ]
+    },
+    "daegu-manchon-205": {
+      "minNights": 7,
+      "blocked": [
+        {
+          "from": "2026-12-31",
+          "to": "2027-12-31"
+        }
+      ]
+    },
+    "daegu-manchon-206": {
+      "minNights": 7,
+      "blocked": [
+        {
+          "from": "2026-12-31",
+          "to": "2027-12-31"
+        }
+      ]
+    },
+    "haeundae-oceanfront-studio": {
+      "minNights": 7,
+      "blocked": []
+    },
+    "jeonpo-samjeong": {
+      "minNights": 7,
+      "blocked": [
+        {
+          "from": "2026-12-31",
+          "to": "2027-12-31"
+        }
+      ]
+    },
+    "manchon-sunset-house": {
+      "minNights": 7,
+      "blocked": []
+    },
+    "seoul-seorae-share-house": {
+      "minNights": 7,
+      "blocked": []
+    },
+    "songdo-beach-studio": {
+      "minNights": 7,
+      "blocked": [
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-08"
+        }
+      ]
+    },
+    "songdo-beachtel": {
+      "minNights": 7,
+      "blocked": [
+        {
+          "from": "2026-12-31",
+          "to": "2027-12-31"
+        }
+      ]
+    },
+    "yeongdo-oceanview-2br": {
+      "minNights": 7,
+      "blocked": [
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-04"
+        }
+      ]
+    },
+    "yeouido-morning": {
+      "minNights": 7,
+      "blocked": [
+        {
+          "from": "2026-12-31",
+          "to": "2027-12-31"
+        }
+      ]
+    }
+  }
+}

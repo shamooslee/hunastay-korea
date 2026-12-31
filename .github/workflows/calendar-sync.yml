@@ -1,0 +1,52 @@
+# Rebuilds hunastay.com availability calendars from Notion every 30 minutes.
+# Needs repository secret NOTION_TOKEN (a Notion integration shared with
+# "HunaStay 예약 일정" and "HunaStay 매물 데이터베이스").
+# Scheduled workflows only run from the default branch, so this file must also
+# exist there; it always checks out and pushes to gh-pages (the live site).
+name: calendar-sync
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calendar-sync
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build calendars
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 mcp/scripts/build_calendar.py --out .
+      - name: Commit if changed
+        id: commit
+        run: |
+          git config user.name "hunastay-calendar-bot"
+          git config user.email "calendar-bot@users.noreply.github.com"
+          git add api/calendar.json api/calendar
+          # generatedAt / DTSTAMP change every run: only commit when the blocked dates changed
+          if git diff --cached -U0 | grep -E '^[+-] ' | grep -vqE 'generatedAt|DTSTAMP|windowStart|windowEnd'; then
+            git commit -m "Update availability calendars from Notion"
+            git push origin HEAD:gh-pages
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            git reset -q --hard
+            echo "No date changes."
+          fi
+      - name: Mark hunastay 반영 in Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 mcp/scripts/build_calendar.py --out /tmp/cal --mark-reflected

@@ -755,6 +755,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
     }
     var MAP = { 'jeonse': 'Jeonse (전세)', 'monthly': 'Long-term monthly lease (월세)', 'short': 'Short-term (7 nights to 12 months)' };
     if (leaseSel && MAP[lease]) leaseSel.value = MAP[lease];
+    var mi = params.get('movein'), mo = params.get('moveout'), datesIn = document.getElementById('inq-dates');
+    var RX = /^\d{4}-\d{2}-\d{2}$/;
+    if (datesIn && mi && mo && RX.test(mi) && RX.test(mo) && mo > mi) {
+      var W = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var f = function (x) { var d = new Date(x + 'T00:00:00Z'); return W[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + M[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+      var n = Math.round((new Date(mo + 'T00:00:00Z') - new Date(mi + 'T00:00:00Z')) / 86400000);
+      datesIn.value = 'Move-in ' + f(mi) + ' \u2192 move-out ' + f(mo) + ' (' + n + ' nights)';
+    }
   } catch (err) {}
 })();
 </script>

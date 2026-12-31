@@ -121,3 +121,12 @@ src/data/*.json          bundled fallback data (public)
 scripts/sync_availability.py   Notion status board → availability.json (whitelist-only)
 test/smoke.mjs           end-to-end MCP smoke test (JSON-RPC over Streamable HTTP)
 ```
+
+## Availability calendar (added 2026-12-31)
+
+Per-home date calendars on the five home pages (`#availability`), built from Notion:
+
+- **Input:** Notion "HunaStay 예약 일정" (one row per booking: 집, 입주일, 퇴실일, 상태) plus the listings board (운영상태 / 장기계약 만료일 / 장기 입주 가능일 for long-term blocks, 최소임대기간 for the minimum stay; empty → 7 nights).
+- **Build:** `scripts/build_calendar.py` writes `api/calendar.json` and `api/calendar/<slug>.ics` (iCal export per home). Only blocked date ranges and the minimum stay are published.
+- **Schedule:** `.github/workflows/calendar-sync.yml` runs every 30 minutes with the `NOTION_TOKEN` secret, commits to `gh-pages` only when dates change, then marks `hunastay 반영` in Notion.
+- **Front end:** `assets/calendar.js` + `assets/calendar.css`; choosing dates links to `/?home=…&movein=…&moveout=…#inquiry`, which pre-fills the inquiry form.
