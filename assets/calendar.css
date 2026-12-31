@@ -39,6 +39,5 @@
 @media (max-width:820px){
   .hs-cal-grid{grid-template-columns:1fr;gap:28px}
   .hs-cal-months{grid-template-columns:1fr}
-  .hs-cal-months .hs-cal-month + .hs-cal-month{display:none}
   .hs-cal-side{border-left:0;border-top:2px solid var(--hc-ink);padding:18px 0 0}
 }
