@@ -120,7 +120,7 @@ HunaStay is a base to live in Korea for one week to twelve months — for K-cult
 - [Availability JSON](https://hunastay.com/api/availability.json): manual public availability status per home (available / occupied / preparing, optional available-from date). Not real-time — confirm in writing.
 - [MCP server](https://mcp.hunastay.com/mcp): read-only Model Context Protocol endpoint (Streamable HTTP, no authentication) — tools: list_properties, get_property, estimate_rental_rate, get_rates, search_faq, get_booking_link. Service card: https://mcp.hunastay.com/
 - [OpenAPI description](https://hunastay.com/openapi.json)
-- [Sitemap](https://hunastay.com/sitemap.xml): the home page, the Japanese summary page (/ja/), the five home pages (/yeongdo/, /haeundae/, /songdo/, /daegu/, /seorae/) and the blog (/blog/, /blog/busan-new-year-sunrise-2027/, /blog/korea-2027-spring-culture-calendar/, /blog/seorae-village-food-guide/, /blog/arc-housing-documents-korea/, /blog/short-term-rental-korea-guide/, /blog/free-first-week-checklist/).
+- [Sitemap](https://hunastay.com/sitemap.xml): the home page, the Japanese summary page (/ja/), the five home pages (/yeongdo/, /haeundae/, /songdo/, /daegu/, /seorae/) and the blog (/blog/, /blog/gwangalli-drone-show-january-2027/, /blog/busan-new-year-sunrise-2027/, /blog/korea-2027-spring-culture-calendar/, /blog/seorae-village-food-guide/, /blog/arc-housing-documents-korea/, /blog/short-term-rental-korea-guide/, /blog/free-first-week-checklist/).
 
 ## Optional
 
