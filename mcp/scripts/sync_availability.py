@@ -26,6 +26,7 @@ import base64
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
@@ -70,23 +71,129 @@ STATUS_LEGEND = {
 
 STATUS_KO = {"available": "모집중", "occupied": "마감", "preparing": "준비중", "unlisted": "비노출", "unknown": "미설정"}
 
+# Pagination guard: stop instead of looping forever if the API keeps handing out cursors.
+MAX_PAGES = 50
+# Safety guard: an abnormal Notion response (empty/malformed properties, wrong board, ...)
+# shows up as many "unknown" homes. Abort rather than overwrite the published snapshot.
+MAX_UNKNOWN_HOMES = len(SLUGS) // 2  # 2 of 5: abort when 3 or more homes would be "unknown"
+# How many saved_to hops (envelope -> file -> data) we follow before giving up.
+MAX_UNWRAP_DEPTH = 4
 
-def run_notion_query() -> dict:
-    """Run the Pickle notion CLI and parse its JSON envelope."""
+_UNTRUSTED_MARKER_RE = re.compile(r"<<<(?:END_)?EXTERNAL_UNTRUSTED_CONTENT[^>]*>>>")
+
+
+class SyncAbort(RuntimeError):
+    """Raised when the Notion response cannot be trusted; the existing snapshot is kept."""
+
+
+def _workspace_roots() -> list[str]:
+    """Candidate workspace roots for resolving `tool-results/...` saved_to paths."""
+    roots: list[str] = []
+    for env_name in ("PICKLE_WORKSPACE_ROOT", "WORKSPACE_ROOT"):
+        val = os.environ.get(env_name)
+        if val:
+            roots.append(val)
+    roots.append("/workspace")
+    here = os.path.dirname(os.path.abspath(__file__))
+    # scripts/ -> hunastay-korea-mcp/ -> workspace root
+    roots.append(os.path.abspath(os.path.join(here, "..", "..")))
+    roots.append(os.getcwd())
+    seen: list[str] = []
+    for r in roots:
+        r = os.path.abspath(r)
+        if r not in seen:
+            seen.append(r)
+    return seen
+
+
+def _parse_json_blob(text: str):
+    """Parse the JSON object out of a CLI output, stripping EXTERNAL_UNTRUSTED_CONTENT markers."""
+    cleaned = _UNTRUSTED_MARKER_RE.sub("", text)
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start == -1 or end == -1 or end <= start:
+        raise SyncAbort("CLI output contains no JSON object")
+    try:
+        return json.loads(cleaned[start:end + 1])
+    except json.JSONDecodeError as exc:
+        raise SyncAbort(f"CLI output is not valid JSON: {exc}") from exc
+
+
+def _load_saved_to(saved_to: str, depth: int = 0):
+    """Load a full envelope that the notion CLI spilled into a workspace file (`data.saved_to`)."""
+    if depth > MAX_UNWRAP_DEPTH:
+        raise SyncAbort(f"saved_to nesting too deep: {saved_to!r}")
+    if not isinstance(saved_to, str) or not saved_to.strip():
+        raise SyncAbort(f"invalid saved_to value: {saved_to!r}")
+    saved_to = saved_to.strip()
+    candidates = [saved_to] if os.path.isabs(saved_to) else []
+    if not os.path.isabs(saved_to):
+        candidates += [os.path.join(root, saved_to) for root in _workspace_roots()]
+    path = next((c for c in candidates if os.path.isfile(c)), None)
+    if path is None:
+        raise SyncAbort(f"saved_to file not found under workspace root: {saved_to!r}")
+    with open(path, encoding="utf-8") as f:
+        raw = f.read()
+    payload = _parse_json_blob(raw)
+    if isinstance(payload, dict) and "ok" in payload and payload.get("ok") is False:
+        raise SyncAbort(f"saved_to envelope reports failure: {payload.get('message')}")
+    # A saved file may hold the whole envelope ({"ok",...,"data":{...}}) or the data object itself.
+    if isinstance(payload, dict) and isinstance(payload.get("data"), dict) and "results" not in payload:
+        return payload["data"]
+    return payload
+
+
+def normalize_page(data) -> dict:
+    """Return {'results': list, 'has_more': bool, 'next_cursor': ...}, unwrapping saved_to envelopes."""
+    for _ in range(MAX_UNWRAP_DEPTH + 1):
+        if not isinstance(data, dict):
+            raise SyncAbort(f"unexpected notion data type: {type(data).__name__}")
+        results = data.get("results")
+        if isinstance(results, list):
+            return data
+        saved_to = data.get("saved_to")
+        if saved_to:
+            data = _load_saved_to(saved_to)
+            continue
+        raise SyncAbort("notion data has no list `results` and no `saved_to` reference")
+    raise SyncAbort("saved_to unwrap depth exceeded")
+
+
+def run_notion_query(cursor: str | None = None) -> dict:
+    """Run the Pickle notion CLI once and return the normalized page data."""
     cmd = ["notion", "data-sources", "query", NOTION_DATA_SOURCE_ID, "--limit", "100"]
+    if cursor:
+        cmd += ["--cursor", cursor]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
     out = proc.stdout or ""
     if proc.returncode != 0 and not out.strip():
         raise RuntimeError(f"notion CLI failed ({proc.returncode}): {proc.stderr[:400]}")
-    # The result text may be wrapped in EXTERNAL_UNTRUSTED_CONTENT markers; take the JSON object.
-    start = out.find("{")
-    end = out.rfind("}")
-    if start == -1 or end == -1:
-        raise RuntimeError("notion CLI returned no JSON")
-    payload = json.loads(out[start:end + 1])
+    payload = _parse_json_blob(out)
     if not payload.get("ok"):
         raise RuntimeError(f"notion CLI error: {payload.get('message')}")
-    return payload.get("data", {})
+    return normalize_page(payload.get("data", {}))
+
+
+def fetch_all_rows() -> list[dict]:
+    """Query every page of the status board, following has_more / next_cursor."""
+    rows: list[dict] = []
+    cursor: str | None = None
+    seen_cursors: set[str] = set()
+    for page in range(1, MAX_PAGES + 1):
+        data = run_notion_query(cursor)
+        results = data.get("results")
+        if not isinstance(results, list):
+            raise SyncAbort(f"page {page}: results is not a list ({type(results).__name__})")
+        rows.extend(results)
+        has_more = bool(data.get("has_more"))
+        next_cursor = data.get("next_cursor")
+        if not has_more or not next_cursor:
+            return rows
+        if next_cursor == cursor or next_cursor in seen_cursors:
+            raise SyncAbort(f"pagination loop detected (cursor repeated: {next_cursor!r})")
+        seen_cursors.add(next_cursor)
+        cursor = next_cursor
+    raise SyncAbort(f"pagination exceeded MAX_PAGES={MAX_PAGES}; aborting with partial data")
 
 
 def extract_public_row(row: dict) -> dict:
@@ -185,6 +292,35 @@ def build_snapshot(rows: list[dict], now: dt.datetime | None = None) -> dict:
     }
 
 
+def validate_snapshot(snapshot: dict, rows) -> list[str]:
+    """Sanity checks on the built snapshot. Returns a list of problems (empty = OK)."""
+    problems: list[str] = []
+    if not isinstance(rows, list) or not rows:
+        problems.append("Notion query returned no rows")
+        return problems
+    homes = snapshot.get("homes") if isinstance(snapshot, dict) else None
+    if not isinstance(homes, dict):
+        problems.append("snapshot has no homes dict")
+        return problems
+    missing = [s for s in SLUGS if s not in homes]
+    if missing:
+        problems.append(f"snapshot missing expected slugs: {missing}")
+    mapped_slugs = set()
+    for raw in rows:
+        if isinstance(raw, dict):
+            slug = map_slug(extract_public_row(raw))
+            if slug:
+                mapped_slugs.add(slug)
+    if not mapped_slugs:
+        problems.append("no Notion row mapped to a hunastay.com listing slug")
+    unknown = [s for s in SLUGS if homes.get(s, {}).get("status") == "unknown"]
+    if len(unknown) > MAX_UNKNOWN_HOMES:
+        problems.append(
+            f"{len(unknown)} of {len(SLUGS)} homes are 'unknown' (max {MAX_UNKNOWN_HOMES}): {unknown}"
+        )
+    return problems
+
+
 def write_local(path: str, snapshot: dict) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -240,14 +376,26 @@ def main() -> int:
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
 
-    if args.input_json:
-        payload = json.load(open(args.input_json, encoding="utf-8"))
-        data = payload.get("data", payload)
-    else:
-        data = run_notion_query()
-    rows = data.get("results", [])
-
-    snapshot = build_snapshot(rows)
+    try:
+        if args.input_json:
+            with open(args.input_json, encoding="utf-8") as f:
+                payload = _parse_json_blob(f.read())
+            data = payload.get("data", payload) if isinstance(payload, dict) else payload
+            page = normalize_page(data)
+            rows = page.get("results")
+            if page.get("has_more"):
+                print("  ! input JSON has_more=true; pagination is not possible with --input-json", file=sys.stderr)
+        else:
+            rows = fetch_all_rows()
+        if not isinstance(rows, list) or not rows:
+            raise SyncAbort("Notion query returned no rows (or results is not a list)")
+        snapshot = build_snapshot(rows)
+        problems = validate_snapshot(snapshot, rows)
+        if problems:
+            raise SyncAbort("; ".join(problems))
+    except (SyncAbort, RuntimeError) as exc:
+        print(f"ABORT: {exc}. Existing availability snapshot was NOT modified.", file=sys.stderr)
+        return 2
 
     if not args.quiet:
         print(f"Notion board: {NOTION_DB_NAME} ({len(rows)} rows) | statusCheckedAt={snapshot['statusCheckedAt']} | generatedAt={snapshot['generatedAt']}")
