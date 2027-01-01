@@ -678,12 +678,37 @@
       ],
       "kCultureNote": "A Seoul base for K-pop, K-beauty, K-drama and K-food fans, Korean language school (어학당) students, exchange students and working holiday Korea (워킹홀리데이) makers. RC residence verification can be prepared for foreign residents.",
       "residenceDocumentsNote": "RC residence verification can be prepared for foreign residents — ask before booking. ARC (외국인등록증) residence documents are available for direct contracts."
+    },
+    {
+      "slug": "songdo-beachtel",
+      "name": "Songdo Beachtel 1209 Studio",
+      "nameKo": "송도비치텔 1209호",
+      "city": "Busan",
+      "area": "Songdo Beach, Seo-gu",
+      "url": "https://hunastay.com/#songdo-beachtel",
+      "image": "https://hunastay.com/img/leased-songdo-beachtel.jpg",
+      "rates": {
+        "weekly": {
+          "rent": 240000,
+          "currency": "KRW",
+          "note": "weekly rent"
+        }
+      },
+      "description": "An open-plan 12th-floor studio facing the sand at Songdo Beach, Busan. Newly renovated with a queen bed, dryer, smart TV and keyless door lock, with a supermarket and convenience store a minute away.",
+      "descriptionKo": "송도해수욕장 백사장 정면, 12층 고층의 오픈형 원룸. 최신 인테리어에 퀸 침대·건조기·스마트TV·무선 도어락까지 갖춰졌고, 1분 거리에 대형마트와 편의점이 있습니다.",
+      "type": "studio",
+      "district": "Seo-gu",
+      "locationNote": "12F facing Songdo beach",
+      "inquiryHomeValue": "Songdo Beachtel 1209",
+      "transactionTypes": [
+        "short-term"
+      ]
     }
   ],
   "disclaimer": "Prices are in KRW, per the owner's published rates checked 2026-12-19, subject to availability and confirmed in writing before payment. Weekly figures for homes other than Yeongdo are date-based quotes. Direct-contract terms (deposit, availability) are confirmed by inquiry. All five homes are also available for a long-term monthly lease or Jeonse (lump-sum deposit lease) — both direct lease with the owner and lease through a licensed real estate agent are available; lease deposit and terms are discussed on inquiry (Daegu Manchon Sunset House: Jeonse ₩90,000,000 deposit, deposit negotiable / ₩50,000 monthly maintenance fee, 2 two-room units). Availability is not real-time in this file — check the Enko page or send an inquiry.",
   "arcResidenceDocuments": true,
   "arcResidenceDocumentsNote": "Residence documents for ARC (외국인등록증) can be issued for direct contracts.",
-  "currentlyLeasedNote": "Six more HunaStay homes are currently leased long-term and cannot be booked (fully booked). Weekly prices are shown for reference. Ask through the inquiry form to hear when one opens.",
+  "currentlyLeasedNote": "Five more HunaStay homes are currently leased long-term and cannot be booked (fully booked). Weekly prices are shown for reference. Ask through the inquiry form to hear when one opens.",
   "currentlyLeased": [
     {
       "slug": "yeouido-morning",
@@ -784,26 +809,6 @@
       },
       "description": "A fully-furnished studio apartment on the 12th floor, a minute's walk from Bujeon Station. Washer, air conditioner, microwave and rice cooker are ready, and the building has a management office and CCTV.",
       "descriptionKo": "부산 부전역에서 걸어서 1분, 12층의 풀옵션 원룸형 아파트입니다. 세탁기·에어컨·전자레인지·전기밥솥이 갖춰져 있고 관리실과 CCTV가 있습니다."
-    },
-    {
-      "slug": "songdo-beachtel",
-      "name": "Songdo Beachtel Studio",
-      "nameKo": "송도비치텔",
-      "city": "Busan",
-      "area": "Songdo Beach, Seo-gu",
-      "status": "leased",
-      "bookable": false,
-      "url": "https://hunastay.com/#songdo-beachtel",
-      "image": "https://hunastay.com/img/leased-songdo-beachtel.jpg",
-      "rates": {
-        "weekly": {
-          "rent": 240000,
-          "currency": "KRW",
-          "note": "reference price; not bookable while leased"
-        }
-      },
-      "description": "An open-plan 12th-floor studio facing the sand at Songdo Beach, Busan. Newly renovated with a queen bed, dryer, smart TV and keyless door lock, with a supermarket and convenience store a minute away.",
-      "descriptionKo": "송도해수욕장 백사장 정면, 12층 고층의 오픈형 원룸. 최신 인테리어에 퀸 침대·건조기·스마트TV·무선 도어락까지 갖춰졌고, 1분 거리에 대형마트와 편의점이 있습니다."
     }
   ]
 }
