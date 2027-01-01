@@ -111,6 +111,12 @@
     overflow:hidden;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s,transform .15s;
   }
   .post-card:hover{border-color:var(--sea);transform:translateY(-1px)}
+  .event-when{color:var(--sea);font-weight:600}
+  .event-notice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--warn-bg);border:1px solid #ecd9b4;border-radius:var(--radius-md);padding:12px 16px;margin:0 0 14px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.45}
+  .event-notice[hidden]{display:none}
+  .event-notice b{color:var(--warn);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+  .event-notice:hover{border-color:var(--warn)}
+  .event-badge{display:inline-flex;align-items:center;background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
   .post-card[hidden]{display:none}
   .post-link{display:grid;grid-template-columns:1.05fr 1fr;text-decoration:none;color:var(--ink)}
   .post-thumb{position:relative;background:var(--sea-2);min-height:280px}
@@ -284,12 +290,13 @@ footer p,footer a,.wrap > p,p a{font-size:max(14px,1em) !important}
 
   <main>
     <section class="sec" id="published">
+      <a class="event-notice" id="event-notice" href="#" hidden></a>
       <div class="sec-head">
         <h2>Published</h2>
         <p class="sec-sub">Guides that are live now.</p>
       </div>
 
-      <article class="post-card" data-axis="culture" data-region="busan gwangalli suyeong-gu" data-tags="gwangalli-drone-show-january-2027 busan-drone-show gwangalli-m-drone-light-show hunastay" data-keywords="Gwangalli drone show January 2027, Gwangalli M Drone Light Show, Busan drone show, Gwangalli Beach, 광안리 드론쇼, HunaStay">
+      <article class="post-card" data-event-dates="2027-01-02,2027-01-09,2027-01-16,2027-01-23,2027-01-30" data-event-ends="21:15" data-event-label="Gwangalli Drone Show · 7 PM and 9 PM" data-axis="culture" data-region="busan gwangalli suyeong-gu" data-tags="gwangalli-drone-show-january-2027 busan-drone-show gwangalli-m-drone-light-show hunastay" data-keywords="Gwangalli drone show January 2027, Gwangalli M Drone Light Show, Busan drone show, Gwangalli Beach, 광안리 드론쇼, HunaStay">
         <a class="post-link" href="/blog/gwangalli-drone-show-january-2027/">
           <div class="post-thumb">
             <img src="/img/haeundae-1.jpg" alt="Terrace at Haeundae Oceanfront Studio looking out over the sea, Busan" width="800" height="583" loading="eager" />
@@ -298,6 +305,7 @@ footer p,footer a,.wrap > p,p a{font-size:max(14px,1em) !important}
             <div class="post-tags">
               <span class="axis-tag"><svg class="i i-sm"><use href="#i-calendar"/></svg>Culture &amp; Events</span>
               <span class="post-meta"><svg class="i i-sm"><use href="#i-calendar"/></svg>1 Jan 2027 · about 2 min read</span>
+              <span class="post-meta event-when">Event: Saturdays 2–30 Jan 2027</span>
             </div>
             <h3 class="post-title">Gwangalli Drone Show, January 2027: five Saturday nights over Busan's Gwangalli Beach</h3>
             <p class="post-sum">Shows on 2, 9, 16, 23 and 30 January at 7 PM and 9 PM, with about 1,100 drones. Rain or strong wind can cancel a show the day before or on the day.</p>
@@ -307,7 +315,7 @@ footer p,footer a,.wrap > p,p a{font-size:max(14px,1em) !important}
         </a>
       </article>
 
-      <article class="post-card" data-axis="culture" data-region="busan haeundae songdo" data-tags="busan-new-year-sunrise-2027 haeundae-blue-line-park songdo-sea-cable-car hunastay" data-keywords="Busan New Year sunrise 2027, Haeundae Blue Line Park, Sky Capsule, Songdo Sea Cable Car, Busan Air Cruise, HunaStay">
+      <article class="post-card" data-event-dates="2027-01-01" data-event-ends="09:00" data-event-label="New Year sunrise rides in Haeundae and Songdo" data-axis="culture" data-region="busan haeundae songdo" data-tags="busan-new-year-sunrise-2027 haeundae-blue-line-park songdo-sea-cable-car hunastay" data-keywords="Busan New Year sunrise 2027, Haeundae Blue Line Park, Sky Capsule, Songdo Sea Cable Car, Busan Air Cruise, HunaStay">
         <a class="post-link" href="/blog/busan-new-year-sunrise-2027/">
           <div class="post-thumb">
             <img src="/img/haeundae-2.jpg" alt="Haeundae Beach plaza in Busan" width="800" height="580" loading="eager" />
@@ -316,6 +324,7 @@ footer p,footer a,.wrap > p,p a{font-size:max(14px,1em) !important}
             <div class="post-tags">
               <span class="axis-tag"><svg class="i i-sm"><use href="#i-calendar"/></svg>Culture &amp; Events</span>
               <span class="post-meta"><svg class="i i-sm"><use href="#i-calendar"/></svg>30 Dec 2026 · about 2 min read</span>
+              <span class="post-meta event-when">Event: 1 Jan 2027</span>
             </div>
             <h3 class="post-title">Busan New Year's Day 2027: two early sunrise rides by the sea</h3>
             <p class="post-sum">On 1 January 2027, Haeundae Blue Line Park runs a sunrise special train at 7:20 AM and Songdo Sea Cable Car sells tickets from 6:30 AM.</p>
@@ -325,7 +334,7 @@ footer p,footer a,.wrap > p,p a{font-size:max(14px,1em) !important}
         </a>
       </article>
 
-      <article class="post-card" data-axis="culture" data-region="seoul busan daegu" data-tags="korea-2027-spring-festivals korea-spring-culture-calendar seoul-busan-daegu-events-2027 yeondeunghoe-2027 bisff-2027 jinhae-gunhangje-2027 seoul-arts-center-2027 mmca-seoul-2027 daegu-art-museum-2027 busan-museum-of-art-2027 hunastay short-term-rental-korea seoul-events-2027 busan-events-2027 daegu-events-2027 korea-cherry-blossom-festivals-2027" data-keywords="Korea 2027 spring festivals, Korea spring culture calendar, Seoul Busan Daegu events 2027, Yeondeunghoe 2027, BISFF 2027, Jinhae Gunhangje 2027, Seoul Arts Center 2027, MMCA Seoul 2027, Daegu Art Museum 2027, Busan Museum of Art 2027, HunaStay, short-term rental Korea, Seoul events 2027, Busan events 2027, Daegu events 2027, Korea cherry blossom festivals 2027, 한달살기, 단기임대">
+      <article class="post-card" data-event-end="2027-05-31" data-event-label="Korea spring culture calendar" data-axis="culture" data-region="seoul busan daegu" data-tags="korea-2027-spring-festivals korea-spring-culture-calendar seoul-busan-daegu-events-2027 yeondeunghoe-2027 bisff-2027 jinhae-gunhangje-2027 seoul-arts-center-2027 mmca-seoul-2027 daegu-art-museum-2027 busan-museum-of-art-2027 hunastay short-term-rental-korea seoul-events-2027 busan-events-2027 daegu-events-2027 korea-cherry-blossom-festivals-2027" data-keywords="Korea 2027 spring festivals, Korea spring culture calendar, Seoul Busan Daegu events 2027, Yeondeunghoe 2027, BISFF 2027, Jinhae Gunhangje 2027, Seoul Arts Center 2027, MMCA Seoul 2027, Daegu Art Museum 2027, Busan Museum of Art 2027, HunaStay, short-term rental Korea, Seoul events 2027, Busan events 2027, Daegu events 2027, Korea cherry blossom festivals 2027, 한달살기, 단기임대">
         <a class="post-link" href="/blog/korea-2027-spring-culture-calendar/">
           <div class="post-thumb">
             <img src="/img/haeundae-1.jpg" alt="Terrace at Haeundae Oceanfront Studio looking out over Haeundae beach, Busan" width="800" height="583" loading="eager" />
@@ -334,6 +343,7 @@ footer p,footer a,.wrap > p,p a{font-size:max(14px,1em) !important}
             <div class="post-tags">
               <span class="axis-tag"><svg class="i i-sm"><use href="#i-calendar"/></svg>Culture &amp; Events</span>
               <span class="post-meta"><svg class="i i-sm"><use href="#i-calendar"/></svg>29 Dec 2026 · about 5 min read</span>
+              <span class="post-meta event-when">Events: through May 2027</span>
             </div>
             <h3 class="post-title">Korea 2027 Spring Culture Calendar: Festivals &amp; Exhibitions</h3>
             <p class="post-sum">Confirmed museum shows in Seoul, BISFF (April 22–27) and Yeondeunghoe (May 8–9), plus provisional cherry blossom festival windows in Seoul, Busan and Daegu — dates checked 29 December 2026.</p>
@@ -591,6 +601,65 @@ footer p,footer a,.wrap > p,p a{font-size:max(14px,1em) !important}
 }
 </script>
 
+<script>
+/* Event dates, in Korea time. data-event-dates: list of days (optional data-event-ends: HH:MM the event is over that day).
+   data-event-start / data-event-end: a range (no notice line). Past events leave the list; today's or tomorrow's dated
+   events go to the top with a notice line. */
+(function () {
+  var now = Date.now() + 9 * 3600000;
+  var iso = new Date(now).toISOString();
+  var today = iso.slice(0, 10), hhmm = iso.slice(11, 16);
+  var tomorrow = new Date(now + 86400000).toISOString().slice(0, 10);
+  function nextDate(card) {
+    var list = card.getAttribute('data-event-dates');
+    if (list) {
+      var ends = card.getAttribute('data-event-ends') || '23:59';
+      var ds = list.split(',').map(function (s) { return s.trim(); }).sort();
+      for (var i = 0; i < ds.length; i++) {
+        if (ds[i] > today || (ds[i] === today && hhmm < ends)) return { date: ds[i], dated: true };
+      }
+      return null;
+    }
+    var e = card.getAttribute('data-event-end');
+    if (!e) return undefined;
+    return e < today ? null : { date: e, dated: false };
+  }
+  var soon = [];
+  Array.prototype.slice.call(document.querySelectorAll('.post-card')).forEach(function (c) {
+    var n = nextDate(c);
+    if (n === null) { c.parentNode.removeChild(c); return; }
+    if (n && n.dated && (n.date === today || n.date === tomorrow)) soon.push({ card: c, date: n.date });
+  });
+  soon.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  var head = document.querySelector('#published .sec-head');
+  for (var i = soon.length - 1; i >= 0; i--) {
+    var c = soon[i].card, tags = c.querySelector('.post-tags');
+    if (tags) {
+      var b = document.createElement('span');
+      b.className = 'event-badge'; b.textContent = soon[i].date === today ? 'Today' : 'Tomorrow';
+      tags.insertBefore(b, tags.firstChild);
+    }
+    if (head) head.parentNode.insertBefore(c, head.nextSibling);
+  }
+  var note = document.getElementById('event-notice');
+  if (soon.length && note) {
+    var f = soon[0], a = f.card.querySelector('a.post-link');
+    var bold = document.createElement('b');
+    bold.textContent = f.date === today ? 'Today' : 'Tomorrow';
+    note.appendChild(bold);
+    note.appendChild(document.createTextNode(' ' + (f.card.getAttribute('data-event-label') || '') + ' \u2192'));
+    if (a) note.setAttribute('href', a.getAttribute('href'));
+    note.hidden = false;
+  }
+  var counts = { all: 0 };
+  document.querySelectorAll('.post-card[data-axis], .next-card[data-axis]').forEach(function (el) {
+    var k = el.getAttribute('data-axis'); counts.all++; counts[k] = (counts[k] || 0) + 1;
+  });
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    el.textContent = counts[el.getAttribute('data-count')] || 0;
+  });
+})();
+</script>
 <script>
 (function () {
   var AXES = ['all', 'local-eats', 'culture', 'neighborhood', 'housing-guide'];
