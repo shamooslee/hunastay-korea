@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T11:00:56+09:00",
-  "windowStart": "2026-12-31",
-  "windowEnd": "2027-12-31",
+  "generatedAt": "2027-01-01T22:11:24+09:00",
+  "windowStart": "2027-01-01",
+  "windowEnd": "2028-01-01",
   "defaultMinNights": 7,
   "dateConvention": "Each block covers the nights from `from` up to but not including `to`. `to` is the move-out day; a new move-in that day is fine.",
   "sourceNote": "Built automatically from the HunaStay booking records. Not a real-time guarantee: availability and the full price are confirmed in writing before payment via https://hunastay.com/#inquiry.",
@@ -12,8 +12,8 @@
       "minNights": 7,
       "blocked": [
         {
-          "from": "2026-12-31",
-          "to": "2027-12-31"
+          "from": "2027-01-01",
+          "to": "2028-01-01"
         }
       ]
     },
@@ -21,8 +21,8 @@
       "minNights": 7,
       "blocked": [
         {
-          "from": "2026-12-31",
-          "to": "2027-12-31"
+          "from": "2027-01-01",
+          "to": "2028-01-01"
         }
       ]
     },
@@ -30,8 +30,8 @@
       "minNights": 7,
       "blocked": [
         {
-          "from": "2026-12-31",
-          "to": "2027-12-31"
+          "from": "2027-01-01",
+          "to": "2028-01-01"
         }
       ]
     },
@@ -43,8 +43,8 @@
       "minNights": 7,
       "blocked": [
         {
-          "from": "2026-12-31",
-          "to": "2027-12-31"
+          "from": "2027-01-01",
+          "to": "2028-01-01"
         }
       ]
     },
@@ -61,18 +61,13 @@
       "blocked": [
         {
           "from": "2027-01-02",
-          "to": "2027-01-08"
+          "to": "2027-01-09"
         }
       ]
     },
     "songdo-beachtel": {
       "minNights": 7,
-      "blocked": [
-        {
-          "from": "2026-12-31",
-          "to": "2027-12-31"
-        }
-      ]
+      "blocked": []
     },
     "yeongdo-oceanview-2br": {
       "minNights": 7,
@@ -87,8 +82,8 @@
       "minNights": 7,
       "blocked": [
         {
-          "from": "2026-12-31",
-          "to": "2027-12-31"
+          "from": "2027-01-01",
+          "to": "2028-01-01"
         }
       ]
     }
